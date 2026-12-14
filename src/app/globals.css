@@ -1,0 +1,287 @@
+@import "tailwindcss";
+
+/* `light:` styles apply while <html data-theme="light">. Dark is the default. */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+/* ---------- Theme-dependent colours ----------
+   Dark values come from the Figma design. The Figma file has no light theme,
+   so the light values are our own palette built on the same accents. */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --page: #04121b;
+  --nav: #06131c;
+  --surface: #0d1b28;
+  --card: #0b1723;
+  --control: #132539;
+  --category-tile: #07142e;
+  --category-nav: #071422;
+
+  /* Text */
+  --primary: #ffffff;
+  --body: #f2faff;
+  --muted: #eefaff;
+  --divider: #b3bbc4;
+
+  /* Accents */
+  --yellow: #fee334;
+  --chevron: #ffe846;
+  --orange: #ffb869;
+  --orange-text: #f8ae29;
+  --orange-fill: #271a13;
+  --orange-fill-deep: #45250e;
+  --blue: #8bc3fc;
+  --blue-fill: #11263e;
+  --purple: #ebcaff;
+  --purple-fill: #29183d;
+  --neutral-outline: #909eab;
+  --arrow-border: #d4eeff;
+
+  /* Globe background */
+  --globe-opacity: 1;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --page: #eef4fa;
+  --nav: #ffffff;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --control: #f1f6fc;
+  --category-tile: #dbe7f5;
+  --category-nav: #ffffff;
+
+  --primary: #0b1723;
+  --body: #1c2a3a;
+  --muted: #475569;
+  --divider: #94a3b8;
+
+  --yellow: #b7791f;
+  --chevron: #b7791f;
+  --orange: #f08a1e;
+  --orange-text: #d97706;
+  --orange-fill: #fff4e6;
+  --orange-fill-deep: #ffe3c2;
+  --blue: #3b82f6;
+  --blue-fill: #eaf2ff;
+  --purple: #8b5cf6;
+  --purple-fill: #f3ecff;
+  --neutral-outline: #94a3b8;
+  --arrow-border: #3b82f6;
+
+  --globe-opacity: 0.3;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-nav: var(--nav);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-control: var(--control);
+  --color-category-tile: var(--category-tile);
+  --color-category-nav: var(--category-nav);
+
+  --color-primary: var(--primary);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-divider: var(--divider);
+
+  --color-yellow: var(--yellow);
+  --color-chevron: var(--chevron);
+  --color-orange: var(--orange);
+  --color-orange-text: var(--orange-text);
+  --color-orange-fill: var(--orange-fill);
+  --color-orange-fill-deep: var(--orange-fill-deep);
+  --color-blue: var(--blue);
+  --color-blue-fill: var(--blue-fill);
+  --color-purple: var(--purple);
+  --color-purple-fill: var(--purple-fill);
+  --color-neutral-outline: var(--neutral-outline);
+  --color-arrow-border: var(--arrow-border);
+
+  --font-sans: var(--font-inter);
+  --font-mulish: var(--font-mulish);
+}
+
+/* ---------- Colours that stay the same in both themes ---------- */
+@theme {
+  --color-on-accent: #0d0800;
+  --color-sun: #ff9203;
+  --color-orange-glow: #f08a1e;
+  --color-blue-glow: #2563eb;
+  --color-purple-tile: #9e43ff;
+  --color-purple-glow: #7c3aed;
+
+  /* CTA gradient stops */
+  --color-cta-start: #fecc45;
+  --color-cta-mid: #feab05;
+  --color-cta-end: #fcc423;
+
+  /* Category tile borders & glows (drawn over photos, so theme-independent) */
+  --color-arrow-glow: #377cf0ba;
+  --color-crypto-border: #ffc06b;
+  --color-crypto-glow: #ff7800f7;
+  --color-crypto-bloom: #ff6500d4;
+  --color-crypto-halo: #ffb332fa;
+  --color-sports-border: #befaff;
+  --color-sports-glow: #0bc8f6f2;
+  --color-politics-border: #c2edff;
+  --color-politics-glow: #1e58fff2;
+  --color-ai-border: #b9f5ff;
+  --color-ai-glow: #148dfff2;
+  --color-entertainment-border: #f0baff;
+  --color-entertainment-glow: #9328fff2;
+
+  /* Type sizes from the design that aren't on Tailwind's scale */
+  --text-19px: 19px;
+  --text-21px: 21px;
+  --text-22px: 22px;
+  --text-25px: 25px;
+  --text-26px: 26px;
+  --text-58px: 58px;
+}
+
+/* Header sizes from xl (1280px) up, reaching the Figma sizes at the 1728px design
+   width so the full nav stays on one line at every desktop width.
+   - Text, heights, icons scale with the viewport (e.g. 20px text = 1.157vw).
+   - Padding and gaps shrink faster: they go linearly from a compact value at
+     1280px to the design value at 1728px: min + (100vw - 1280px) * (max - min) / 448px.
+   Used as `xl:h-(--nav-pill-h)` etc. in Navbar.jsx. */
+.site-header {
+  --nav-height: clamp(4rem, 4.861vw, 5.25rem);
+  --nav-font: clamp(0.9375rem, 1.157vw, 1.25rem);
+  --nav-pill-h: clamp(2.5rem, 2.604vw, 2.8125rem);
+  --nav-pill-gap: clamp(0.5rem, 0.579vw, 0.625rem);
+  --nav-pad-x: clamp(2rem, calc(2rem + (100vw - 80rem) * 0.0714), 4rem);
+  --nav-pill-px: clamp(0.875rem, calc(0.875rem + (100vw - 80rem) * 0.0223), 1.5rem);
+  --nav-group-px: clamp(0.25rem, calc(0.25rem + (100vw - 80rem) * 0.0179), 0.75rem);
+  --nav-link-px: clamp(0.5rem, calc(0.5rem + (100vw - 80rem) * 0.0179), 1rem);
+  --nav-gap-left: clamp(1.25rem, calc(1.25rem + (100vw - 80rem) * 0.0625), 3rem);
+  --nav-gap-right: clamp(0.875rem, calc(0.875rem + (100vw - 80rem) * 0.0491), 2.25rem);
+  --nav-icon: clamp(16px, 1.157vw, 20px);
+  --nav-logo-h: clamp(2.25rem, 2.431vw, 2.625rem);
+  --toggle-w: clamp(72px, 5.324vw, 92px);
+  --toggle-h: clamp(36px, 2.488vw, 43px);
+  --toggle-thumb: clamp(28px, 1.91vw, 33px);
+  --toggle-inset: clamp(4px, 0.289vw, 5px);
+}
+
+/* Market carousel pagination dots (Swiper bullets) */
+@layer components {
+  .market-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: var(--neutral-outline);
+    opacity: 0.7;
+    cursor: pointer;
+    transition: transform 150ms, background-color 150ms, opacity 150ms;
+  }
+
+  .market-dot-active {
+    background: var(--yellow);
+    opacity: 1;
+    transform: scale(1.25);
+    box-shadow: 0 0 8px var(--yellow);
+  }
+
+  /* Figma radial-gradient fills + inner/outer neon glows (dark default, clean fill in light) */
+  .card-neon-blue {
+    background: linear-gradient(180deg, #071320 0%, #0a1827 55%, #0d2035 100%);
+    box-shadow:
+      0 0 18px rgba(37, 99, 235, 0.55),
+      inset 0 0 20px rgba(37, 99, 235, 0.24);
+  }
+
+  .surface-neon-blue {
+    background: linear-gradient(180deg, rgba(10, 23, 36, 0.92) 0%, rgba(13, 27, 40, 0.94) 100%);
+    box-shadow:
+      0 0 24px rgba(37, 99, 235, 0.16),
+      inset 0 0 16px rgba(37, 99, 235, 0.12);
+  }
+
+  .pill-orange {
+    background: radial-gradient(88% 125% at 50% 50%, #0d1219 30%, #2d180a 76%, #4a250c 100%);
+    box-shadow:
+      0 0 12px rgba(240, 138, 30, 0.45),
+      inset 0 0 14px rgba(240, 138, 30, 0.42);
+  }
+
+  .pill-orange:hover,
+  .pill-orange-active {
+    background: radial-gradient(88% 125% at 50% 50%, #1c130d 22%, #3f210c 72%, #62310f 100%);
+    box-shadow:
+      0 0 20px rgba(240, 138, 30, 0.78),
+      inset 0 0 18px rgba(240, 138, 30, 0.58);
+  }
+
+  .pill-blue {
+    background: radial-gradient(88% 125% at 50% 50%, #09131f 30%, #102844 76%, #173a63 100%);
+    box-shadow:
+      0 0 12px rgba(37, 99, 235, 0.42),
+      inset 0 0 14px rgba(56, 152, 255, 0.38);
+  }
+
+  .pill-blue:hover,
+  .pill-blue-active {
+    background: radial-gradient(88% 125% at 50% 50%, #0d1c2e 22%, #15375d 72%, #1d4e85 100%);
+    box-shadow:
+      0 0 20px rgba(37, 99, 235, 0.8),
+      inset 0 0 18px rgba(56, 152, 255, 0.56);
+  }
+
+  .pill-purple {
+    background: radial-gradient(88% 125% at 50% 50%, #0e0e1b 30%, #241338 76%, #391a5c 100%);
+    box-shadow:
+      0 0 12px rgba(124, 58, 237, 0.48),
+      inset 0 0 14px rgba(158, 67, 255, 0.44);
+  }
+
+  .pill-purple:hover,
+  .pill-purple-active {
+    background: radial-gradient(88% 125% at 50% 50%, #17122b 22%, #321950 72%, #4c227a 100%);
+    box-shadow:
+      0 0 20px rgba(124, 58, 237, 0.85),
+      inset 0 0 18px rgba(158, 67, 255, 0.62);
+  }
+
+  [data-theme="light"] .card-neon-blue {
+    background: var(--card);
+    box-shadow: 0 6px 24px rgba(37, 99, 235, 0.18);
+  }
+
+  [data-theme="light"] .surface-neon-blue {
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 6px 24px rgba(37, 99, 235, 0.1);
+  }
+
+  [data-theme="light"] .pill-orange,
+  [data-theme="light"] .pill-orange:hover,
+  [data-theme="light"] .pill-orange-active {
+    background: var(--orange-fill);
+    box-shadow: 0 4px 14px rgba(240, 138, 30, 0.2);
+  }
+
+  [data-theme="light"] .pill-orange-active {
+    background: var(--orange-fill-deep);
+    box-shadow: 0 4px 18px rgba(240, 138, 30, 0.35);
+  }
+
+  [data-theme="light"] .pill-blue,
+  [data-theme="light"] .pill-blue:hover,
+  [data-theme="light"] .pill-blue-active {
+    background: var(--blue-fill);
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.18);
+  }
+
+  [data-theme="light"] .pill-purple,
+  [data-theme="light"] .pill-purple:hover,
+  [data-theme="light"] .pill-purple-active {
+    background: var(--purple-fill);
+    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.18);
+  }
+}
