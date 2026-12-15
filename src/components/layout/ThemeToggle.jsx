@@ -1,6 +1,6 @@
 "use client";
 
-import { MoonIcon, SunlightIcon } from "@/components/svg";
+import { MoonIcon, SunlightIcon } from "@/components/icons";
 import { THEMES, THEME_STORAGE_KEY } from "@/constants/theme";
 
 // The current theme lives on <html data-theme>, set before paint by the script in

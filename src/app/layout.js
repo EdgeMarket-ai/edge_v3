@@ -1,12 +1,10 @@
 import { inter, mulish } from "./fonts";
 import InlineScript from "@/components/common/InlineScript";
+import { APP_METADATA } from "@/constants/config";
 import { DEFAULT_THEME, THEMES, THEME_STORAGE_KEY } from "@/constants/theme";
 import "./globals.css";
 
-export const metadata = {
-  title: "Edge Market",
-  description: "Explore prediction markets on real world events, crypto, sports and more.",
-};
+export const metadata = APP_METADATA;
 
 // Runs before the first paint so a saved light/dark choice doesn't flash.
 const themeScript = `(function(){try{var t=localStorage.getItem(${JSON.stringify(

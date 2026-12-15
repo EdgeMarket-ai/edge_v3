@@ -13,8 +13,9 @@ import {
   ShieldIcon,
   TrendIcon,
   TrophyIcon,
-} from "@/components/svg";
-import { NAV_LINKS, PRIMARY_LINK, SIGNAL_BALANCE } from "@/constants/navigation";
+} from "@/components/icons";
+import { NAV_COPY, NAV_LINKS, PRIMARY_LINK, SIGNAL_BALANCE } from "@/constants/navigation";
+import { ROUTES } from "@/constants/routes";
 import ThemeToggle from "./ThemeToggle";
 
 const NAV_ICONS = {
@@ -45,7 +46,7 @@ export default function Navbar({ onConnect }) {
       <div className="flex h-16 items-center justify-between gap-3 whitespace-nowrap px-4 sm:px-8 lg:px-16 xl:h-(--nav-height) xl:px-(--nav-pad-x)">
         {/* Left: logo, Markets, grouped links */}
         <div className="flex shrink-0 items-center gap-3 sm:gap-6 xl:gap-(--nav-gap-left)">
-          <Link href="/" className="shrink-0" aria-label="Edge Market home">
+          <Link href={ROUTES.home} className="shrink-0" aria-label={NAV_COPY.brandAriaLabel}>
             <Image
               src="/images/logo.png"
               alt=""
@@ -97,7 +98,7 @@ export default function Navbar({ onConnect }) {
               className="size-2 rounded-full bg-yellow shadow-[0_0_6px_var(--yellow)] xl:size-2.5"
             />
             <span className="text-base font-bold tracking-tight text-yellow xl:text-(length:--nav-font)">
-              SIGNAL
+              {NAV_COPY.signalLabel}
             </span>
             <span className="text-base font-medium text-primary xl:text-(length:--nav-font)">
               {SIGNAL_BALANCE}
@@ -111,7 +112,7 @@ export default function Navbar({ onConnect }) {
             className={`${pill} pill-orange h-10 cursor-pointer gap-2 border-2 border-orange px-3 text-sm font-medium text-primary sm:px-4 sm:text-base xl:h-(--nav-pill-h) xl:gap-(--nav-pill-gap) xl:px-(--nav-pill-px) xl:text-(length:--nav-font)`}
           >
             <ConnectIcon size={16} className="shrink-0 text-yellow xl:size-(--nav-icon)" />
-            Connect
+            {NAV_COPY.connectLabel}
           </button>
 
           <button
@@ -119,7 +120,7 @@ export default function Navbar({ onConnect }) {
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-label={menuOpen ? NAV_COPY.closeMenuLabel : NAV_COPY.openMenuLabel}
             className={`${pill} size-10 cursor-pointer justify-center border-neutral-outline/60 text-primary xl:hidden`}
           >
             {menuOpen ? <CloseIcon size={20} /> : <MenuIcon size={20} />}
@@ -156,7 +157,7 @@ export default function Navbar({ onConnect }) {
           <div className="mt-3 flex items-center justify-between gap-3 border-t border-white/10 pt-4 light:border-black/5">
             <div className="flex items-center gap-2 text-base">
               <span aria-hidden="true" className="size-2 rounded-full bg-yellow" />
-              <span className="font-bold text-yellow">SIGNAL</span>
+              <span className="font-bold text-yellow">{NAV_COPY.signalLabel}</span>
               <span className="font-medium text-primary">{SIGNAL_BALANCE}</span>
             </div>
             <ThemeToggle className="sm:hidden" />

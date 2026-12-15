@@ -57,3 +57,55 @@ export const SORT_OPTIONS = [
 ];
 
 export const DEFAULT_SORT = SORT_OPTIONS[0].id;
+
+export const MARKET_OPTION_STYLES = {
+  home: {
+    idle: "border-orange pill-orange",
+    selected: "border-orange pill-orange-active",
+  },
+  draw: {
+    idle: "border-blue pill-blue",
+    selected: "border-blue pill-blue-active brightness-110",
+  },
+  away: {
+    idle: "border-purple pill-purple",
+    selected: "border-purple pill-purple-active brightness-110",
+  },
+};
+
+export const MARKET_CAROUSEL_BREAKPOINTS = {
+  560: { slidesPerView: 1.25, spaceBetween: 16 },
+  768: { slidesPerView: 1.5, spaceBetween: 18 },
+  1024: { slidesPerView: 2, spaceBetween: 20 },
+  1360: { slidesPerView: 3, spaceBetween: 20 },
+};
+
+export const MARKET_SWIPER_PAGINATION = {
+  bulletClass: "market-dot",
+  bulletActiveClass: "market-dot-active",
+};
+
+export const FILTER_BAR_COPY = {
+  categoriesLabel: "Categories",
+  categoriesMenuLabel: "Filter by category",
+  createMarketLabel: "Create Market",
+  shuffleLabel: "Shuffle markets",
+  searchSrLabel: "Search markets",
+  searchPlaceholder: "Search markets, categories, teams...",
+  activeMarketsLabel: "Active Markets",
+  sortMenuLabel: "Sort markets",
+};
+
+export const MARKET_CARD_COPY = {
+  participantsLabel: "Participants",
+  marketEndsLabel: "Market Ends:",
+  pickOutcomeHint: "Pick an outcome first.",
+  predictNowLabel: "Predict Now",
+  predictedPrefix: "Predicted:",
+  changePredictionLabel: "Change prediction",
+};
+
+export const MARKETS_EMPTY_COPY = {
+  message: "No markets match the selected filter.",
+  resetLabel: "Reset filters",
+};

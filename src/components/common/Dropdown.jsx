@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { CheckIcon, ChevronIcon } from "@/components/svg";
+import { CheckIcon, ChevronIcon } from "@/components/icons";
 
 /**
  * Pill button that opens a single-choice menu.

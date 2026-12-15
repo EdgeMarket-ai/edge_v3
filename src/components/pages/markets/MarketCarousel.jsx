@@ -4,11 +4,9 @@ import { useId, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
 import "swiper/css";
-import { ChevronIcon } from "@/components/svg";
+import { ChevronIcon } from "@/components/icons";
+import { MARKET_CAROUSEL_BREAKPOINTS, MARKET_SWIPER_PAGINATION } from "@/constants/markets";
 import MarketCard from "./MarketCard";
-
-const arrowButton =
-  "flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-[1.8px] border-arrow-border bg-category-nav shadow-[0_0_11px_0_#377cf0ba] transition hover:scale-105 active:scale-95 disabled:cursor-default disabled:opacity-40 disabled:hover:scale-100 2xl:size-[47px]";
 
 function Arrow({ direction, disabled, onClick, className = "" }) {
   return (
@@ -17,7 +15,7 @@ function Arrow({ direction, disabled, onClick, className = "" }) {
       aria-label={direction === "left" ? "Previous markets" : "Next markets"}
       disabled={disabled}
       onClick={onClick}
-      className={`${arrowButton} ${className}`}
+      className={`carousel-arrow-btn ${className}`}
     >
       <ChevronIcon direction={direction} size={18} className="text-chevron 2xl:size-6" />
     </button>
@@ -51,17 +49,12 @@ export default function MarketCarousel({ markets }) {
             pagination={{
               el: `.${paginationClass}`,
               clickable: true,
-              bulletClass: "market-dot",
-              bulletActiveClass: "market-dot-active",
+              bulletClass: MARKET_SWIPER_PAGINATION.bulletClass,
+              bulletActiveClass: MARKET_SWIPER_PAGINATION.bulletActiveClass,
             }}
             spaceBetween={14}
             slidesPerView={1}
-            breakpoints={{
-              560: { slidesPerView: 1.25, spaceBetween: 16 },
-              768: { slidesPerView: 1.5, spaceBetween: 18 },
-              1024: { slidesPerView: 2, spaceBetween: 20 },
-              1360: { slidesPerView: 3, spaceBetween: 20 },
-            }}
+            breakpoints={MARKET_CAROUSEL_BREAKPOINTS}
             className="!-my-5 !px-5 !py-6"
           >
             {markets.map((market, index) => (

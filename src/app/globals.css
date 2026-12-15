@@ -115,10 +115,11 @@
   --color-purple-tile: #9e43ff;
   --color-purple-glow: #7c3aed;
 
-  /* CTA gradient stops */
-  --color-cta-start: #fecc45;
-  --color-cta-mid: #feab05;
-  --color-cta-end: #fcc423;
+  /* CTA gradient stops & border */
+  --color-cta-start: #ffd344;
+  --color-cta-mid: #feaa02;
+  --color-cta-end: #fcc31d;
+  --color-cta-border: #ffe985;
 
   /* Category tile borders & glows (drawn over photos, so theme-independent) */
   --color-arrow-glow: #377cf0ba;
@@ -136,12 +137,12 @@
   --color-entertainment-glow: #9328fff2;
 
   /* Type sizes from the design that aren't on Tailwind's scale */
-  --text-19px: 19px;
-  --text-21px: 21px;
-  --text-22px: 22px;
-  --text-25px: 25px;
-  --text-26px: 26px;
-  --text-58px: 58px;
+  --text-19: 19px;
+  --text-21: 21px;
+  --text-22: 22px;
+  --text-25: 25px;
+  --text-26: 26px;
+  --text-58: 58px;
 }
 
 /* Header sizes from xl (1280px) up, reaching the Figma sizes at the 1728px design
@@ -187,6 +188,55 @@
     opacity: 1;
     transform: scale(1.25);
     box-shadow: 0 0 8px var(--yellow);
+  }
+
+  .carousel-arrow-btn {
+    display: flex;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1.8px solid var(--arrow-border);
+    background-color: var(--category-nav);
+    box-shadow: 0 0 11px 0 var(--color-arrow-glow);
+    transition: transform 150ms, opacity 150ms;
+  }
+
+  .carousel-arrow-btn:hover:not(:disabled) {
+    transform: scale(1.05);
+  }
+
+  .carousel-arrow-btn:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+
+  .carousel-arrow-btn:disabled {
+    cursor: default;
+    opacity: 0.4;
+  }
+
+  @media (min-width: 1536px) {
+    .carousel-arrow-btn {
+      width: 47px;
+      height: 47px;
+    }
+  }
+
+  .btn-predict {
+    background: linear-gradient(
+      180deg,
+      var(--color-cta-start) 0%,
+      var(--color-cta-mid) 58%,
+      var(--color-cta-end) 100%
+    );
+    border: 2px solid var(--color-cta-border);
+    box-shadow:
+      0 0 18px rgba(254, 171, 5, 0.55),
+      0 0 6px rgba(255, 233, 133, 0.45),
+      inset 0 1px 2px rgba(255, 250, 210, 0.65);
   }
 
   /* Figma radial-gradient fills + inner/outer neon glows (dark default, clean fill in light) */
@@ -283,5 +333,41 @@
   [data-theme="light"] .pill-purple-active {
     background: var(--purple-fill);
     box-shadow: 0 4px 14px rgba(124, 58, 237, 0.18);
+  }
+}
+
+@keyframes spin78236 {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes wobble1 {
+  0%,
+  100% {
+    transform: translateY(0%) scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateY(-66%) scale(0.65);
+    opacity: 0.8;
+  }
+}
+
+@keyframes wobble2 {
+  0%,
+  100% {
+    transform: translateY(0%) scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateY(66%) scale(0.65);
+    opacity: 0.8;
   }
 }

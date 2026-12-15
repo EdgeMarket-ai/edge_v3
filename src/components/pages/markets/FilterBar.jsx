@@ -1,15 +1,13 @@
 "use client";
 
 import Dropdown from "@/components/common/Dropdown";
-import { PlusIcon, SearchIcon, ShuffleIcon } from "@/components/svg";
-import { ALL_CATEGORIES, CATEGORIES } from "@/constants/categories";
-import { ACTIVE_MARKETS_COUNT, SORT_OPTIONS } from "@/constants/markets";
+import { PlusIcon, SearchIcon, ShuffleIcon } from "@/components/icons";
+import { ALL_CATEGORIES, CATEGORIES, CATEGORY_FILTER_OPTIONS } from "@/constants/categories";
+import { ACTIVE_MARKETS_COUNT, FILTER_BAR_COPY, SORT_OPTIONS } from "@/constants/markets";
 
-const CATEGORY_OPTIONS = [{ id: ALL_CATEGORIES, label: "All categories" }, ...CATEGORIES];
-
-const pill =
+const PILL_CLASS =
   "flex h-10 shrink-0 items-center gap-2 rounded-full border-2 px-4 text-sm text-primary transition sm:text-base 2xl:h-[46px] 2xl:gap-2.5 2xl:px-5 2xl:text-xl";
-const bluePill = `${pill} border-blue/80 pill-blue hover:border-blue`;
+const BLUE_PILL_CLASS = `${PILL_CLASS} border-blue/80 pill-blue hover:border-blue`;
 
 export default function FilterBar({
   category,
@@ -24,8 +22,8 @@ export default function FilterBar({
 }) {
   const categoryLabel =
     category === ALL_CATEGORIES
-      ? "Categories"
-      : CATEGORIES.find((c) => c.id === category)?.label ?? "Categories";
+      ? FILTER_BAR_COPY.categoriesLabel
+      : CATEGORIES.find((c) => c.id === category)?.label ?? FILTER_BAR_COPY.categoriesLabel;
   const sortLabel = SORT_OPTIONS.find((o) => o.id === sort)?.label ?? SORT_OPTIONS[0].label;
 
   return (
@@ -36,28 +34,28 @@ export default function FilterBar({
       <Dropdown
         label={categoryLabel}
         value={category}
-        options={CATEGORY_OPTIONS}
+        options={CATEGORY_FILTER_OPTIONS}
         onChange={onCategoryChange}
-        menuLabel="Filter by category"
-        buttonClassName={`${bluePill} font-medium`}
+        menuLabel={FILTER_BAR_COPY.categoriesMenuLabel}
+        buttonClassName={`${BLUE_PILL_CLASS} font-medium`}
       />
 
       <button
         type="button"
         onClick={onCreateMarket}
-        className={`${pill} pill-orange cursor-pointer border-orange font-bold`}
+        className={`${PILL_CLASS} pill-orange cursor-pointer border-orange font-bold`}
       >
         <PlusIcon size={16} className="text-yellow 2xl:size-[22px]" />
-        Create Market
+        {FILTER_BAR_COPY.createMarketLabel}
       </button>
 
       <button
         type="button"
         onClick={onShuffle}
         aria-pressed={shuffled}
-        aria-label="Shuffle markets"
-        title="Shuffle markets"
-        className={`${bluePill} cursor-pointer justify-center px-4 2xl:w-[70px] ${
+        aria-label={FILTER_BAR_COPY.shuffleLabel}
+        title={FILTER_BAR_COPY.shuffleLabel}
+        className={`${BLUE_PILL_CLASS} cursor-pointer justify-center px-4 2xl:w-[70px] ${
           shuffled ? "border-yellow/80 bg-blue-fill" : ""
         }`}
       >
@@ -66,18 +64,18 @@ export default function FilterBar({
 
       <label className="pill-blue order-first flex h-10 w-full min-w-0 items-center gap-2 rounded-full border-2 border-blue/80 px-4 text-sm focus-within:border-blue sm:text-base xl:order-none xl:w-auto xl:flex-1 2xl:h-[46px] 2xl:gap-3 2xl:px-5 2xl:text-xl">
         <SearchIcon size={18} className="shrink-0 text-primary 2xl:size-[22px]" />
-        <span className="sr-only">Search markets</span>
+        <span className="sr-only">{FILTER_BAR_COPY.searchSrLabel}</span>
         <input
           type="search"
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
-          placeholder="Search markets, categories, teams..."
+          placeholder={FILTER_BAR_COPY.searchPlaceholder}
           className="h-full min-w-0 flex-1 bg-transparent text-primary placeholder:text-muted/70 focus:outline-none"
         />
       </label>
 
-      <div className={`${bluePill} font-normal`}>
-        Active Markets
+      <div className={`${BLUE_PILL_CLASS} font-normal`}>
+        {FILTER_BAR_COPY.activeMarketsLabel}
         <span className="font-bold">{ACTIVE_MARKETS_COUNT.toLocaleString("en-US")}</span>
       </div>
 
@@ -86,8 +84,8 @@ export default function FilterBar({
         value={sort}
         options={SORT_OPTIONS}
         onChange={onSortChange}
-        menuLabel="Sort markets"
-        buttonClassName={`${bluePill} font-medium`}
+        menuLabel={FILTER_BAR_COPY.sortMenuLabel}
+        buttonClassName={`${BLUE_PILL_CLASS} font-medium`}
       />
     </section>
   );

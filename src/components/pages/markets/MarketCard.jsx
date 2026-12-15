@@ -2,28 +2,9 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowRightIcon, BarChartIcon, CheckIcon, PeopleIcon } from "@/components/svg";
-
-const OPTION_STYLES = {
-  home: {
-    idle: "border-orange pill-orange",
-    selected: "border-orange pill-orange-active",
-  },
-  draw: {
-    idle: "border-blue pill-blue",
-    selected: "border-blue pill-blue-active brightness-110",
-  },
-  away: {
-    idle: "border-purple pill-purple",
-    selected: "border-purple pill-purple-active brightness-110",
-  },
-};
-
-// UTC so the server and the browser format the same day.
-const formatEndDate = (iso) =>
-  new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }).format(
-    new Date(iso),
-  );
+import { ArrowRightIcon, BarChartIcon, CheckIcon, PeopleIcon } from "@/components/icons";
+import { MARKET_CARD_COPY, MARKET_OPTION_STYLES } from "@/constants/markets";
+import { formatMarketEndDate } from "@/utils/date";
 
 export default function MarketCard({ market, eager = false }) {
   const [selectedId, setSelectedId] = useState(null);
@@ -55,7 +36,7 @@ export default function MarketCard({ market, eager = false }) {
       </div>
 
       <div className="flex flex-1 flex-col gap-3 px-3 pb-3 pt-3 @[360px]:px-4 @[440px]:gap-3.5 @[440px]:pb-4">
-        <h3 className="text-center text-base font-medium leading-snug text-body @[360px]:text-lg @[440px]:text-21px">
+        <h3 className="text-center text-base font-medium leading-snug text-body @[360px]:text-lg @[440px]:text-21">
           {market.question}
         </h3>
 
@@ -65,7 +46,7 @@ export default function MarketCard({ market, eager = false }) {
         >
           {market.options.map((option) => {
             const isSelected = option.id === selectedId;
-            const style = OPTION_STYLES[option.tone];
+            const style = MARKET_OPTION_STYLES[option.tone];
             return (
               <button
                 key={option.id}
@@ -96,23 +77,27 @@ export default function MarketCard({ market, eager = false }) {
           })}
         </div>
 
-        <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm font-medium text-muted @[400px]:gap-x-2.5 @[440px]:text-19px">
-          <span className="flex items-center gap-1.5">
-            <PeopleIcon size={15} className="@[440px]:size-5" />
-            {market.participants} Participants
+        <p className="flex flex-wrap items-center justify-center gap-x-2 text-xs font-medium text-muted @[340px]:gap-x-2.5 @[340px]:text-sm @[440px]:text-19">
+          <span className="flex items-center gap-1.5 whitespace-nowrap">
+            <PeopleIcon size={15} className="shrink-0 @[440px]:size-5" />
+            {market.participants} {MARKET_CARD_COPY.participantsLabel}
           </span>
-          {/* Divider only where both halves fit on one line */}
-          <span aria-hidden="true" className="hidden h-4 w-0.5 rounded-full bg-divider @[400px]:block @[440px]:h-6" />
-          <span className="flex items-center gap-1.5">
-            <BarChartIcon size={15} className="@[440px]:size-5" />
-            Market Ends:
-            <strong className="font-bold text-orange-text">{formatEndDate(market.endsAt)}</strong>
+          <span
+            aria-hidden="true"
+            className="h-4 w-0.5 shrink-0 rounded-full bg-divider @[440px]:h-6"
+          />
+          <span className="flex items-center gap-1.5 whitespace-nowrap">
+            <BarChartIcon size={15} className="shrink-0 @[440px]:size-5" />
+            {MARKET_CARD_COPY.marketEndsLabel}
+            <strong className="font-bold text-orange-text">
+              {formatMarketEndDate(market.endsAt)}
+            </strong>
           </span>
         </p>
 
         {showHint && !selected ? (
           <p role="alert" className="text-center text-sm font-semibold text-orange-text">
-            Pick an outcome first.
+            {MARKET_CARD_COPY.pickOutcomeHint}
           </p>
         ) : null}
 
@@ -120,16 +105,16 @@ export default function MarketCard({ market, eager = false }) {
           type="button"
           onClick={handlePredict}
           disabled={placed}
-          className="mt-auto flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-linear-to-b from-cta-start via-cta-mid to-cta-end text-base font-extrabold text-on-accent shadow-[0_0_16px_rgba(254,171,5,0.45)] transition hover:brightness-105 active:scale-[0.99] disabled:cursor-default @[340px]:text-lg @[440px]:h-[49px] @[440px]:text-25px"
+          className="btn-predict mt-auto flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full text-base font-extrabold text-on-accent transition hover:brightness-105 active:scale-[0.99] disabled:cursor-default @[340px]:text-lg @[440px]:h-[49px] @[440px]:text-25"
         >
           {placed ? (
             <>
-              Predicted: {selected.label}
+              {MARKET_CARD_COPY.predictedPrefix} {selected.label}
               <CheckIcon size={20} />
             </>
           ) : (
             <>
-              Predict Now
+              {MARKET_CARD_COPY.predictNowLabel}
               <ArrowRightIcon size={20} className="@[440px]:size-6" />
             </>
           )}
@@ -141,7 +126,7 @@ export default function MarketCard({ market, eager = false }) {
             onClick={() => setPlaced(false)}
             className="cursor-pointer self-center text-sm font-semibold text-body underline underline-offset-4"
           >
-            Change prediction
+            {MARKET_CARD_COPY.changePredictionLabel}
           </button>
         ) : null}
       </div>
