@@ -7,6 +7,8 @@ import { CheckIcon, ChevronIcon } from "@/components/icons";
  * Pill button that opens a single-choice menu.
  * `options` is [{ id, label }]; `onChange(id)` fires when one is picked.
  * Closes on outside click, Escape, or after a pick.
+ * `menuAlign="right"` lines the menu up with the button's right edge, for
+ * buttons near the right side of the screen.
  */
 export default function Dropdown({
   label,
@@ -16,6 +18,7 @@ export default function Dropdown({
   className = "",
   buttonClassName = "",
   menuLabel,
+  menuAlign = "left",
 }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef(null);
@@ -58,7 +61,7 @@ export default function Dropdown({
           id={menuId}
           role="menu"
           aria-label={menuLabel ?? label}
-          className="absolute left-0 top-full z-50 mt-2 min-w-full overflow-hidden rounded-2xl border border-blue/40 bg-surface p-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.45),0_0_14px_rgba(37,99,235,0.3)] light:shadow-[0_12px_32px_rgba(15,23,42,0.15)]"
+          className={`absolute ${menuAlign === "right" ? "right-0" : "left-0"} top-full z-50 mt-2 min-w-full overflow-hidden rounded-2xl border border-blue/40 bg-surface p-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.45),0_0_14px_rgba(37,99,235,0.3)] light:shadow-[0_12px_32px_rgba(15,23,42,0.15)]`}
         >
           {options.map((option) => {
             const selected = option.id === value;

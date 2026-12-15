@@ -58,4 +58,7 @@ export const CATEGORY_SWIPER_BREAKPOINTS = {
 export const MARKETS_HERO_COPY = {
   title: "Markets",
   subtitle: "Explore prediction markets on real world events, crypto, sports and more.",
+  // Below md (mobile design): badge above the title and a shorter subtitle
+  badge: "Free to predict · Earn SIGNAL",
+  mobileSubtitle: "Predict real-world events. Earn SIGNAL.",
 };

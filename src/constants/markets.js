@@ -1,12 +1,19 @@
 // Mock data until the markets API exists.
 // `endsAt` is an ISO date so markets can be sorted; the card formats it ("13 Nov").
+// `bannerShowsDetails`: the image is a designed banner that already shows the teams,
+// crests, league and date, so the card draws only the ACTIVE and chain badges on it.
 export const MARKETS = [
   {
     id: "egypt-malawi",
     title: "Egypt vs Malawi",
+    homeTeam: "Egypt",
+    awayTeam: "Malawi",
+    league: "AFCON",
+    dateLabel: "NOVEMBER 13",
     question: "Egypt vs Malawi who will win?",
     category: "sports",
-    image: "/images/markets/egypt-malawi.png",
+    image: "/images/markets/Banner.png",
+    bannerShowsDetails: true,
     participants: 5,
     createdAt: "2026-11-01",
     endsAt: "2026-11-13",
@@ -19,9 +26,14 @@ export const MARKETS = [
   {
     id: "scotland-north-macedonia",
     title: "Scotland vs North Macedonia",
+    homeTeam: "Scotland",
+    awayTeam: "North Macedonia",
+    league: "UEFA NATIONS LEAGUE",
+    dateLabel: "NOVEMBER 13",
     question: "Scotland vs North Macedonia who will win?",
     category: "sports",
-    image: "/images/markets/scotland-north-macedonia.png",
+    image: "/images/markets/Banner2.png",
+    bannerShowsDetails: true,
     participants: 5,
     createdAt: "2026-11-02",
     endsAt: "2026-11-13",
@@ -34,9 +46,14 @@ export const MARKETS = [
   {
     id: "serbia-germany",
     title: "Serbia vs Germany",
+    homeTeam: "Serbia",
+    awayTeam: "Germany",
+    league: "UEFA NATIONS LEAGUE",
+    dateLabel: "NOVEMBER 13",
     question: "Serbia vs Germany who will win?",
     category: "sports",
-    image: "/images/markets/serbia-germany.png",
+    image: "/images/markets/Banner3.png",
+    bannerShowsDetails: true,
     participants: 5,
     createdAt: "2026-11-03",
     endsAt: "2026-11-13",
@@ -45,7 +62,7 @@ export const MARKETS = [
       { id: "draw", label: "Draw", tone: "draw" },
       { id: "germany", label: "Germany", tone: "away" },
     ],
-  },
+  }
 ];
 
 export const ACTIVE_MARKETS_COUNT = 39800;
@@ -94,15 +111,29 @@ export const FILTER_BAR_COPY = {
   searchPlaceholder: "Search markets, categories, teams...",
   activeMarketsLabel: "Active Markets",
   sortMenuLabel: "Sort markets",
+  // Below md (mobile design)
+  activeMarketsMobileLabel: "Active Markets:",
+  closeSearchLabel: "Close search",
 };
 
 export const MARKET_CARD_COPY = {
+  activeBadge: "ACTIVE",
+  activeBadgeTitle: "Market is active and open for predictions",
+  liveOnPrefix: "Live on",
+  chainName: "BNB CHAIN",
+  chainBadgeTitle: "Click to toggle BNB Chain status",
+  chainVerifiedText: "BNB CHAIN · LIVE",
+  vsLabel: "vs",
   participantsLabel: "Participants",
   marketEndsLabel: "Market Ends:",
   pickOutcomeHint: "Pick an outcome first.",
   predictNowLabel: "Predict Now",
   predictedPrefix: "Predicted:",
   changePredictionLabel: "Change prediction",
+  // Mobile card: "Earn +5 SIGNAL for a correct prediction"
+  earnPrefix: "Earn",
+  earnReward: "+5 SIGNAL",
+  earnSuffix: "for a correct prediction",
 };
 
 export const MARKETS_EMPTY_COPY = {

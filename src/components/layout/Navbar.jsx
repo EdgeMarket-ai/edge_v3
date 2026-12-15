@@ -1,11 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
   ChevronIcon,
-  CloseIcon,
   ConnectIcon,
   MenuIcon,
   PeopleIcon,
@@ -14,11 +13,20 @@ import {
   TrendIcon,
   TrophyIcon,
 } from "@/components/icons";
-import { NAV_COPY, NAV_LINKS, PRIMARY_LINK, SIGNAL_BALANCE } from "@/constants/navigation";
+import {
+  NAV_COPY,
+  NAV_LINKS,
+  PRIMARY_LINK,
+  SIGNAL_BALANCE,
+} from "@/constants/navigation";
 import { ROUTES } from "@/constants/routes";
+import ConnectModal from "@/components/modals/ConnectModal";
+import HamburgerMenu from "./HamburgerMenu";
+import ProfileMenu from "./ProfileMenu";
 import ThemeToggle from "./ThemeToggle";
 
-const NAV_ICONS = {
+// Shared with BottomNav.jsx
+export const NAV_ICONS = {
   trend: TrendIcon,
   shield: ShieldIcon,
   people: PeopleIcon,
@@ -26,41 +34,94 @@ const NAV_ICONS = {
   profile: ProfileIcon,
 };
 
-const pill = "flex items-center rounded-full border transition";
+const PILL_CLASS = "flex items-center rounded-full border transition";
+const POPOVER_CLASS =
+  "absolute right-0 top-full z-50 mt-2 w-60 rounded-2xl border border-blue/40 bg-surface p-3 shadow-[0_12px_32px_rgba(0,0,0,0.5),0_0_16px_rgba(37,99,235,0.28)] light:shadow-[0_12px_32px_rgba(15,23,42,0.15)]";
 
 export default function Navbar({ onConnect }) {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState(null);
+  const [connected, setConnected] = useState(false);
+  const headerRef = useRef(null);
   const PrimaryIcon = NAV_ICONS[PRIMARY_LINK.icon];
 
+  const menuOpen = openMenu === "nav";
+  const signalOpen = openMenu === "signal";
+  const connectOpen = openMenu === "connect";
+  const profileOpen = openMenu === "profile";
+
   useEffect(() => {
-    if (!menuOpen) return;
-    const onKeyDown = (e) => e.key === "Escape" && setMenuOpen(false);
+    if (!openMenu) return;
+    const onPointerDown = (e) => {
+      if (!headerRef.current?.contains(e.target)) setOpenMenu(null);
+    };
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setOpenMenu(null);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [menuOpen]);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [openMenu]);
+
+  // Any option in the Connect modal signs the visitor in (a stand-in until the
+  // sign-in API exists): Connect gives way to the SIGNAL dropdown.
+  function handleConnectSelect(method) {
+    setConnected(true);
+    setOpenMenu(null);
+    onConnect?.(method);
+  }
+
+  function handleDisconnect() {
+    setConnected(false);
+    setOpenMenu(null);
+  }
 
   return (
-    <header className="site-header sticky top-0 z-40 w-full border-b border-white/10 bg-nav/85 backdrop-blur-md light:border-black/5">
+    <header
+      ref={headerRef}
+      className="site-header sticky top-0 z-50 w-full border-b border-blue/15 bg-nav light:border-black/5"
+    >
       {/* From xl up, sizes come from the --nav-* variables in globals.css, which
           scale with the screen so everything fits on one line at any desktop width. */}
-      <div className="flex h-16 items-center justify-between gap-3 whitespace-nowrap px-4 sm:px-8 lg:px-16 xl:h-(--nav-height) xl:px-(--nav-pad-x)">
-        {/* Left: logo, Markets, grouped links */}
-        <div className="flex shrink-0 items-center gap-3 sm:gap-6 xl:gap-(--nav-gap-left)">
-          <Link href={ROUTES.home} className="shrink-0" aria-label={NAV_COPY.brandAriaLabel}>
+      <div className="flex h-14 items-center justify-between gap-2 whitespace-nowrap px-4 sm:px-8 md:h-16 md:gap-3 lg:px-16 xl:h-(--nav-height) xl:px-(--nav-pad-x)">
+        {/* Left: the hamburger stays in the top-left corner on every screen size */}
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-3 md:shrink-0 md:gap-5 xl:gap-(--nav-gap-left)">
+          <button
+            type="button"
+            onClick={() => setOpenMenu((cur) => (cur === "nav" ? null : "nav"))}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={NAV_COPY.openMenuLabel}
+            className="-ml-1.5 flex size-8 shrink-0 cursor-pointer items-center justify-center text-primary md:ml-0 md:size-10 md:rounded-full md:border md:border-neutral-outline/60 xl:size-(--nav-pill-h)"
+          >
+            <MenuIcon size={20} className="xl:size-(--nav-icon)" />
+          </button>
+
+          <Link
+            href={ROUTES.home}
+            className="flex min-w-0 items-center gap-1"
+            aria-label={NAV_COPY.brandAriaLabel}
+          >
             <Image
               src="/images/logo.png"
               alt=""
               width={88}
               height={74}
               preload
-              className="h-9 w-auto xl:h-(--nav-logo-h)"
+              className="h-7 w-auto shrink-0 md:h-9 xl:h-(--nav-logo-h)"
             />
+            <span className="truncate text-wordmark font-bold tracking-tight md:hidden">
+              <span className="text-orange-text">{NAV_COPY.brandNameStart}</span>
+              <span className="text-blue">{NAV_COPY.brandNameEnd}</span>
+            </span>
           </Link>
 
           <Link
             href={PRIMARY_LINK.href}
             aria-current="page"
-            className={`${pill} pill-orange hidden h-10 gap-2 border-2 border-orange px-4 text-base font-medium text-primary sm:flex xl:h-(--nav-pill-h) xl:gap-(--nav-pill-gap) xl:px-(--nav-pill-px) xl:text-(length:--nav-font)`}
+            className={`${PILL_CLASS} pill-orange hidden h-10 gap-2 border-2 border-orange px-4 text-base font-medium text-primary xl:flex xl:h-(--nav-pill-h) xl:gap-(--nav-pill-gap) xl:px-(--nav-pill-px) xl:text-(length:--nav-font)`}
           >
             <PrimaryIcon size={18} className="shrink-0 text-yellow xl:size-(--nav-icon)" />
             {PRIMARY_LINK.label}
@@ -68,7 +129,7 @@ export default function Navbar({ onConnect }) {
 
           <nav
             aria-label="Primary"
-            className={`${pill} hidden h-10 gap-1 border-neutral-outline/60 px-2 xl:flex xl:h-(--nav-pill-h) xl:px-(--nav-group-px)`}
+            className={`${PILL_CLASS} hidden h-10 gap-1 border-neutral-outline/60 px-2 xl:flex xl:h-(--nav-pill-h) xl:px-(--nav-group-px)`}
           >
             {NAV_LINKS.map(({ label, href, icon }) => {
               const NavIcon = NAV_ICONS[icon];
@@ -86,84 +147,97 @@ export default function Navbar({ onConnect }) {
           </nav>
         </div>
 
-        {/* Right: theme, SIGNAL, Connect, menu */}
-        <div className="flex shrink-0 items-center gap-2 sm:gap-4 xl:gap-(--nav-gap-right)">
-          <ThemeToggle className="hidden sm:flex" />
+        {/* Right: theme switch (md up), then Connect until the visitor connects and
+            the SIGNAL dropdown after, on every screen size; then the account menu
+            on phones */}
+        <div className="flex shrink-0 items-center gap-1.5 md:gap-4 xl:gap-(--nav-gap-right)">
+          <ThemeToggle className="hidden md:flex" />
 
-          <div
-            className={`${pill} hidden h-10 gap-2 border-2 border-yellow/80 px-4 md:flex xl:h-(--nav-pill-h) xl:gap-(--nav-pill-gap) xl:px-(--nav-pill-px)`}
-          >
-            <span
-              aria-hidden="true"
-              className="size-2 rounded-full bg-yellow shadow-[0_0_6px_var(--yellow)] xl:size-2.5"
-            />
-            <span className="text-base font-bold tracking-tight text-yellow xl:text-(length:--nav-font)">
-              {NAV_COPY.signalLabel}
-            </span>
-            <span className="text-base font-medium text-primary xl:text-(length:--nav-font)">
-              {SIGNAL_BALANCE}
-            </span>
-            <ChevronIcon direction="down" size={12} className="text-yellow" />
-          </div>
+          {connected ? (
+            <div className="relative">
+              <button
+                type="button"
+                aria-expanded={signalOpen}
+                aria-haspopup="menu"
+                onClick={() => setOpenMenu((cur) => (cur === "signal" ? null : "signal"))}
+                className={`${PILL_CLASS} h-8 cursor-pointer gap-1 border-2 border-yellow/80 px-2.5 md:h-10 md:gap-2 md:px-4 xl:h-(--nav-pill-h) xl:gap-(--nav-pill-gap) xl:px-(--nav-pill-px)`}
+              >
+                <span
+                  aria-hidden="true"
+                  className="hidden size-2 rounded-full bg-yellow shadow-[0_0_6px_var(--yellow)] md:block xl:size-2.5"
+                />
+                <span className="text-xs font-bold tracking-tight text-yellow md:text-base xl:text-(length:--nav-font)">
+                  {NAV_COPY.signalLabel}
+                </span>
+                <span className="text-xs font-medium text-yellow md:text-base md:text-primary xl:text-(length:--nav-font)">
+                  {SIGNAL_BALANCE.toLocaleString("en-US")}
+                </span>
+                <ChevronIcon
+                  direction="down"
+                  size={12}
+                  className={`text-yellow transition-transform ${signalOpen ? "rotate-180" : ""}`}
+                />
+              </button>
 
-          <button
-            type="button"
-            onClick={onConnect}
-            className={`${pill} pill-orange h-10 cursor-pointer gap-2 border-2 border-orange px-3 text-sm font-medium text-primary sm:px-4 sm:text-base xl:h-(--nav-pill-h) xl:gap-(--nav-pill-gap) xl:px-(--nav-pill-px) xl:text-(length:--nav-font)`}
-          >
-            <ConnectIcon size={16} className="shrink-0 text-yellow xl:size-(--nav-icon)" />
-            {NAV_COPY.connectLabel}
-          </button>
+              {signalOpen ? (
+                <div role="menu" aria-label={NAV_COPY.signalMenuTitle} className={POPOVER_CLASS}>
+                  <div className="flex items-center justify-between border-b border-blue/20 pb-2">
+                    <span className="text-xs font-semibold uppercase tracking-wide text-muted">
+                      {NAV_COPY.signalMenuTitle}
+                    </span>
+                    <span className="text-sm font-bold text-yellow">
+                      {SIGNAL_BALANCE.toLocaleString("en-US")} {NAV_COPY.signalLabel}
+                    </span>
+                  </div>
+                  <div className="mt-2 flex flex-col gap-1.5 text-sm">
+                    <div className="flex items-center justify-between text-body">
+                      <span className="text-muted">{NAV_COPY.signalNetworkLabel}</span>
+                      <span className="font-semibold text-primary">
+                        {NAV_COPY.signalNetworkValue}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between text-body">
+                      <span className="text-muted">{NAV_COPY.signalStatusLabel}</span>
+                      <span className="font-semibold text-blue">{NAV_COPY.signalStatusValue}</span>
+                    </div>
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          ) : (
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded={connectOpen}
+              onClick={() => setOpenMenu("connect")}
+              className={`pill-orange-neon flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-sm font-medium text-primary transition md:h-10 md:gap-2 md:px-4 md:text-base xl:h-(--nav-pill-h) xl:gap-(--nav-pill-gap) xl:px-(--nav-pill-px) xl:text-(length:--nav-font)`}
+            >
+              <ConnectIcon size={16} className="shrink-0 text-yellow xl:size-(--nav-icon)" />
+              {NAV_COPY.connectLabel}
+            </button>
+          )}
 
-          <button
-            type="button"
-            onClick={() => setMenuOpen((open) => !open)}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            aria-label={menuOpen ? NAV_COPY.closeMenuLabel : NAV_COPY.openMenuLabel}
-            className={`${pill} size-10 cursor-pointer justify-center border-neutral-outline/60 text-primary xl:hidden`}
-          >
-            {menuOpen ? <CloseIcon size={20} /> : <MenuIcon size={20} />}
-          </button>
+          {/* Account menu: phones only, whether or not the visitor has connected
+              (from md up the theme switch is in the bar and Profile is a page link) */}
+          <span aria-hidden="true" className="hidden h-6 w-px bg-divider/40 xs:block md:hidden" />
+          <ProfileMenu
+            className="md:hidden"
+            open={profileOpen}
+            onToggle={() => setOpenMenu((cur) => (cur === "profile" ? null : "profile"))}
+            onClose={() => setOpenMenu(null)}
+            onDisconnect={handleDisconnect}
+          />
         </div>
       </div>
 
-      {/* Menu for screens narrower than xl, where the grouped links are hidden */}
-      {menuOpen ? (
-        <div
-          id="mobile-menu"
-          className="border-t border-white/10 bg-nav/95 px-4 pb-5 pt-3 backdrop-blur-md sm:px-8 xl:hidden light:border-black/5"
-        >
-          <nav aria-label="Mobile" className="flex flex-col gap-1">
-            {[PRIMARY_LINK, ...NAV_LINKS].map(({ label, href, icon }) => {
-              const NavIcon = NAV_ICONS[icon];
-              const isPrimary = label === PRIMARY_LINK.label;
-              return (
-                <Link
-                  key={label}
-                  href={href}
-                  onClick={() => setMenuOpen(false)}
-                  aria-current={isPrimary ? "page" : undefined}
-                  className={`flex h-12 items-center gap-3 rounded-xl px-3 text-base font-medium transition ${
-                    isPrimary ? "bg-orange-fill text-primary" : "text-body hover:bg-control"
-                  }`}
-                >
-                  <NavIcon size={20} className={isPrimary ? "text-yellow" : ""} />
-                  {label}
-                </Link>
-              );
-            })}
-          </nav>
-          <div className="mt-3 flex items-center justify-between gap-3 border-t border-white/10 pt-4 light:border-black/5">
-            <div className="flex items-center gap-2 text-base">
-              <span aria-hidden="true" className="size-2 rounded-full bg-yellow" />
-              <span className="font-bold text-yellow">{NAV_COPY.signalLabel}</span>
-              <span className="font-medium text-primary">{SIGNAL_BALANCE}</span>
-            </div>
-            <ThemeToggle className="sm:hidden" />
-          </div>
-        </div>
-      ) : null}
+      {/* Hamburger drawer, on every screen size */}
+      <HamburgerMenu open={menuOpen} onClose={() => setOpenMenu(null)} />
+
+      <ConnectModal
+        open={connectOpen}
+        onClose={() => setOpenMenu(null)}
+        onSelect={handleConnectSelect}
+      />
     </header>
   );
 }

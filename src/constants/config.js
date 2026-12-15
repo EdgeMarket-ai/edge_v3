@@ -4,9 +4,16 @@ export const APP_METADATA = {
 };
 
 export const MARKET_DATE_LOCALE = "en-GB";
+// Mobile market cards show the date month first ("Nov 13")
+export const MARKET_SHORT_DATE_LOCALE = "en-US";
 
 export const MARKET_DATE_FORMAT_OPTIONS = {
   day: "numeric",
   month: "short",
   timeZone: "UTC",
+};
+
+// Match Tailwind's breakpoints so JS layout switches line up with the CSS ones.
+export const MEDIA_QUERIES = {
+  mdUp: "(min-width: 48rem)",
 };

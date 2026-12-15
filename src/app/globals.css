@@ -11,8 +11,8 @@
   color-scheme: dark;
 
   /* Surfaces */
-  --page: #04121b;
-  --nav: #06131c;
+  --page: #06131d;
+  --nav: #06131d;
   --surface: #0d1b28;
   --card: #0b1723;
   --control: #132539;
@@ -27,6 +27,8 @@
 
   /* Accents */
   --yellow: #fee334;
+  --gold: #f5c518;
+  --danger: #ff5a5a;
   --chevron: #ffe846;
   --orange: #ffb869;
   --orange-text: #f8ae29;
@@ -60,6 +62,8 @@
   --divider: #94a3b8;
 
   --yellow: #b7791f;
+  --gold: #b7791f;
+  --danger: #c62828;
   --chevron: #b7791f;
   --orange: #f08a1e;
   --orange-text: #d97706;
@@ -90,6 +94,8 @@
   --color-divider: var(--divider);
 
   --color-yellow: var(--yellow);
+  --color-gold: var(--gold);
+  --color-danger: var(--danger);
   --color-chevron: var(--chevron);
   --color-orange: var(--orange);
   --color-orange-text: var(--orange-text);
@@ -115,11 +121,48 @@
   --color-purple-tile: #9e43ff;
   --color-purple-glow: #7c3aed;
 
-  /* CTA gradient stops & border */
-  --color-cta-start: #ffd344;
-  --color-cta-mid: #feaa02;
-  --color-cta-end: #fcc31d;
-  --color-cta-border: #ffe985;
+  /* CTA gradient stops & border (sampled from Figma canvas) */
+  --color-cta-start: #fecc44;
+  --color-cta-mid: #feab04;
+  --color-cta-end: #fec529;
+  --color-cta-border: #fef289;
+
+  /* Market card banner overlays (MarketCard.jsx). Drawn over photos, so they
+     stay the same in both themes; sampled from the Figma card. */
+  --color-active-badge: #77f8a6;
+  --color-banner-yellow: #ffe32b;
+  --color-banner-league: #f7cb22;
+  --color-banner-badge: #0a1113;
+  --color-banner-pill: #121731;
+  --color-banner-pill-border: #8f93a6;
+  --color-banner-emblem: #1b274c;
+  --color-banner-shade: #02070c;
+
+  /* Hamburger menu (HamburgerMenu.jsx), sampled from the Mobile / Menu design:
+     the "Market" half of its wordmark, its section dividers and the dim layer
+     over the page behind it */
+  --color-brand-blue: #38a7ff;
+  --color-menu-line: #3a76c6;
+  --color-backdrop: #02070cb3;
+
+  /* Telegram's badge in the Connect modal (ConnectModal.jsx), its brand blue */
+  --color-telegram: #2aabee;
+
+  /* Social Signals megaphone in the account dropdown (ProfileMenu.jsx), from its SVG */
+  --color-icon-purple: #b04bff;
+
+  /* Neon orange pill (.pill-orange-neon: the Connect button and the modal's wallet
+     button), from the Figma "Connect wallet" button: gold-white glints and a dark
+     fill. Its stroke and glows reuse the Crypto tile's FFC06B / FFB332 / FF7800. */
+  --color-neon-stroke: #fff7d7;
+  --color-neon-fill: #141416;
+
+  /* Connect modal (.modal-neon), from the Figma "Connect Modal" frame */
+  --color-modal-top: #06132f;
+  --color-modal-bottom: #030a1e;
+  --color-modal-stroke: #c3edff;
+  --color-modal-glow: #3a84f1a6;
+  --color-modal-inner-glow: #3a84f147;
 
   /* Category tile borders & glows (drawn over photos, so theme-independent) */
   --color-arrow-glow: #377cf0ba;
@@ -136,13 +179,42 @@
   --color-entertainment-border: #f0baff;
   --color-entertainment-glow: #9328fff2;
 
+  /* Phones 400px and wider: room in the top bar for the account button's chevron
+     and divider (Navbar.jsx, ProfileMenu.jsx) */
+  --breakpoint-xs: 25rem;
+
   /* Type sizes from the design that aren't on Tailwind's scale */
+  --text-10: 10px;
+  --text-13: 13px;
+  --text-15: 15px;
   --text-19: 19px;
   --text-21: 21px;
   --text-22: 22px;
   --text-25: 25px;
   --text-26: 26px;
   --text-58: 58px;
+
+  /* Market card banner text, as a share of the banner's width (cqw) so it
+     scales with the photo; the Figma banner is 462px wide (13px and 26px) */
+  --text-banner-label: 2.81cqw;
+  --text-banner-title: 5.63cqw;
+  /* Mobile card title (no emblems beside it, so it runs a little smaller) */
+  --text-banner-title-compact: 4.9cqw;
+
+  /* "EdgeMarket" wordmark in the mobile top bar: 18px, easing down to 16px on
+     the narrowest phones so the bar still fits on one line at 360px */
+  --text-wordmark: clamp(1rem, 4.6vw, 1.125rem);
+
+  /* Filter pills in the mobile filter bar: 14px, easing down to 12px on the
+     narrowest phones so Categories, Create Market, shuffle and search share one row */
+  --text-filter-pill: clamp(0.75rem, 3.4vw, 0.875rem);
+
+  /* Bottom tab bar labels: 12px, easing down to about 11px on the narrowest
+     phones so "Leaderboard" fits in a fifth of a 360px screen */
+  --text-tab-label: clamp(0.625rem, 3.1vw, 0.75rem);
+
+  /* "TRUTH VALIDATION LAYER" under the wordmark in the hamburger menu */
+  --text-menu-tagline: 7px;
 }
 
 /* Header sizes from xl (1280px) up, reaching the Figma sizes at the 1728px design
@@ -170,6 +242,30 @@
   --toggle-inset: clamp(4px, 0.289vw, 5px);
 }
 
+/* While the hamburger menu or a modal is open, page scrolling stops, which hides
+   the page's scrollbar. useScrollLock (hooks/useScrollLock.js) sets
+   --scroll-lock-gap to that scrollbar's width so the page (body padding) and the
+   fixed bottom tab bar (BottomNav.jsx) keep their width instead of shifting. */
+@layer base {
+  :root {
+    --scroll-lock-gap: 0px;
+  }
+
+  body {
+    padding-right: var(--scroll-lock-gap);
+  }
+}
+
+/* Scrollable rows that swipe by touch and show no scrollbar
+   (the category row below md in MarketsHero.jsx) */
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* Market carousel pagination dots (Swiper bullets) */
 @layer components {
   .market-dot {
@@ -188,6 +284,18 @@
     opacity: 1;
     transform: scale(1.25);
     box-shadow: 0 0 8px var(--yellow);
+  }
+
+  /* Carousels (Swiper) pad their sides so the outer cards' glow isn't cut off.
+     In loop mode the neighbouring slides would peek into that padding next to
+     the arrows; Swiper marks the slides inside the content area with
+     .swiper-slide-visible (needs watchSlidesProgress), so the rest are hidden. */
+  .carousel-hide-peek .swiper-slide {
+    transition: opacity 150ms;
+  }
+
+  .carousel-hide-peek .swiper-slide:not(.swiper-slide-visible) {
+    opacity: 0;
   }
 
   .carousel-arrow-btn {
@@ -225,6 +333,54 @@
     }
   }
 
+  /* Globe photo behind the top of the markets page (app/(public)/page.js).
+     - Below md (mobile design): the whole photo, 56% wide, right-aligned just
+       under the 56px top bar. Its bottom edge, where the photo cuts the globe
+       off, fades out.
+     - From md up (Figma "Markets Landing", fitted to the design render): the
+       photo is 121.6% of the page width, shifted 12.5% left, with its top
+       behind the top bar, so only the upper part of the globe shows. A diagonal
+       fade leaves the top right clear and blends into the page towards the
+       bottom left, reaching the page colour by the top of the market cards.
+       Every size is a fraction of the page width, so the crop is the same on
+       every screen.
+     - `lighten` drops the photo's black space where it's darker than the page,
+       so the photo's edges never show as a box. */
+  .hero-globe {
+    position: absolute;
+    z-index: -10;
+    top: 3.5rem;
+    right: 0;
+    width: 56%;
+    pointer-events: none;
+    opacity: var(--globe-opacity);
+    mix-blend-mode: lighten;
+    mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  }
+
+  @media (min-width: 48rem) {
+    .hero-globe {
+      top: 0.6vw;
+      right: auto;
+      left: -12.5%;
+      width: 121.6%;
+      mask-image: linear-gradient(192.5deg, #000 15%, transparent 45%);
+    }
+  }
+
+  [data-theme="light"] .hero-globe {
+    mix-blend-mode: normal;
+  }
+
+  /* Active tab in the mobile bottom bar (BottomNav.jsx) */
+  .nav-tab-active {
+    filter: drop-shadow(0 0 6px var(--color-orange-glow));
+  }
+
+  [data-theme="light"] .nav-tab-active {
+    filter: none;
+  }
+
   .btn-predict {
     background: linear-gradient(
       180deg,
@@ -245,6 +401,56 @@
     box-shadow:
       0 0 18px rgba(37, 99, 235, 0.55),
       inset 0 0 20px rgba(37, 99, 235, 0.24);
+  }
+
+  /* Figma "Connect wallet" button: a golden stroke with gold-white glints on its
+     top and bottom edges, and a soft orange glow fading out about 9px on both
+     sides of the stroke, on a near-black fill */
+  .pill-orange-neon {
+    position: relative;
+    border: 2px solid var(--color-crypto-border);
+    background: var(--color-neon-fill);
+    box-shadow:
+      0 0 3px 1px var(--color-crypto-halo),
+      0 0 12px 1px var(--color-crypto-glow),
+      inset 0 0 3px 1px var(--color-crypto-halo),
+      inset 0 0 12px 1px var(--color-crypto-glow);
+  }
+
+  .pill-orange-neon:hover {
+    box-shadow:
+      0 0 4px 1px var(--color-crypto-halo),
+      0 0 18px 3px var(--color-crypto-glow),
+      inset 0 0 4px 1px var(--color-crypto-halo),
+      inset 0 0 16px 2px var(--color-crypto-glow);
+  }
+
+  .pill-orange-neon::before,
+  .pill-orange-neon::after {
+    content: "";
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--color-neon-stroke), transparent);
+    pointer-events: none;
+  }
+
+  .pill-orange-neon::before {
+    top: -2px;
+  }
+
+  .pill-orange-neon::after {
+    bottom: -2px;
+  }
+
+  /* Figma "Connect Modal": deep navy gradient, pale blue stroke, blue glow */
+  .modal-neon {
+    border: 2px solid var(--color-modal-stroke);
+    background: linear-gradient(180deg, var(--color-modal-top) 0%, var(--color-modal-bottom) 100%);
+    box-shadow:
+      0 0 22px 2px var(--color-modal-glow),
+      inset 0 0 18px var(--color-modal-inner-glow);
   }
 
   .surface-neon-blue {
@@ -307,6 +513,24 @@
   [data-theme="light"] .surface-neon-blue {
     background: rgba(255, 255, 255, 0.92);
     box-shadow: 0 6px 24px rgba(37, 99, 235, 0.1);
+  }
+
+  [data-theme="light"] .pill-orange-neon,
+  [data-theme="light"] .pill-orange-neon:hover {
+    border-color: var(--orange);
+    background: var(--orange-fill);
+    box-shadow: 0 4px 16px rgba(240, 138, 30, 0.3);
+  }
+
+  [data-theme="light"] .pill-orange-neon::before,
+  [data-theme="light"] .pill-orange-neon::after {
+    display: none;
+  }
+
+  [data-theme="light"] .modal-neon {
+    border-color: var(--blue);
+    background: var(--card);
+    box-shadow: 0 12px 40px rgba(37, 99, 235, 0.2);
   }
 
   [data-theme="light"] .pill-orange,
