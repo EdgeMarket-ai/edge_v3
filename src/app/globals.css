@@ -168,6 +168,11 @@
   --color-neon-stroke: #fff7d7;
   --color-neon-fill: #141416;
 
+  /* Theme switch knob (ThemeToggle.jsx): orange gradient with a gold rim, no glow */
+  --color-sun-top: #ffc84b;
+  --color-sun-bottom: #ff8009;
+  --color-sun-rim: #ffc65c;
+
   /* Connect modal (.modal-neon), from the Figma "Connect Modal" frame */
   --color-modal-top: #06132f;
   --color-modal-bottom: #030a1e;
@@ -253,8 +258,9 @@
   --nav-logo-h: clamp(2.25rem, 2.431vw, 2.625rem);
   --toggle-w: clamp(72px, 5.324vw, 92px);
   --toggle-h: clamp(36px, 2.488vw, 43px);
-  --toggle-thumb: clamp(28px, 1.91vw, 33px);
-  --toggle-inset: clamp(4px, 0.289vw, 5px);
+  /* The knob covers the track's full height, border included */
+  --toggle-inset: -1px;
+  --toggle-thumb: var(--toggle-h);
 }
 
 /* While the hamburger menu or a modal is open, page scrolling stops, which hides
@@ -523,6 +529,12 @@
     border: 2px solid var(--color-banner-yellow);
     background: linear-gradient(180deg, var(--color-league-badge-top) 0%, var(--color-league-badge-bottom) 100%);
     box-shadow: 0 0 8px var(--color-league-badge-glow);
+  }
+
+  /* Theme switch knob: fills the track's height, orange gradient, gold rim */
+  .toggle-sun {
+    border: 2px solid var(--color-sun-rim);
+    background: linear-gradient(180deg, var(--color-sun-top) 0%, var(--color-sun-bottom) 100%);
   }
 
   /* Figma "Connect Modal": deep navy gradient, pale blue stroke, blue glow */

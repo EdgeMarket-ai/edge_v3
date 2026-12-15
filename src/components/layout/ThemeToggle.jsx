@@ -25,17 +25,17 @@ export default function ThemeToggle({ className = "" }) {
       aria-label="Switch between light and dark theme"
       // --thumb / --inset size the knob; inside the header they follow the
       // --toggle-* variables (globals.css) from xl up so the toggle scales with the nav.
-      className={`relative flex h-9 w-[76px] shrink-0 cursor-pointer items-center justify-between rounded-full border border-neutral-outline/70 bg-page/60 px-(--inset) transition [--inset:4px] [--thumb:1.75rem] hover:border-neutral-outline xl:h-(--toggle-h,2.25rem) xl:w-(--toggle-w,76px) xl:[--inset:var(--toggle-inset,4px)] xl:[--thumb:var(--toggle-thumb,1.75rem)] ${className}`}
+      className={`relative flex h-9 w-[76px] shrink-0 cursor-pointer items-center justify-between rounded-full border border-neutral-outline/70 bg-page/60 px-(--inset) transition [--inset:-1px] [--thumb:2.25rem] hover:border-neutral-outline xl:h-(--toggle-h,2.25rem) xl:w-(--toggle-w,76px) xl:[--inset:var(--toggle-inset,-1px)] xl:[--thumb:var(--toggle-thumb,2.25rem)] ${className}`}
     >
       <span
         aria-hidden="true"
-        className="absolute top-1/2 right-(--inset) size-(--thumb) -translate-y-1/2 rounded-full bg-sun shadow-[0_0_12px_#ff9203] transition-[right] duration-200 light:right-[calc(100%_-_var(--thumb)_-_var(--inset))]"
+        className="toggle-sun absolute top-1/2 right-(--inset) size-(--thumb) -translate-y-1/2 rounded-full transition-[right] duration-200 light:right-[calc(100%_-_var(--thumb)_-_var(--inset))]"
       />
       <span className="relative grid size-(--thumb) place-items-center">
-        <MoonIcon size={16} className="text-primary light:text-on-accent xl:size-[calc(var(--thumb)*0.55)]" />
+        <MoonIcon size={18} fill="currentColor" className="text-primary light:text-neon-stroke xl:size-[calc(var(--thumb)*0.52)]" />
       </span>
       <span className="relative grid size-(--thumb) place-items-center">
-        <SunlightIcon size={18} className="text-on-accent light:text-muted xl:size-[calc(var(--thumb)*0.64)]" />
+        <SunlightIcon size={20} className="text-neon-stroke light:text-muted xl:size-[calc(var(--thumb)*0.6)]" />
       </span>
     </button>
   );
