@@ -110,7 +110,15 @@ export default function Navbar({ onConnect }) {
               width={88}
               height={74}
               preload
-              className="h-7 w-auto shrink-0 md:h-9 xl:h-(--nav-logo-h)"
+              className="h-7 w-auto shrink-0 md:h-9 xl:h-(--nav-logo-h) light:hidden"
+            />
+            <Image
+              src="/images/logo2.png"
+              alt=""
+              width={1297}
+              height={1213}
+              preload
+              className="hidden h-7 w-auto shrink-0 md:h-9 xl:h-(--nav-logo-h) light:block"
             />
             <span className="truncate text-wordmark font-bold tracking-tight md:hidden">
               <span className="text-orange-text">{NAV_COPY.brandNameStart}</span>

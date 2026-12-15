@@ -224,3 +224,11 @@ web/
 - **Paginated Dropdowns (`limit=10` + Infinite Scroll):** Dropdowns backed by paginated APIs (such as `ReactSelect` country selectors) must never fetch oversized pages (e.g., `limit=250` or `limit=100`). Always use `limit=10`, load page 1 lazily on `onMenuOpen` (keeping page mount to 1 API call), and fetch subsequent pages on `onMenuScrollToBottom` (reusing `src/hooks/usePaginatedCountryOptions.js` for countries).
 - **Centralized Custom Hooks & Debounce (`src/hooks/`):** All reusable custom React hooks belong in `src/hooks/` (never in `src/lib/`). Always use `useDebouncedValue` (with `DEFAULT_SEARCH_DEBOUNCE_MS` in `src/hooks/useDebouncedValue.js`) for search input debouncing rather than inline `setTimeout` blocks so timing is controlled from a single place.
 - **Additive Changes Only — Never Modify Admin Code When Integrating User/Public APIs:** When integrating user-panel or public features in shared files (such as `src/services/*Service.js`, or shared hooks), add new methods additively and **never modify, rename, break, or remove existing Admin Panel service functions, signatures, or behaviors**.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

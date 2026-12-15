@@ -1,5 +1,6 @@
 export const ROUTES = {
-  home: "/",
+  // The predict (markets) page is the home page; "/" redirects here
+  home: "/predict",
   validation: "#validation",
   socialSignals: "#social-signals",
   leaderboard: "#leaderboard",
@@ -27,3 +28,10 @@ export const ROUTES = {
   status: "#status",
   tour: "#tour",
 };
+
+// A market's "Place Your Prediction" page (/predict/[id]); `pick` preselects an
+// outcome there
+export function marketPath(id, pick) {
+  const path = `${ROUTES.home}/${id}`;
+  return pick ? `${path}?pick=${encodeURIComponent(pick)}` : path;
+}

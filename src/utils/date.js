@@ -1,5 +1,6 @@
 import {
   MARKET_DATE_FORMAT_OPTIONS,
+  MARKET_EVENT_DATE_FORMAT_OPTIONS,
   MARKET_DATE_LOCALE,
   MARKET_SHORT_DATE_LOCALE,
 } from "@/constants/config";
@@ -14,6 +15,13 @@ export function formatMarketEndDate(iso) {
 // "Nov 13", for the meta row on mobile market cards.
 export function formatMarketShortDate(iso) {
   return new Intl.DateTimeFormat(MARKET_SHORT_DATE_LOCALE, MARKET_DATE_FORMAT_OPTIONS).format(
+    new Date(iso),
+  );
+}
+
+// "Thu, Nov 13, 2026", for the event date on the market page.
+export function formatMarketEventDate(iso) {
+  return new Intl.DateTimeFormat(MARKET_SHORT_DATE_LOCALE, MARKET_EVENT_DATE_FORMAT_OPTIONS).format(
     new Date(iso),
   );
 }

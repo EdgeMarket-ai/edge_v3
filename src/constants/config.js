@@ -7,6 +7,15 @@ export const MARKET_DATE_LOCALE = "en-GB";
 // Mobile market cards show the date month first ("Nov 13")
 export const MARKET_SHORT_DATE_LOCALE = "en-US";
 
+// "Thu, Nov 13, 2026" on the market page
+export const MARKET_EVENT_DATE_FORMAT_OPTIONS = {
+  weekday: "short",
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+};
+
 export const MARKET_DATE_FORMAT_OPTIONS = {
   day: "numeric",
   month: "short",

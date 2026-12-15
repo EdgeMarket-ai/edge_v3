@@ -126,10 +126,7 @@ export const MARKET_CARD_COPY = {
   vsLabel: "vs",
   participantsLabel: "Participants",
   marketEndsLabel: "Market Ends:",
-  pickOutcomeHint: "Pick an outcome first.",
   predictNowLabel: "Predict Now",
-  predictedPrefix: "Predicted:",
-  changePredictionLabel: "Change prediction",
   // Mobile card: "Earn +5 SIGNAL for a correct prediction"
   earnPrefix: "Earn",
   earnReward: "+5 SIGNAL",

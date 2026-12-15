@@ -37,10 +37,13 @@ export { default as MegaphoneIcon } from "./megaphone";
 export { default as SettingsIcon } from "./settings";
 export { default as LogoutIcon } from "./logout";
 export { default as TrendingUpIcon } from "./trending-up";
+export { default as InfoIcon } from "./info";
+export { default as HistoryIcon } from "./history";
+export { default as CalendarIcon } from "./calendar";
+export { default as BarChartIcon } from "./bar-chart";
 
 // Hand-drawn stand-ins: replace with Figma exports when available
 export { default as ArrowRightIcon } from "./arrow-right";
-export { default as BarChartIcon } from "./bar-chart";
 export { default as CheckIcon } from "./check";
 export { default as ChevronIcon } from "./chevron";
 export { default as CloseIcon } from "./close";

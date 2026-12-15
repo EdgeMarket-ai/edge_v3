@@ -1,7 +1,7 @@
 import { ROUTES } from "./routes";
 
 // `icon` maps to the NAV_ICONS registry exported from components/layout/Navbar.jsx.
-export const PRIMARY_LINK = { label: "Markets", href: ROUTES.home, icon: "trend" };
+export const PRIMARY_LINK = { label: "Predict", href: ROUTES.home, icon: "trend" };
 
 export const NAV_LINKS = [
   { label: "Validate", href: ROUTES.validation, icon: "shield" },

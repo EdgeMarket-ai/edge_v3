@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRightIcon,
   BarChartIcon,
-  CheckIcon,
   DiamondIcon,
   HeartbeatIcon,
   PeopleIcon,
@@ -14,6 +14,7 @@ import {
   TrophyIcon,
 } from "@/components/icons";
 import { MARKET_CARD_COPY, MARKET_OPTION_STYLES } from "@/constants/markets";
+import { marketPath } from "@/constants/routes";
 import { formatMarketEndDate, formatMarketShortDate } from "@/utils/date";
 
 /**
@@ -24,18 +25,8 @@ import { formatMarketEndDate, formatMarketShortDate } from "@/utils/date";
  */
 export default function MarketCard({ market, eager = false, compact = false }) {
   const [selectedId, setSelectedId] = useState(null);
-  const [placed, setPlaced] = useState(false);
-  const [showHint, setShowHint] = useState(false);
   const [chainToast, setChainToast] = useState(false);
-  const selected = market.options.find((option) => option.id === selectedId);
 
-  function handlePredict() {
-    if (!selected) {
-      setShowHint(true);
-      return;
-    }
-    setPlaced(true);
-  }
 
   const designedBanner = Boolean(market.bannerShowsDetails);
 
@@ -59,15 +50,9 @@ export default function MarketCard({ market, eager = false, compact = false }) {
             key={option.id}
             type="button"
             aria-pressed={isSelected}
-            disabled={placed}
-            onClick={() => {
-              setSelectedId(isSelected ? null : option.id);
-              setShowHint(false);
-            }}
-            className={`@container h-10 cursor-pointer rounded-[14px] border-2 px-1 font-bold text-primary transition disabled:cursor-default disabled:opacity-60 @[340px]:h-11 @[440px]:h-[50px] ${
+            onClick={() => setSelectedId(isSelected ? null : option.id)}
+            className={`@container h-10 cursor-pointer rounded-[14px] border-2 px-1 font-bold text-primary transition @[340px]:h-11 @[440px]:h-[50px] ${
               isSelected ? style.selected : style.idle
-            } ${
-              isSelected && placed ? "disabled:opacity-100" : ""
             }`}
           >
             {/* Long labels ("N. Macedonia") shrink to fit their button: the size is
@@ -87,47 +72,20 @@ export default function MarketCard({ market, eager = false, compact = false }) {
     </div>
   );
 
+  // Predict Now opens the market's "Place Your Prediction" page, carrying over the
+  // outcome picked here (if any)
   const actions = (
-    <>
-      {showHint && !selected ? (
-        <p role="alert" className="text-center text-sm font-semibold text-orange-text">
-          {MARKET_CARD_COPY.pickOutcomeHint}
-        </p>
-      ) : null}
-
-      <button
-        type="button"
-        onClick={handlePredict}
-        disabled={placed}
-        className={`btn-predict mt-auto flex w-full cursor-pointer items-center justify-center gap-2 rounded-full font-extrabold text-on-accent transition hover:brightness-105 active:scale-[0.99] disabled:cursor-default ${
-          compact
-            ? "h-9 text-base italic"
-            : "h-11 text-base @[340px]:text-lg @[440px]:h-[49px] @[440px]:text-25"
-        }`}
-      >
-        {placed ? (
-          <>
-            {MARKET_CARD_COPY.predictedPrefix} {selected.label}
-            <CheckIcon size={20} />
-          </>
-        ) : (
-          <>
-            {MARKET_CARD_COPY.predictNowLabel}
-            <ArrowRightIcon size={20} className={compact ? "" : "@[440px]:size-6"} />
-          </>
-        )}
-      </button>
-
-      {placed ? (
-        <button
-          type="button"
-          onClick={() => setPlaced(false)}
-          className="cursor-pointer self-center text-sm font-semibold text-body underline underline-offset-4"
-        >
-          {MARKET_CARD_COPY.changePredictionLabel}
-        </button>
-      ) : null}
-    </>
+    <Link
+      href={marketPath(market.id, selectedId)}
+      className={`btn-predict mt-auto flex w-full cursor-pointer items-center justify-center gap-2 rounded-full font-extrabold text-on-accent transition hover:brightness-105 active:scale-[0.99] ${
+        compact
+          ? "h-9 text-base italic"
+          : "h-11 text-base @[340px]:text-lg @[440px]:h-[49px] @[440px]:text-25"
+      }`}
+    >
+      {MARKET_CARD_COPY.predictNowLabel}
+      <ArrowRightIcon size={20} className={compact ? "" : "@[440px]:size-6"} />
+    </Link>
   );
 
   return (
