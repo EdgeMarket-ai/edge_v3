@@ -16,7 +16,7 @@ export default function VoteHeader() {
         <h1 className="flex flex-wrap items-center gap-x-3 gap-y-1 leading-none">
           <PeopleIcon size={34} className="shrink-0 text-gold md:size-12 lg:size-16" />
           <span className="text-4xl font-extrabold italic text-primary md:text-5xl lg:text-6xl">{VOTE_COPY.title}</span>
-          <span className="rounded-full border-2 border-vote-cyan px-2.5 py-0.5 text-10 font-semibold tracking-wide whitespace-nowrap text-vote-cyan sm:text-xs lg:text-sm">
+          <span className="hidden sm:block rounded-full border-2 border-vote-cyan px-2.5 py-0.5 text-10 font-semibold tracking-wide whitespace-nowrap text-vote-cyan sm:text-xs lg:text-sm">
             {VOTE_COPY.badge}
           </span>
         </h1>
