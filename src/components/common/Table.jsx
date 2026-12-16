@@ -9,7 +9,7 @@ const FEATURES = tableFeatures({});
 /**
  * Shared data table on TanStack Table v9. `columns` are TanStack column definitions
  * (keep them at module scope); a column's `meta.className` styles its header and
- * cells (alignment, colour), and `meta.wrap` lets its cells wrap on phones.
+ * cells (alignment, colour), and `meta.wrap` lets its heading and cells wrap on phones.
  */
 export default function Table({ columns, data, getRowId, className = "" }) {
   const table = useTable({ features: FEATURES, columns, data, getRowId });
@@ -24,7 +24,9 @@ export default function Table({ columns, data, getRowId, className = "" }) {
                 <th
                   key={header.id}
                   scope="col"
-                  className={`px-1 py-2.5 font-medium whitespace-nowrap sm:px-2 ${header.column.columnDef.meta?.className ?? ""}`}
+                  className={`px-1 py-2.5 font-medium sm:px-2 ${
+                    header.column.columnDef.meta?.wrap ? "whitespace-normal sm:whitespace-nowrap" : "whitespace-nowrap"
+                  } ${header.column.columnDef.meta?.className ?? ""}`}
                 >
                   {header.isPlaceholder ? null : <table.FlexRender header={header} />}
                 </th>

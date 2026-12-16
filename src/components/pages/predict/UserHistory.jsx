@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { createColumnHelper } from "@tanstack/react-table";
+import Pagination from "@/components/common/Pagination";
 import Table from "@/components/common/Table";
-import { BarChartIcon, CheckIcon, ChevronIcon, CloseIcon, ProfileIcon } from "@/components/icons";
+import { BarChartIcon, CheckIcon, CloseIcon, ProfileIcon } from "@/components/icons";
 import {
   MARKET_DETAIL_COPY,
   USER_HISTORY,
@@ -51,9 +52,6 @@ const COLUMNS = [
   }),
 ];
 
-// Page buttons: first three, a gap, then the last page
-const PAGE_ITEMS = [1, 2, 3, "gap", USER_HISTORY_PAGES];
-
 /**
  * The visitor's past predictions (TanStack table) with a pager. Stand-in rows until
  * the history API exists; paging will then fetch each page from the API.
@@ -75,45 +73,17 @@ export default function UserHistory() {
         className="text-10 text-primary sm:text-sm 2xl:text-base"
       />
 
-      <nav aria-label={MARKET_DETAIL_COPY.pagesLabel} className="mt-3 flex items-center justify-center gap-1 text-sm text-primary md:text-base">
-        <button
-          type="button"
-          aria-label={MARKET_DETAIL_COPY.previousPageLabel}
-          disabled={page === 1}
-          onClick={() => setPage((p) => p - 1)}
-          className="grid size-8 cursor-pointer place-items-center rounded-full transition hover:bg-control/60 disabled:cursor-default disabled:opacity-40"
-        >
-          <ChevronIcon direction="left" size={12} />
-        </button>
-        {PAGE_ITEMS.map((item) =>
-          item === "gap" ? (
-            <span key={item} aria-hidden="true" className="px-1">
-              …
-            </span>
-          ) : (
-            <button
-              key={item}
-              type="button"
-              aria-current={item === page ? "page" : undefined}
-              onClick={() => setPage(item)}
-              className={`grid size-8 cursor-pointer place-items-center rounded-full font-semibold transition ${
-                item === page ? "border-2 border-yellow" : "hover:bg-control/60"
-              }`}
-            >
-              {item}
-            </button>
-          ),
-        )}
-        <button
-          type="button"
-          aria-label={MARKET_DETAIL_COPY.nextPageLabel}
-          disabled={page === USER_HISTORY_PAGES}
-          onClick={() => setPage((p) => p + 1)}
-          className="grid size-8 cursor-pointer place-items-center rounded-full transition hover:bg-control/60 disabled:cursor-default disabled:opacity-40"
-        >
-          <ChevronIcon direction="right" size={12} />
-        </button>
-      </nav>
+      <Pagination
+        page={page}
+        totalPages={USER_HISTORY_PAGES}
+        onPageChange={setPage}
+        labels={{
+          nav: MARKET_DETAIL_COPY.pagesLabel,
+          previous: MARKET_DETAIL_COPY.previousPageLabel,
+          next: MARKET_DETAIL_COPY.nextPageLabel,
+        }}
+        className="mt-3 text-sm md:text-base"
+      />
     </section>
   );
 }

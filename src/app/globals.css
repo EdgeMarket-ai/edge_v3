@@ -133,6 +133,8 @@
   /* Market card banner overlays (MarketCard.jsx). Drawn over photos, so they
      stay the same in both themes; sampled from the Figma card. */
   --color-active-badge: #77f8a6;
+  /* Filled tick circle in the Validations page's ACTIVE badges (white tick on it) */
+  --color-active-tick: #2eeb8b;
   --color-banner-yellow: #ffe32b;
   --color-banner-league: #f7cb22;
   --color-banner-badge: #0a1113;
@@ -214,6 +216,16 @@
      scales with the photo; the Figma banner is 462px wide (13px and 26px) */
   --text-banner-label: 2.81cqw;
   --text-banner-title: 5.63cqw;
+  /* Validations page banners, as shares of the banner's width (cqw) so the text
+     scales with the photo: the featured card and the smaller cards below it */
+  --text-vfeat-brand: 3.4cqw;
+  --text-vfeat-badge: 3.1cqw;
+  --text-vfeat-title: 5.2cqw;
+  --text-vcard-brand: 3.7cqw;
+  --text-vcard-badge: 3.4cqw;
+  --text-vcard-title: 6cqw;
+  --text-vcard-league: 3cqw;
+
   /* Mobile card title (no emblems beside it, so it runs a little smaller) */
   --text-banner-title-compact: 4.9cqw;
 
@@ -250,7 +262,6 @@
   --nav-pill-gap: clamp(0.5rem, 0.579vw, 0.625rem);
   --nav-pad-x: clamp(2rem, calc(2rem + (100vw - 80rem) * 0.0714), 4rem);
   --nav-pill-px: clamp(0.875rem, calc(0.875rem + (100vw - 80rem) * 0.0223), 1.5rem);
-  --nav-group-px: clamp(0.25rem, calc(0.25rem + (100vw - 80rem) * 0.0179), 0.75rem);
   --nav-link-px: clamp(0.5rem, calc(0.5rem + (100vw - 80rem) * 0.0179), 1rem);
   --nav-gap-left: clamp(1.25rem, calc(1.25rem + (100vw - 80rem) * 0.0625), 3rem);
   --nav-gap-right: clamp(0.875rem, calc(0.875rem + (100vw - 80rem) * 0.0491), 2.25rem);
@@ -393,15 +404,14 @@
     mix-blend-mode: normal;
   }
 
-  /* Market page: from md up the top globe stays small in the top-right corner,
-     under the header (as on phones and in the market page design), instead of the
-     markets page's wide globe. On every screen it fades out on the left (the
-     photo's empty sky), at the top (under the header) and at the bottom, so no
-     edge of the photo shows in either theme. */
+  /* Market and Validations pages: from md up the top globe sits in the top-right
+     corner, attached right under the header (as in their designs), instead of the
+     markets page's wide globe. It fades out on the left (the photo's empty sky)
+     and at the bottom, so no edge of the photo shows in either theme. */
   .hero-globe.hero-globe-corner {
     mask-image:
-      linear-gradient(to right, transparent 0%, #000 45%),
-      linear-gradient(to bottom, transparent 0%, #000 18%, #000 40%, transparent 88%);
+      linear-gradient(to right, transparent 0%, #000 40%),
+      linear-gradient(to bottom, #000 0%, #000 45%, transparent 92%);
     mask-composite: intersect;
   }
 
@@ -410,7 +420,10 @@
       top: 4rem;
       right: 0;
       left: auto;
-      width: 40%;
+      width: 55%;
+      /* Lift the photo so its dark sky and the top of the earth sit behind the
+         header and the lit continents start right at the header's bottom edge */
+      translate: 0 -20%;
     }
   }
 

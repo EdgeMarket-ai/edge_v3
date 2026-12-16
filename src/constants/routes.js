@@ -1,7 +1,7 @@
 export const ROUTES = {
   // The predict (markets) page is the home page; "/" redirects here
   home: "/predict",
-  validation: "#validation",
+  validation: "/validate",
   socialSignals: "#social-signals",
   leaderboard: "#leaderboard",
   profile: "#profile",
@@ -34,4 +34,10 @@ export const ROUTES = {
 export function marketPath(id, pick) {
   const path = `${ROUTES.home}/${id}`;
   return pick ? `${path}?pick=${encodeURIComponent(pick)}` : path;
+}
+
+// Whether a nav link points at the current page (or one of its sub-pages, e.g.
+// /predict for /predict/egypt-malawi)
+export function isActivePath(pathname, href) {
+  return pathname === href || pathname.startsWith(`${href}/`);
 }

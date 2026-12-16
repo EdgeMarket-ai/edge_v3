@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { BOTTOM_NAV_LINKS, NAV_COPY, PRIMARY_LINK } from "@/constants/navigation";
+import { usePathname } from "next/navigation";
+import { BOTTOM_NAV_LINKS, NAV_COPY } from "@/constants/navigation";
+import { isActivePath } from "@/constants/routes";
 import { NAV_ICONS } from "./Navbar";
 
 /**
@@ -9,6 +11,8 @@ import { NAV_ICONS } from "./Navbar";
  * room for the page links. The spacer keeps the end of the page clear of it.
  */
 export default function BottomNav() {
+  const pathname = usePathname();
+
   return (
     <>
       <div aria-hidden="true" className="h-16 shrink-0 xl:hidden" />
@@ -20,7 +24,7 @@ export default function BottomNav() {
         <ul className="grid h-16 auto-cols-fr grid-flow-col">
           {BOTTOM_NAV_LINKS.map(({ label, href, icon }) => {
             const NavIcon = NAV_ICONS[icon];
-            const isActive = label === PRIMARY_LINK.label;
+            const isActive = isActivePath(pathname, href);
             return (
               <li key={label}>
                 <Link

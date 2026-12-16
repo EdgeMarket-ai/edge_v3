@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   ChevronIcon,
   ConnectIcon,
@@ -19,7 +20,7 @@ import {
   PRIMARY_LINK,
   SIGNAL_BALANCE,
 } from "@/constants/navigation";
-import { ROUTES } from "@/constants/routes";
+import { ROUTES, isActivePath } from "@/constants/routes";
 import ConnectModal from "@/components/modals/ConnectModal";
 import HamburgerMenu from "./HamburgerMenu";
 import ProfileMenu from "./ProfileMenu";
@@ -43,6 +44,8 @@ export default function Navbar({ onConnect }) {
   const [connected, setConnected] = useState(false);
   const headerRef = useRef(null);
   const PrimaryIcon = NAV_ICONS[PRIMARY_LINK.icon];
+  const pathname = usePathname();
+  const primaryActive = isActivePath(pathname, PRIMARY_LINK.href);
 
   const menuOpen = openMenu === "nav";
   const signalOpen = openMenu === "signal";
@@ -94,9 +97,10 @@ export default function Navbar({ onConnect }) {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={NAV_COPY.openMenuLabel}
-            className="-ml-1.5 flex size-8 shrink-0 cursor-pointer items-center justify-center text-primary md:ml-0 md:size-10 md:rounded-full md:border md:border-neutral-outline/60 xl:size-(--nav-pill-h)"
+            className="-ml-1.5 flex size-8 shrink-0 cursor-pointer items-center justify-center text-primary md:ml-0 md:size-10 xl:size-(--nav-pill-h)"
           >
-            <MenuIcon size={20} className="xl:size-(--nav-icon)" />
+            {/* Glowing bars, no outline (the SVG's box includes room for the glow) */}
+            <MenuIcon size={36} className="pointer-events-none shrink-0 md:size-11" />
           </button>
 
           <Link
@@ -126,10 +130,13 @@ export default function Navbar({ onConnect }) {
             </span>
           </Link>
 
+          {/* The current page's link is the orange pill; the others are plain */}
           <Link
             href={PRIMARY_LINK.href}
-            aria-current="page"
-            className={`${PILL_CLASS} pill-orange hidden h-10 gap-2 border-2 border-orange px-4 text-base font-medium text-primary xl:flex xl:h-(--nav-pill-h) xl:gap-(--nav-pill-gap) xl:px-(--nav-pill-px) xl:text-(length:--nav-font)`}
+            aria-current={primaryActive ? "page" : undefined}
+            className={`${PILL_CLASS} hidden h-10 gap-2 px-4 text-base font-medium text-primary xl:flex xl:h-(--nav-pill-h) xl:gap-(--nav-pill-gap) xl:px-(--nav-pill-px) xl:text-(length:--nav-font) ${
+              primaryActive ? "pill-orange-neon" : "border-transparent hover:text-yellow"
+            }`}
           >
             <PrimaryIcon size={18} className="shrink-0 text-yellow xl:size-(--nav-icon)" />
             {PRIMARY_LINK.label}
@@ -137,15 +144,20 @@ export default function Navbar({ onConnect }) {
 
           <nav
             aria-label="Primary"
-            className={`${PILL_CLASS} hidden h-10 gap-1 border-neutral-outline/60 px-2 xl:flex xl:h-(--nav-pill-h) xl:px-(--nav-group-px)`}
+            // No inner padding: the active page's pill sits flush against the group's border
+            className={`${PILL_CLASS} hidden h-10 gap-1 border-neutral-outline/60 xl:flex xl:h-(--nav-pill-h)`}
           >
             {NAV_LINKS.map(({ label, href, icon }) => {
               const NavIcon = NAV_ICONS[icon];
+              const active = isActivePath(pathname, href);
               return (
                 <Link
                   key={label}
                   href={href}
-                  className="flex h-full items-center gap-2 rounded-full px-3 text-base font-medium text-body transition hover:text-yellow xl:gap-(--nav-pill-gap) xl:px-(--nav-link-px) xl:text-(length:--nav-font)"
+                  aria-current={active ? "page" : undefined}
+                  className={`flex h-full items-center gap-2 rounded-full px-3 text-base font-medium transition xl:gap-(--nav-pill-gap) xl:px-(--nav-link-px) xl:text-(length:--nav-font) ${
+                    active ? "pill-orange-neon text-primary" : "text-body hover:text-yellow"
+                  }`}
                 >
                   <NavIcon size={18} className="shrink-0 xl:size-(--nav-icon)" />
                   {label}
