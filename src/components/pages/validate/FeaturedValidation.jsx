@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
   BrainIcon,
   CheckIcon,
@@ -7,6 +8,7 @@ import {
   InfoIcon,
   PeopleIcon,
 } from "@/components/icons";
+import { validationPath } from "@/constants/routes";
 import { VALIDATIONS_COPY } from "@/constants/validations";
 
 /**
@@ -95,12 +97,12 @@ export default function FeaturedValidation({ item }) {
         </p>
       </div>
 
-      <button
-        type="button"
+      <Link
+        href={validationPath(item.id)}
         className="pill-orange-neon flex h-14 cursor-pointer items-center justify-center rounded-2xl border-neon-stroke px-4 text-center text-lg font-medium uppercase leading-tight text-primary transition lg:col-span-2 lg:h-28 lg:text-xl"
       >
         {VALIDATIONS_COPY.validateLabel}
-      </button>
+      </Link>
     </article>
   );
 }

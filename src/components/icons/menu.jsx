@@ -6,15 +6,17 @@ import Icon from "./icon";
 // Filter ids come from useId so two menu icons on a page never share them.
 const BARS_Y = [12, 20.5, 29];
 
-export default function MenuIcon(props) {
+// `glow={false}` draws the plain bars (the Validations tab on the Validate Outcome page).
+export default function MenuIcon({ glow = true, ...props }) {
   const id = useId();
   return (
     <Icon viewBox="0 0 52 44" stroke="none" {...props}>
       {BARS_Y.map((y, index) => (
-        <g key={y} filter={`url(#${id}-${index})`}>
+        <g key={y} filter={glow ? `url(#${id}-${index})` : undefined}>
           <rect x="12" y={y} width="28" height="3" rx="1.5" fill="currentColor" />
         </g>
       ))}
+      {glow ? (
       <defs>
         {BARS_Y.map((y, index) => (
           <filter
@@ -42,6 +44,7 @@ export default function MenuIcon(props) {
           </filter>
         ))}
       </defs>
+      ) : null}
     </Icon>
   );
 }

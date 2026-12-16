@@ -106,6 +106,6 @@ export const MARKET_ANALYTICS_TONES = {
     line: "var(--color-icon-purple)",
     dot: "bg-icon-purple",
     card: "border-2 border-icon-purple bg-purple-glow/60",
-    icon: "text-primary",
+    icon: "text-icon-purple",
   },
 };

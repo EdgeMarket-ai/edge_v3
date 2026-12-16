@@ -41,6 +41,7 @@ export { default as InfoIcon } from "./info";
 export { default as HistoryIcon } from "./history";
 export { default as CalendarIcon } from "./calendar";
 export { default as BarChartIcon } from "./bar-chart";
+export { default as ShirtIcon } from "./shirt";
 
 // Hand-drawn stand-ins: replace with Figma exports when available
 export { default as ArrowRightIcon } from "./arrow-right";

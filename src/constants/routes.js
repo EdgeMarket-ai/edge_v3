@@ -41,3 +41,10 @@ export function marketPath(id, pick) {
 export function isActivePath(pathname, href) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
+
+// Validate Outcome page for one validation; `query` (e.g. { tab: "chart" })
+// carries the open tabs over to it
+export function validationPath(id, query) {
+  const search = query ? new URLSearchParams(query).toString() : "";
+  return `${ROUTES.validation}/${id}${search ? `?${search}` : ""}`;
+}

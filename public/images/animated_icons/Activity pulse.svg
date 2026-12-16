@@ -1,0 +1,89 @@
+<svg width="60" height="20" viewBox="0 0 60 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+@keyframes kf_Pulse_sweep_transform_0 {
+  0% {
+    transform: translateX(0px);
+  }
+  100% {
+    transform: translateX(-41.333px);
+  }
+}
+#Pulse_sweep {
+  transform-origin: 0 0;
+  animation: kf_Pulse_sweep_transform_0 5.022875s linear infinite;
+}
+@keyframes kf_Incoming_pulse_path-trim_0 {
+  0% {
+    animation-timing-function: linear;
+    stroke-dasharray: 0 1;
+    visibility: hidden;
+  }
+  20.673% {
+    animation-timing-function: linear;
+    stroke-dasharray: 0.1013 1;
+    visibility: visible;
+  }
+  26.947% {
+    animation-timing-function: linear;
+    stroke-dasharray: 0.1896 1;
+    visibility: visible;
+  }
+  35.246% {
+    animation-timing-function: linear;
+    stroke-dasharray: 0.36 1;
+    visibility: visible;
+  }
+  41.414% {
+    animation-timing-function: linear;
+    stroke-dasharray: 0.4483 1;
+    visibility: visible;
+  }
+  61.178% {
+    animation-timing-function: linear;
+    stroke-dasharray: 0.5496 1;
+    visibility: visible;
+  }
+  71.037% {
+    animation-timing-function: linear;
+    stroke-dasharray: 0.6013 1;
+    visibility: visible;
+  }
+  76.89% {
+    animation-timing-function: linear;
+    stroke-dasharray: 0.6896 1;
+    visibility: visible;
+  }
+  84.634% {
+    animation-timing-function: linear;
+    stroke-dasharray: 0.86 1;
+    visibility: visible;
+  }
+  90.409% {
+    animation-timing-function: linear;
+    stroke-dasharray: 0.9483 1;
+    visibility: visible;
+  }
+  100% {
+    stroke-dasharray: 1 1;
+    visibility: visible;
+  }
+}
+#Incoming_pulse {
+  stroke-dashoffset: 0;
+  animation: kf_Incoming_pulse_path-trim_0 5.022875s linear infinite;
+}
+</style>
+<g id="Activity_pulse" clip-path="url(#clip0_60_4701)">
+<g id="Pulse_viewport" transform="translate(-15)">
+<g id="Pulse_sweep">
+<path id="Vector" transform="translate(-4 3.33333)" d="M37.3329 6.66667H33.3741C33.2491 6.66667 33.1371 6.74424 33.0932 6.86133L31.0045 12.4313C30.9011 12.7069 30.504 12.6843 30.4326 12.3987L27.5666 0.934653C27.4952 0.649055 27.098 0.626433 26.9946 0.902077L24.9059 6.472C24.862 6.58909 24.7501 6.66667 24.625 6.66667H16.6662H12.7079C12.5828 6.66667 12.4709 6.74424 12.427 6.86133L10.3383 12.4313C10.2349 12.7069 9.83774 12.6843 9.76634 12.3987L6.90033 0.934652C6.82893 0.649054 6.43175 0.626431 6.32839 0.902075L4.23967 6.472C4.19576 6.58909 4.08382 6.66667 3.95877 6.66667H0" stroke="#72FFAF" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Incoming_pulse" transform="translate(33.3329 3.33333)" d="M0 6.66667H7.95877C8.08382 6.66667 8.19576 6.58909 8.23967 6.472L10.3284 0.902075C10.4318 0.626431 10.8289 0.649054 10.9003 0.934652L13.7663 12.3987C13.8377 12.6843 14.2349 12.7069 14.3383 12.4313L16.427 6.86133C16.4709 6.74424 16.5828 6.66667 16.7079 6.66667H24.6662H28.625C28.7501 6.66667 28.862 6.58909 28.9059 6.472L30.9946 0.902077C31.098 0.626433 31.4952 0.649054 31.5666 0.934652L34.4326 12.3987C34.504 12.6843 34.9011 12.7069 35.0045 12.4313L37.0932 6.86133C37.1371 6.74424 37.2491 6.66667 37.3741 6.66667H41.3329" pathLength="1" stroke="#72FFAF" stroke-width="1.66667" stroke-linejoin="round" stroke-dasharray="1 1"/>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_60_4701">
+<rect width="24" height="20" fill="white"/>
+</clipPath>
+</defs>
+</svg>

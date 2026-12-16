@@ -1,10 +1,20 @@
 import Icon from "./icon";
 
-// BNB Chain mark in the market card's "Live on" badge (provided as SVG).
+// Animated BNB Chain mark in the market card's "Live on" badge (from BNB Chain mark.svg).
 export default function DiamondIcon(props) {
   return (
-    <Icon viewBox="0 0 16 16" strokeWidth={1.0625} {...props}>
-      <path d="M7.61458 6.90625V8.32292M7.61458 0.53125L14.6979 4.78125V10.4479L7.61458 14.6979L0.53125 10.4479V4.78125L7.61458 0.53125ZM7.61458 3.36458L11.1562 5.48958V9.73958L7.61458 11.8646L4.07292 9.73958V5.48958L7.61458 3.36458Z" />
+    <Icon viewBox="0 0 17 17" strokeWidth={1.0625} {...props}>
+      <g className="anim-bnb-flip">
+        <path
+          transform="translate(1.417 1.416)"
+          d="M10.6593 2.14558L14.1667 4.25V9.91667L7.08333 14.1667L0 9.91667V4.25L7.08333 0L10.5907 2.10442"
+        />
+        <path
+          transform="translate(4.9587 4.2493)"
+          d="M5.3468 1.08308L7.08333 2.125V6.375L3.54167 8.5L0 6.375V2.125L3.54167 0L5.2782 1.04192"
+        />
+        <path transform="translate(8.5003 7.791)" d="M0 0V1.41667" />
+      </g>
     </Icon>
   );
 }

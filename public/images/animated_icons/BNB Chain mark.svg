@@ -1,0 +1,1735 @@
+<svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+svg { overflow: visible; }
+@keyframes kf_Outer_ring_plane_3d {
+  0% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  0.55249042% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  1.10498084% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  1.65747126% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  2.20992838% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  2.76241879% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  3.31490921% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  3.86739963% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  4.41989005% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  4.97238047% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  5.52487089% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  6.07736131% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  6.62981843% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  7.18230885% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  7.73479927% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  8.28728969% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  8.83978011% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  9.39227053% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  9.94476095% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  10.49725137% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  11.04970848% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  11.6021989% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  12.15468932% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  12.70717974% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  13.25967016% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  13.81216058% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  14.364651% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  14.91714142% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  15.46959854% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  16.02208896% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  16.57457938% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  17.1270698% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  17.67956022% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  18.23205064% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  18.78454106% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  19.33703148% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  19.88948859% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  20.44197901% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  20.99446943% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  21.54695985% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  22.09945027% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  22.65194069% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  23.20443111% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  23.75692153% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  24.30937865% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  24.86186907% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  25.41435949% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  25.96684991% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  26.51934033% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  27.07183075% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  27.62432117% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  28.17681159% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  28.7292687% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  29.28175912% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  29.83424954% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  30.38673996% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  30.93923038% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  31.4917208% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  32.04421122% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  32.59670164% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  33.07145907% {
+    animation-timing-function: steps(1, end);
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  33.07149237% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  33.14915876% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-0.00130594deg) rotateZ(0deg);
+  }
+  33.70164918% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-0.08732602deg) rotateZ(0deg);
+  }
+  34.2541396% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-0.31224301deg) rotateZ(0deg);
+  }
+  34.80663002% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-0.68244267deg) rotateZ(0deg);
+  }
+  35.35912044% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-1.20465754deg) rotateZ(0deg);
+  }
+  35.91161086% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-1.88597617deg) rotateZ(0deg);
+  }
+  36.46410128% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-2.73384789deg) rotateZ(0deg);
+  }
+  37.01655839% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-3.75610587deg) rotateZ(0deg);
+  }
+  37.56904881% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-4.96090641deg) rotateZ(0deg);
+  }
+  38.12153923% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-6.35672899deg) rotateZ(0deg);
+  }
+  38.67402965% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-7.95234912deg) rotateZ(0deg);
+  }
+  39.22652007% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-9.75677582deg) rotateZ(0deg);
+  }
+  39.77901049% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-11.77917178deg) rotateZ(0deg);
+  }
+  40.33150091% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-14.02874069deg) rotateZ(0deg);
+  }
+  40.88399133% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-16.51457779deg) rotateZ(0deg);
+  }
+  41.43644845% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-19.24530108deg) rotateZ(0deg);
+  }
+  41.98893887% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-22.22946196deg) rotateZ(0deg);
+  }
+  42.54142929% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-25.4742509deg) rotateZ(0deg);
+  }
+  43.09391971% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-28.98572457deg) rotateZ(0deg);
+  }
+  43.64641013% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-32.76819113deg) rotateZ(0deg);
+  }
+  44.19890055% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-36.82339738deg) rotateZ(0deg);
+  }
+  44.75139097% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-41.15092328deg) rotateZ(0deg);
+  }
+  45.30388139% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-45.74583742deg) rotateZ(0deg);
+  }
+  45.8563385% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-50.59889856deg) rotateZ(0deg);
+  }
+  46.40882892% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-55.69677759deg) rotateZ(0deg);
+  }
+  46.96131934% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-61.0197694deg) rotateZ(0deg);
+  }
+  47.51380976% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-66.54261939deg) rotateZ(0deg);
+  }
+  48.06630018% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-72.23426383deg) rotateZ(0deg);
+  }
+  48.6187906% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-78.05820904deg) rotateZ(0deg);
+  }
+  49.17128102% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-83.97334411deg) rotateZ(0deg);
+  }
+  49.72377144% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-89.93522499deg) rotateZ(0deg);
+  }
+  50.27622856% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-95.89724931deg) rotateZ(0deg);
+  }
+  50.82871898% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-101.81389384deg) rotateZ(0deg);
+  }
+  51.3812094% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-107.6402706deg) rotateZ(0deg);
+  }
+  51.93369982% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-113.33520037deg) rotateZ(0deg);
+  }
+  52.48619024% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-118.86208016deg) rotateZ(0deg);
+  }
+  53.03868066% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-124.18970968deg) rotateZ(0deg);
+  }
+  53.59117108% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-129.29270793deg) rotateZ(0deg);
+  }
+  54.1436615% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-134.15155424deg) rotateZ(0deg);
+  }
+  54.69611861% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-138.75190521deg) rotateZ(0deg);
+  }
+  55.24860903% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-143.08531873deg) rotateZ(0deg);
+  }
+  55.80109945% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-147.14646725deg) rotateZ(0deg);
+  }
+  56.35358987% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-150.934859deg) rotateZ(0deg);
+  }
+  56.90608029% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-154.45220151deg) rotateZ(0deg);
+  }
+  57.45857071% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-157.70272952deg) rotateZ(0deg);
+  }
+  58.01106113% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-160.69249457deg) rotateZ(0deg);
+  }
+  58.56355155% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-163.42879129deg) rotateZ(0deg);
+  }
+  59.11600867% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-165.9197203deg) rotateZ(0deg);
+  }
+  59.66849909% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-168.17432476deg) rotateZ(0deg);
+  }
+  60.22098951% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-170.20156589deg) rotateZ(0deg);
+  }
+  60.77347993% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-172.01065077deg) rotateZ(0deg);
+  }
+  61.32597035% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-173.61071821deg) rotateZ(0deg);
+  }
+  61.87846077% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-175.01078405deg) rotateZ(0deg);
+  }
+  62.43095119% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-176.21965923deg) rotateZ(0deg);
+  }
+  62.98344161% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-177.24585417deg) rotateZ(0deg);
+  }
+  63.53589872% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-178.09737385deg) rotateZ(0deg);
+  }
+  64.08838914% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-178.78223692deg) rotateZ(0deg);
+  }
+  64.64087956% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-179.3078473deg) rotateZ(0deg);
+  }
+  65.19336998% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-179.68128106deg) rotateZ(0deg);
+  }
+  65.7458604% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-179.90928644deg) rotateZ(0deg);
+  }
+  66.29835082% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-179.99825648deg) rotateZ(0deg);
+  }
+  66.38804018% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  66.85084124% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  67.40329836% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  67.95578878% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  68.5082792% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  69.06076962% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  69.61326004% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  70.16575046% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  70.71824088% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  71.2707313% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  71.82318841% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  72.37567883% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  72.92816925% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  73.48065967% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  74.03315009% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  74.58564051% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  75.13813093% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  75.69062135% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  76.24307847% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  76.79556889% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  77.34805931% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  77.90054973% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  78.45304015% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  79.00553057% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  79.55802099% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  80.11051141% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  80.66296852% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  81.21545894% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  81.76794936% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  82.32043978% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  82.8729302% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  83.42542062% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  83.97791104% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  84.53040146% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  85.08285858% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  85.635349% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  86.18783942% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  86.74032984% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  87.29282026% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  87.84531068% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  88.3978011% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  88.95029152% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  89.50274863% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  90.05523905% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  90.60772947% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  91.16021989% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  91.71271031% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  92.26520073% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  92.81769115% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  93.37018157% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  93.92263869% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  94.47512911% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  95.02761953% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  95.58010995% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  96.13260037% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  96.68509079% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  97.23758121% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  97.79007162% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  98.34252874% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  98.89501916% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  99.44750958% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  99.9999667% {
+    animation-timing-function: steps(1, end);
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  100% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+}
+#Outer_ring_plane { animation: kf_Outer_ring_plane_3d 3.002586s linear infinite; }
+@keyframes kf_Inner_ring_plane_3d {
+  0% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  0.55249042% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  1.10498084% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  1.65747126% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  2.20992838% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  2.76241879% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  3.31490921% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  3.86739963% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  4.41989005% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  4.97238047% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  5.52487089% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  6.07736131% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  6.62981843% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  7.18230885% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  7.73479927% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  8.28728969% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  8.83978011% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  9.39227053% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  9.94476095% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  10.49725137% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  11.04970848% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  11.6021989% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  12.15468932% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  12.70717974% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  13.25967016% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  13.81216058% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  14.364651% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  14.91714142% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  15.46959854% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  16.02208896% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  16.57457938% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  17.1270698% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  17.67956022% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  18.23205064% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  18.78454106% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  19.33703148% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  19.88948859% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  20.44197901% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  20.99446943% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  21.54695985% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  22.09945027% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  22.65194069% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  23.20443111% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  23.75692153% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  24.30937865% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  24.86186907% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  25.41435949% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  25.96684991% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  26.51934033% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  27.07183075% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  27.62432117% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  28.17681159% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  28.7292687% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  29.28175912% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  29.83424954% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  30.38673996% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  30.93923038% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  31.4917208% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  32.04421122% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  32.59670164% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  33.07145907% {
+    animation-timing-function: steps(1, end);
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  33.07149237% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  33.14915876% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-0.00130594deg) rotateZ(0deg);
+  }
+  33.70164918% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-0.08732602deg) rotateZ(0deg);
+  }
+  34.2541396% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-0.31224301deg) rotateZ(0deg);
+  }
+  34.80663002% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-0.68244267deg) rotateZ(0deg);
+  }
+  35.35912044% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-1.20465754deg) rotateZ(0deg);
+  }
+  35.91161086% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-1.88597617deg) rotateZ(0deg);
+  }
+  36.46410128% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-2.73384789deg) rotateZ(0deg);
+  }
+  37.01655839% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-3.75610587deg) rotateZ(0deg);
+  }
+  37.56904881% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-4.96090641deg) rotateZ(0deg);
+  }
+  38.12153923% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-6.35672899deg) rotateZ(0deg);
+  }
+  38.67402965% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-7.95234912deg) rotateZ(0deg);
+  }
+  39.22652007% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-9.75677582deg) rotateZ(0deg);
+  }
+  39.77901049% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-11.77917178deg) rotateZ(0deg);
+  }
+  40.33150091% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-14.02874069deg) rotateZ(0deg);
+  }
+  40.88399133% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-16.51457779deg) rotateZ(0deg);
+  }
+  41.43644845% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-19.24530108deg) rotateZ(0deg);
+  }
+  41.98893887% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-22.22946196deg) rotateZ(0deg);
+  }
+  42.54142929% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-25.4742509deg) rotateZ(0deg);
+  }
+  43.09391971% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-28.98572457deg) rotateZ(0deg);
+  }
+  43.64641013% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-32.76819113deg) rotateZ(0deg);
+  }
+  44.19890055% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-36.82339738deg) rotateZ(0deg);
+  }
+  44.75139097% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-41.15092328deg) rotateZ(0deg);
+  }
+  45.30388139% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-45.74583742deg) rotateZ(0deg);
+  }
+  45.8563385% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-50.59889856deg) rotateZ(0deg);
+  }
+  46.40882892% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-55.69677759deg) rotateZ(0deg);
+  }
+  46.96131934% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-61.0197694deg) rotateZ(0deg);
+  }
+  47.51380976% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-66.54261939deg) rotateZ(0deg);
+  }
+  48.06630018% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-72.23426383deg) rotateZ(0deg);
+  }
+  48.6187906% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-78.05820904deg) rotateZ(0deg);
+  }
+  49.17128102% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-83.97334411deg) rotateZ(0deg);
+  }
+  49.72377144% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-89.93522499deg) rotateZ(0deg);
+  }
+  50.27622856% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-95.89724931deg) rotateZ(0deg);
+  }
+  50.82871898% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-101.81389384deg) rotateZ(0deg);
+  }
+  51.3812094% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-107.6402706deg) rotateZ(0deg);
+  }
+  51.93369982% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-113.33520037deg) rotateZ(0deg);
+  }
+  52.48619024% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-118.86208016deg) rotateZ(0deg);
+  }
+  53.03868066% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-124.18970968deg) rotateZ(0deg);
+  }
+  53.59117108% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-129.29270793deg) rotateZ(0deg);
+  }
+  54.1436615% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-134.15155424deg) rotateZ(0deg);
+  }
+  54.69611861% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-138.75190521deg) rotateZ(0deg);
+  }
+  55.24860903% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-143.08531873deg) rotateZ(0deg);
+  }
+  55.80109945% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-147.14646725deg) rotateZ(0deg);
+  }
+  56.35358987% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-150.934859deg) rotateZ(0deg);
+  }
+  56.90608029% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-154.45220151deg) rotateZ(0deg);
+  }
+  57.45857071% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-157.70272952deg) rotateZ(0deg);
+  }
+  58.01106113% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-160.69249457deg) rotateZ(0deg);
+  }
+  58.56355155% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-163.42879129deg) rotateZ(0deg);
+  }
+  59.11600867% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-165.9197203deg) rotateZ(0deg);
+  }
+  59.66849909% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-168.17432476deg) rotateZ(0deg);
+  }
+  60.22098951% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-170.20156589deg) rotateZ(0deg);
+  }
+  60.77347993% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-172.01065077deg) rotateZ(0deg);
+  }
+  61.32597035% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-173.61071821deg) rotateZ(0deg);
+  }
+  61.87846077% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-175.01078405deg) rotateZ(0deg);
+  }
+  62.43095119% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-176.21965923deg) rotateZ(0deg);
+  }
+  62.98344161% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-177.24585417deg) rotateZ(0deg);
+  }
+  63.53589872% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-178.09737385deg) rotateZ(0deg);
+  }
+  64.08838914% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-178.78223692deg) rotateZ(0deg);
+  }
+  64.64087956% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-179.3078473deg) rotateZ(0deg);
+  }
+  65.19336998% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-179.68128106deg) rotateZ(0deg);
+  }
+  65.7458604% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-179.90928644deg) rotateZ(0deg);
+  }
+  66.29835082% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-179.99825648deg) rotateZ(0deg);
+  }
+  66.38804018% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  66.85084124% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  67.40329836% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  67.95578878% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  68.5082792% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  69.06076962% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  69.61326004% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  70.16575046% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  70.71824088% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  71.2707313% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  71.82318841% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  72.37567883% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  72.92816925% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  73.48065967% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  74.03315009% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  74.58564051% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  75.13813093% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  75.69062135% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  76.24307847% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  76.79556889% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  77.34805931% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  77.90054973% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  78.45304015% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  79.00553057% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  79.55802099% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  80.11051141% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  80.66296852% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  81.21545894% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  81.76794936% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  82.32043978% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  82.8729302% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  83.42542062% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  83.97791104% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  84.53040146% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  85.08285858% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  85.635349% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  86.18783942% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  86.74032984% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  87.29282026% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  87.84531068% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  88.3978011% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  88.95029152% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  89.50274863% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  90.05523905% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  90.60772947% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  91.16021989% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  91.71271031% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  92.26520073% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  92.81769115% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  93.37018157% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  93.92263869% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  94.47512911% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  95.02761953% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  95.58010995% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  96.13260037% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  96.68509079% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  97.23758121% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  97.79007162% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  98.34252874% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  98.89501916% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  99.44750958% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  99.9999667% {
+    animation-timing-function: steps(1, end);
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  100% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+}
+#Inner_ring_plane { animation: kf_Inner_ring_plane_3d 3.002586s linear infinite; }
+@keyframes kf_Center_stroke_plane_3d {
+  0% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  0.55249042% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  1.10498084% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  1.65747126% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  2.20992838% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  2.76241879% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  3.31490921% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  3.86739963% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  4.41989005% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  4.97238047% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  5.52487089% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  6.07736131% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  6.62981843% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  7.18230885% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  7.73479927% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  8.28728969% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  8.83978011% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  9.39227053% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  9.94476095% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  10.49725137% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  11.04970848% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  11.6021989% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  12.15468932% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  12.70717974% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  13.25967016% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  13.81216058% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  14.364651% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  14.91714142% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  15.46959854% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  16.02208896% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  16.57457938% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  17.1270698% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  17.67956022% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  18.23205064% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  18.78454106% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  19.33703148% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  19.88948859% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  20.44197901% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  20.99446943% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  21.54695985% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  22.09945027% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  22.65194069% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  23.20443111% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  23.75692153% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  24.30937865% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  24.86186907% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  25.41435949% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  25.96684991% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  26.51934033% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  27.07183075% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  27.62432117% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  28.17681159% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  28.7292687% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  29.28175912% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  29.83424954% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  30.38673996% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  30.93923038% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  31.4917208% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  32.04421122% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  32.59670164% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  33.07145907% {
+    animation-timing-function: steps(1, end);
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  33.07149237% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  33.14915876% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-0.00130594deg) rotateZ(0deg);
+  }
+  33.70164918% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-0.08732602deg) rotateZ(0deg);
+  }
+  34.2541396% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-0.31224301deg) rotateZ(0deg);
+  }
+  34.80663002% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-0.68244267deg) rotateZ(0deg);
+  }
+  35.35912044% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-1.20465754deg) rotateZ(0deg);
+  }
+  35.91161086% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-1.88597617deg) rotateZ(0deg);
+  }
+  36.46410128% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-2.73384789deg) rotateZ(0deg);
+  }
+  37.01655839% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-3.75610587deg) rotateZ(0deg);
+  }
+  37.56904881% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-4.96090641deg) rotateZ(0deg);
+  }
+  38.12153923% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-6.35672899deg) rotateZ(0deg);
+  }
+  38.67402965% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-7.95234912deg) rotateZ(0deg);
+  }
+  39.22652007% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-9.75677582deg) rotateZ(0deg);
+  }
+  39.77901049% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-11.77917178deg) rotateZ(0deg);
+  }
+  40.33150091% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-14.02874069deg) rotateZ(0deg);
+  }
+  40.88399133% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-16.51457779deg) rotateZ(0deg);
+  }
+  41.43644845% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-19.24530108deg) rotateZ(0deg);
+  }
+  41.98893887% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-22.22946196deg) rotateZ(0deg);
+  }
+  42.54142929% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-25.4742509deg) rotateZ(0deg);
+  }
+  43.09391971% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-28.98572457deg) rotateZ(0deg);
+  }
+  43.64641013% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-32.76819113deg) rotateZ(0deg);
+  }
+  44.19890055% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-36.82339738deg) rotateZ(0deg);
+  }
+  44.75139097% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-41.15092328deg) rotateZ(0deg);
+  }
+  45.30388139% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-45.74583742deg) rotateZ(0deg);
+  }
+  45.8563385% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-50.59889856deg) rotateZ(0deg);
+  }
+  46.40882892% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-55.69677759deg) rotateZ(0deg);
+  }
+  46.96131934% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-61.0197694deg) rotateZ(0deg);
+  }
+  47.51380976% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-66.54261939deg) rotateZ(0deg);
+  }
+  48.06630018% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-72.23426383deg) rotateZ(0deg);
+  }
+  48.6187906% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-78.05820904deg) rotateZ(0deg);
+  }
+  49.17128102% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-83.97334411deg) rotateZ(0deg);
+  }
+  49.72377144% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-89.93522499deg) rotateZ(0deg);
+  }
+  50.27622856% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-95.89724931deg) rotateZ(0deg);
+  }
+  50.82871898% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-101.81389384deg) rotateZ(0deg);
+  }
+  51.3812094% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-107.6402706deg) rotateZ(0deg);
+  }
+  51.93369982% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-113.33520037deg) rotateZ(0deg);
+  }
+  52.48619024% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-118.86208016deg) rotateZ(0deg);
+  }
+  53.03868066% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-124.18970968deg) rotateZ(0deg);
+  }
+  53.59117108% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-129.29270793deg) rotateZ(0deg);
+  }
+  54.1436615% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-134.15155424deg) rotateZ(0deg);
+  }
+  54.69611861% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-138.75190521deg) rotateZ(0deg);
+  }
+  55.24860903% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-143.08531873deg) rotateZ(0deg);
+  }
+  55.80109945% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-147.14646725deg) rotateZ(0deg);
+  }
+  56.35358987% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-150.934859deg) rotateZ(0deg);
+  }
+  56.90608029% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-154.45220151deg) rotateZ(0deg);
+  }
+  57.45857071% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-157.70272952deg) rotateZ(0deg);
+  }
+  58.01106113% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-160.69249457deg) rotateZ(0deg);
+  }
+  58.56355155% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-163.42879129deg) rotateZ(0deg);
+  }
+  59.11600867% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-165.9197203deg) rotateZ(0deg);
+  }
+  59.66849909% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-168.17432476deg) rotateZ(0deg);
+  }
+  60.22098951% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-170.20156589deg) rotateZ(0deg);
+  }
+  60.77347993% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-172.01065077deg) rotateZ(0deg);
+  }
+  61.32597035% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-173.61071821deg) rotateZ(0deg);
+  }
+  61.87846077% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-175.01078405deg) rotateZ(0deg);
+  }
+  62.43095119% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-176.21965923deg) rotateZ(0deg);
+  }
+  62.98344161% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-177.24585417deg) rotateZ(0deg);
+  }
+  63.53589872% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-178.09737385deg) rotateZ(0deg);
+  }
+  64.08838914% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-178.78223692deg) rotateZ(0deg);
+  }
+  64.64087956% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-179.3078473deg) rotateZ(0deg);
+  }
+  65.19336998% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-179.68128106deg) rotateZ(0deg);
+  }
+  65.7458604% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-179.90928644deg) rotateZ(0deg);
+  }
+  66.29835082% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-179.99825648deg) rotateZ(0deg);
+  }
+  66.38804018% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  66.85084124% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  67.40329836% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  67.95578878% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  68.5082792% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  69.06076962% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  69.61326004% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  70.16575046% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  70.71824088% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  71.2707313% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  71.82318841% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  72.37567883% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  72.92816925% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  73.48065967% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  74.03315009% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  74.58564051% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  75.13813093% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  75.69062135% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  76.24307847% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  76.79556889% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  77.34805931% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  77.90054973% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  78.45304015% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  79.00553057% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  79.55802099% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  80.11051141% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  80.66296852% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  81.21545894% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  81.76794936% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  82.32043978% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  82.8729302% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  83.42542062% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  83.97791104% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  84.53040146% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  85.08285858% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  85.635349% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  86.18783942% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  86.74032984% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  87.29282026% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  87.84531068% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  88.3978011% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  88.95029152% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  89.50274863% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  90.05523905% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  90.60772947% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  91.16021989% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  91.71271031% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  92.26520073% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  92.81769115% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  93.37018157% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  93.92263869% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  94.47512911% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  95.02761953% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  95.58010995% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  96.13260037% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  96.68509079% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  97.23758121% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  97.79007162% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  98.34252874% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  98.89501916% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  99.44750958% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  99.9999667% {
+    animation-timing-function: steps(1, end);
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+  100% {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) translateZ(0px) rotateX(0deg) rotateY(-180.00000501deg) rotateZ(0deg);
+  }
+}
+#Center_stroke_plane { animation: kf_Center_stroke_plane_3d 3.002586s linear infinite; }
+</style>
+<foreignObject x="0" y="0" width="17" height="17" overflow="visible" data-figma-3d="true">
+<div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:17px;height:17px">
+<div id="BNB_Chain_mark_spatial" style="position:absolute;left:0;top:0;margin:0;width:17px;height:17px;transform-origin:0 0;transform:matrix(1, 0, 0, 1, 0, 0);transform-style:preserve-3d">
+<div id="BNB_Chain_mark_plane" style="position:absolute;left:0;top:0;margin:0;width:17px;height:17px;transform-origin:0 0;transform-origin:50% 50%;perspective-origin:50% 50%;transform-style:preserve-3d">
+<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible;width:100%;height:100%">
+<g id="BNB_Chain_mark">
+</g>
+</svg>
+<div id="_3D_space_spatial" style="position:absolute;left:0;top:0;margin:0;width:17px;height:17px;transform-origin:0 0;transform:matrix(1, 0, 0, 1, 0, 0);transform-style:preserve-3d">
+<div id="_3D_space_plane" style="position:absolute;left:0;top:0;margin:0;width:17px;height:17px;transform-origin:0 0;transform-origin:50% 50%;perspective-origin:50% 50%;transform-style:preserve-3d">
+<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible;width:100%;height:100%">
+<g id="_3D_space">
+</g>
+</svg>
+<div id="Outer_ring_spatial" style="position:absolute;left:0;top:0;margin:0;width:14.1667px;height:14.1667px;transform-origin:0 0;transform:matrix(1, 0, 0, 1, 1.417, 1.416);transform-style:preserve-3d">
+<div id="Outer_ring_plane" style="position:absolute;left:0;top:0;margin:0;width:14.1667px;height:14.1667px;transform-origin:0 0;transform-origin:50% 50%;perspective-origin:50% 50%">
+<svg xmlns="http://www.w3.org/2000/svg" width="14.1667" height="14.1667" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible;width:100%;height:100%">
+<path id="Outer_ring" d="M10.6593 2.14558L14.1667 4.25V9.91667L7.08333 14.1667L0 9.91667V4.25L7.08333 0L10.5907 2.10442" stroke="#FFE32B" stroke-width="1.0625" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+</div>
+<div id="Inner_ring_spatial" style="position:absolute;left:0;top:0;margin:0;width:7.0833px;height:8.5px;transform-origin:0 0;transform:matrix(1, 0, 0, 1, 4.9587, 4.2493);transform-style:preserve-3d">
+<div id="Inner_ring_plane" style="position:absolute;left:0;top:0;margin:0;width:7.0833px;height:8.5px;transform-origin:0 0;transform-origin:50% 50%;perspective-origin:50% 50%">
+<svg xmlns="http://www.w3.org/2000/svg" width="7.08333" height="8.5" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible;width:100%;height:100%">
+<path id="Inner_ring" d="M5.3468 1.08308L7.08333 2.125V6.375L3.54167 8.5L0 6.375V2.125L3.54167 0L5.2782 1.04192" stroke="#FFE32B" stroke-width="1.0625" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+</div>
+<div id="Center_stroke_spatial" style="position:absolute;left:0;top:0;margin:0;width:0px;height:1.4167px;transform-origin:0 0;transform:matrix(1, 0, 0, 1, 8.5003, 7.791);transform-style:preserve-3d">
+<div id="Center_stroke_plane" style="position:absolute;left:0;top:0;margin:0;width:0px;height:1.4167px;transform-origin:0 0;transform-origin:50% 50%;perspective-origin:50% 50%">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="1.41667" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible;width:100%;height:100%">
+<path id="Center_stroke" d="M0 0V1.41667" stroke="#FFE32B" stroke-width="1.0625" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</foreignObject>
+</svg>

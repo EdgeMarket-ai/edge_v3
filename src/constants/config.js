@@ -16,6 +16,14 @@ export const MARKET_EVENT_DATE_FORMAT_OPTIONS = {
   timeZone: "UTC",
 };
 
+// "Nov 13, 2026" on the Validate Outcome page
+export const MARKET_LONG_DATE_FORMAT_OPTIONS = {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+};
+
 export const MARKET_DATE_FORMAT_OPTIONS = {
   day: "numeric",
   month: "short",

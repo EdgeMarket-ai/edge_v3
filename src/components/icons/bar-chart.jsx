@@ -1,13 +1,12 @@
 import Icon from "./icon";
 
-// Three rising bars: "Market Ends" on market cards, the Analytics tab, User
-// History and the league tag on the market page (user-provided SVG).
+// Animated three rising bars: "Market Ends", Analytics tab, User History & league tag (from bars.svg).
 export default function BarChartIcon(props) {
   return (
-    <Icon viewBox="0 0 30 30" strokeWidth={2.99052} {...props}>
-      <path d="M22.4285 24.921V12.4604" />
-      <path d="M14.9524 24.9217V4.98486" />
-      <path d="M7.47632 24.9221V17.4458" />
+    <Icon viewBox="0 0 31 31" strokeWidth={2.52} {...props}>
+      <path className="anim-bars-3" transform="translate(22.6799 12.6007)" pathLength="1" d="M0 12.6V0" />
+      <path className="anim-bars-2" transform="translate(15.1199 5.0407)" pathLength="1" d="M0 20.16V0" />
+      <path className="anim-bars-1" transform="translate(7.5599 17.64)" pathLength="1" d="M0 7.56V0" />
     </Icon>
   );
 }

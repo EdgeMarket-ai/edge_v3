@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { BarChartIcon } from "@/components/icons";
+import { BarChartIcon, ShirtIcon } from "@/components/icons";
 import {
   MARKET_ANALYTICS,
   MARKET_ANALYTICS_COPY,
@@ -243,8 +243,7 @@ export default function MarketAnalytics({ market }) {
             key={tone}
             className={`flex flex-col items-center gap-1.5 rounded-2xl px-2 py-2.5 text-center text-primary sm:flex-row sm:gap-3 sm:px-4 sm:text-left ${style.card}`}
           >
-            {/* The design's shirt icon goes here (coloured with style.icon) once its SVG
-                is provided */}
+            <ShirtIcon size={34} className={`shrink-0 md:size-10 ${style.icon}`} />
             <span className="flex min-w-0 flex-col leading-tight">
               <span className="truncate text-xs font-bold uppercase md:text-sm">{label}</span>
               <span className="text-base font-semibold md:text-lg">{formatShare(values.at(-1))}</span>

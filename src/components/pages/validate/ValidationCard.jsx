@@ -1,5 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import { BrainIcon, CheckIcon, ShieldIcon } from "@/components/icons";
+import { validationPath } from "@/constants/routes";
 import { VALIDATIONS_COPY } from "@/constants/validations";
 
 /**
@@ -9,7 +11,10 @@ import { VALIDATIONS_COPY } from "@/constants/validations";
  */
 export default function ValidationCard({ item }) {
   return (
-    <article className="@container card-neon-blue relative aspect-[2.4/1] overflow-hidden rounded-[20px] border-2 border-menu-line font-mulish">
+    <Link
+      href={validationPath(item.id)}
+      className="@container card-neon-blue relative block aspect-[2.4/1] overflow-hidden rounded-[20px] border-2 border-menu-line font-mulish transition hover:brightness-110"
+    >
       <Image
         src={item.image}
         alt={`${item.homeTeam} ${VALIDATIONS_COPY.vsLabel} ${item.awayTeam}`}
@@ -59,6 +64,6 @@ export default function ValidationCard({ item }) {
           {item.league}
         </span>
       </div>
-    </article>
+    </Link>
   );
 }

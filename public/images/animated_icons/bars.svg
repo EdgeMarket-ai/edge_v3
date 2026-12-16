@@ -1,0 +1,79 @@
+<svg width="31" height="31" viewBox="0 0 31 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+@keyframes kf_Vector_path-trim_0 {
+  0% {
+    stroke-dasharray: 0 1;
+    visibility: hidden;
+  }
+  20% {
+    animation-timing-function: ease-out;
+    stroke-dasharray: 0 1;
+    visibility: hidden;
+  }
+  30% {
+    stroke-dasharray: 1 1;
+    visibility: visible;
+  }
+  100% {
+    stroke-dasharray: 1 1;
+    visibility: visible;
+  }
+}
+#Vector {
+  stroke-dashoffset: 0;
+  animation: kf_Vector_path-trim_0 2s linear infinite;
+}
+@keyframes kf_Vector_2_path-trim_0 {
+  0% {
+    stroke-dasharray: 0 1;
+    visibility: hidden;
+  }
+  10% {
+    animation-timing-function: ease-out;
+    stroke-dasharray: 0 1;
+    visibility: hidden;
+  }
+  20% {
+    stroke-dasharray: 1 1;
+    visibility: visible;
+  }
+  100% {
+    stroke-dasharray: 1 1;
+    visibility: visible;
+  }
+}
+#Vector_2 {
+  stroke-dashoffset: 0;
+  animation: kf_Vector_2_path-trim_0 2s linear infinite;
+}
+@keyframes kf_Vector_3_path-trim_0 {
+  0% {
+    animation-timing-function: ease-out;
+    stroke-dasharray: 0 1;
+    visibility: hidden;
+  }
+  10% {
+    stroke-dasharray: 1 1;
+    visibility: visible;
+  }
+  100% {
+    stroke-dasharray: 1 1;
+    visibility: visible;
+  }
+}
+#Vector_3 {
+  stroke-dashoffset: 0;
+  animation: kf_Vector_3_path-trim_0 2s linear infinite;
+}
+</style>
+<g id="icon_bars" clip-path="url(#clip0_154_37256)">
+<path id="Vector" transform="translate(22.6799 12.6007)" d="M0 12.6V0" pathLength="1" stroke="white" stroke-width="2.52" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 1"/>
+<path id="Vector_2" transform="translate(15.1199 5.0407)" d="M0 20.16V0" pathLength="1" stroke="white" stroke-width="2.52" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 1"/>
+<path id="Vector_3" transform="translate(7.5599 17.64)" d="M0 7.56V0" pathLength="1" stroke="white" stroke-width="2.52" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 1"/>
+</g>
+<defs>
+<clipPath id="clip0_154_37256">
+<rect width="30.24" height="30.24" fill="white"/>
+</clipPath>
+</defs>
+</svg>

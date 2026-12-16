@@ -1,0 +1,84 @@
+<svg width="31" height="31" viewBox="0 0 31 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+@keyframes kf_Vector_path-trim_0 {
+  0% {
+    animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1);
+    stroke-dasharray: 0 1;
+    visibility: hidden;
+  }
+  51.563% {
+    stroke-dasharray: 1 1;
+    visibility: visible;
+  }
+  100% {
+    stroke-dasharray: 1 1;
+    visibility: visible;
+  }
+}
+#Vector {
+  stroke-dashoffset: 0;
+  animation: kf_Vector_path-trim_0 3.001771s linear infinite;
+}
+@keyframes kf_Vector_2_opacity_0 {
+  0% {
+    animation-timing-function: linear;
+    opacity: 0;
+  }
+  51.19% {
+    animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1);
+    opacity: 0;
+  }
+  66.63% {
+    animation-timing-function: linear;
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes kf_Vector_2_path-trim_0 {
+  0% {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+    visibility: visible;
+  }
+  50.839% {
+    animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1);
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+    visibility: visible;
+  }
+  51.186% {
+    animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1);
+    stroke-dasharray: 0 1;
+    stroke-dashoffset: -1;
+    visibility: hidden;
+  }
+  66.28% {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+    visibility: visible;
+  }
+  100% {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+    visibility: visible;
+  }
+}
+#Vector_2 {
+  animation:
+    kf_Vector_2_opacity_0 3.001771s linear infinite,
+    kf_Vector_2_path-trim_0 3.001771s linear infinite;
+}
+</style>
+<g id="icon_history" clip-path="url(#clip0_154_36920)">
+<path id="Vector" transform="translate(3.78012 3.78035)" d="M0 11.34C0 13.5828 0.66508 15.7753 1.91113 17.6402C3.15719 19.505 4.92826 20.9585 7.00037 21.8168C9.07248 22.6751 11.3526 22.8997 13.5523 22.4621C15.7521 22.0245 17.7727 20.9445 19.3586 19.3586C20.9445 17.7727 22.0245 15.7521 22.4621 13.5523C22.8997 11.3526 22.6751 9.07248 21.8168 7.00037C20.9585 4.92826 19.505 3.15719 17.6402 1.91113C15.7753 0.66508 13.5828 0 11.34 0C8.16978 0.011926 5.1269 1.24894 2.8476 3.4524L0 6.3" pathLength="1" stroke="white" stroke-width="2.52" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 1"/>
+<path id="Vector_2" opacity="0" transform="translate(3.78012 3.78035)" d="M0 0V6.3H6.3" pathLength="1" stroke="white" stroke-width="2.52" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 1"/>
+<path id="Vector_3" transform="translate(15.1201 8.8207)" d="M0 0V6.3L5.04 8.82" stroke="white" stroke-width="2.52" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_154_36920">
+<rect width="30.24" height="30.24" fill="white"/>
+</clipPath>
+</defs>
+</svg>
