@@ -96,8 +96,9 @@ export default function OutcomeClient({ validationId }) {
             <OutcomeDots currentId={item.id} query={query} className="lg:hidden" />
           </div>
 
-          {/* Both cards share one grid cell and the hidden one keeps its space, so the
-              row stays the same height when switching Validations / Chart */}
+          {/* From lg up both cards share one grid cell and the hidden one keeps its
+              space, so the row keeps its height when switching Validations / Chart.
+              Below lg only the shown card is laid out, at its own height */}
           <div className="grid">
             <OutcomeStatsPanel
               item={item}

@@ -130,7 +130,17 @@
   --color-cta-end: #fec529;
   --color-cta-border: #fef289;
   /* CONFIRM on the Validate Outcome page: Figma linear F28A12 → A84A00, gold rim */
-  --color-confirm-start: #f28a12;
+/* Vote page (app/(public)/vote): category icon colours, the Yes / No buttons
+     and the Yes (green) / No (red) bar */
+  --color-vote-green: #2deb86;
+  --color-vote-cyan: #2ad4ff;
+  --color-vote-pink: #ff6a7a;
+  --color-vote-yes-top: #1f9a4b;
+  --color-vote-yes-bottom: #0b4322;
+  --color-vote-no-top: #b0222f;
+  --color-vote-no-bottom: #5c0d16;
+  --color-vote-no-border: #ff4d5a;
+    --color-confirm-start: #f28a12;
   --color-confirm-end: #a84a00;
 
   /* Market card banner overlays (MarketCard.jsx). Drawn over photos, so they
@@ -504,6 +514,29 @@
     box-shadow: none;
   }
 
+  /* Vote card Yes / No buttons (VoteCard.jsx) */
+  .btn-vote-yes {
+    background: linear-gradient(180deg, var(--color-vote-yes-top) 0%, var(--color-vote-yes-bottom) 100%);
+    border: 2px solid var(--color-vote-green);
+    box-shadow: 0 0 10px rgba(45, 235, 134, 0.35);
+  }
+
+  .btn-vote-no {
+    background: linear-gradient(180deg, var(--color-vote-no-top) 0%, var(--color-vote-no-bottom) 100%);
+    border: 2px solid var(--color-vote-no-border);
+    box-shadow: 0 0 10px rgba(255, 77, 90, 0.35);
+  }
+
+  .btn-vote-yes:hover:not(:disabled),
+  .btn-vote-no:hover:not(:disabled) {
+    filter: brightness(1.15);
+  }
+
+  [data-theme="light"] .btn-vote-yes,
+  [data-theme="light"] .btn-vote-no {
+    box-shadow: none;
+  }
+
   /* Figma radial-gradient fills + inner/outer neon glows (dark default, clean fill in light) */
   .card-neon-blue {
     background: linear-gradient(180deg, #071320 0%, #0a1827 55%, #0d2035 100%);
@@ -763,17 +796,17 @@
 }
 
 @keyframes anim-pulse-draw {
-  0% { stroke-dasharray: 0 1; visibility: hidden; }
-  20.67% { stroke-dasharray: 0.1013 1; visibility: visible; }
-  26.95% { stroke-dasharray: 0.1896 1; visibility: visible; }
-  35.25% { stroke-dasharray: 0.36 1; visibility: visible; }
-  41.41% { stroke-dasharray: 0.4483 1; visibility: visible; }
-  61.18% { stroke-dasharray: 0.5496 1; visibility: visible; }
-  71.04% { stroke-dasharray: 0.6013 1; visibility: visible; }
-  76.89% { stroke-dasharray: 0.6896 1; visibility: visible; }
-  84.63% { stroke-dasharray: 0.86 1; visibility: visible; }
-  90.41% { stroke-dasharray: 0.9483 1; visibility: visible; }
-  100% { stroke-dasharray: 1 1; visibility: visible; }
+  0% { stroke-dasharray: 0 1; opacity: 0; }
+  20.67% { stroke-dasharray: 0.1013 1; opacity: 1; }
+  26.95% { stroke-dasharray: 0.1896 1; opacity: 1; }
+  35.25% { stroke-dasharray: 0.36 1; opacity: 1; }
+  41.41% { stroke-dasharray: 0.4483 1; opacity: 1; }
+  61.18% { stroke-dasharray: 0.5496 1; opacity: 1; }
+  71.04% { stroke-dasharray: 0.6013 1; opacity: 1; }
+  76.89% { stroke-dasharray: 0.6896 1; opacity: 1; }
+  84.63% { stroke-dasharray: 0.86 1; opacity: 1; }
+  90.41% { stroke-dasharray: 0.9483 1; opacity: 1; }
+  100% { stroke-dasharray: 1 1; opacity: 1; }
 }
 
 @keyframes anim-bnb-flip {
@@ -782,48 +815,48 @@
 }
 
 @keyframes anim-bar-0-9 {
-  0% { stroke-dasharray: 0 1; visibility: hidden; }
-  9%, 100% { stroke-dasharray: 1 1; visibility: visible; }
+  0% { stroke-dasharray: 0 1; opacity: 0; }
+  9%, 100% { stroke-dasharray: 1 1; opacity: 1; }
 }
 
 @keyframes anim-bar-9-18 {
-  0%, 9% { stroke-dasharray: 0 1; visibility: hidden; }
-  18%, 100% { stroke-dasharray: 1 1; visibility: visible; }
+  0%, 9% { stroke-dasharray: 0 1; opacity: 0; }
+  18%, 100% { stroke-dasharray: 1 1; opacity: 1; }
 }
 
 @keyframes anim-bar-18-27 {
-  0%, 18% { stroke-dasharray: 0 1; visibility: hidden; }
-  27%, 100% { stroke-dasharray: 1 1; visibility: visible; }
+  0%, 18% { stroke-dasharray: 0 1; opacity: 0; }
+  27%, 100% { stroke-dasharray: 1 1; opacity: 1; }
 }
 
 @keyframes anim-bar-27-36 {
-  0%, 27% { stroke-dasharray: 0 1; visibility: hidden; }
-  36%, 100% { stroke-dasharray: 1 1; visibility: visible; }
+  0%, 27% { stroke-dasharray: 0 1; opacity: 0; }
+  36%, 100% { stroke-dasharray: 1 1; opacity: 1; }
 }
 
 @keyframes anim-bar-36-45 {
-  0%, 36% { stroke-dasharray: 0 1; visibility: hidden; }
-  45%, 100% { stroke-dasharray: 1 1; visibility: visible; }
+  0%, 36% { stroke-dasharray: 0 1; opacity: 0; }
+  45%, 100% { stroke-dasharray: 1 1; opacity: 1; }
 }
 
 @keyframes anim-bar-0-10 {
-  0% { stroke-dasharray: 0 1; visibility: hidden; }
-  10%, 100% { stroke-dasharray: 1 1; visibility: visible; }
+  0% { stroke-dasharray: 0 1; opacity: 0; }
+  10%, 100% { stroke-dasharray: 1 1; opacity: 1; }
 }
 
 @keyframes anim-bar-10-20 {
-  0%, 10% { stroke-dasharray: 0 1; visibility: hidden; }
-  20%, 100% { stroke-dasharray: 1 1; visibility: visible; }
+  0%, 10% { stroke-dasharray: 0 1; opacity: 0; }
+  20%, 100% { stroke-dasharray: 1 1; opacity: 1; }
 }
 
 @keyframes anim-bar-20-30 {
-  0%, 20% { stroke-dasharray: 0 1; visibility: hidden; }
-  30%, 100% { stroke-dasharray: 1 1; visibility: visible; }
+  0%, 20% { stroke-dasharray: 0 1; opacity: 0; }
+  30%, 100% { stroke-dasharray: 1 1; opacity: 1; }
 }
 
 @keyframes anim-history-ring {
-  0% { animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); stroke-dasharray: 0 1; visibility: hidden; }
-  51.56%, 100% { stroke-dasharray: 1 1; visibility: visible; }
+  0% { animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); stroke-dasharray: 0 1; opacity: 0; }
+  51.56%, 100% { stroke-dasharray: 1 1; opacity: 1; }
 }
 
 @keyframes anim-history-arrow-opacity {
@@ -832,7 +865,7 @@
 }
 
 @keyframes anim-history-arrow-draw {
-  0%, 50.84% { stroke-dasharray: 1 1; stroke-dashoffset: 0; visibility: visible; }
-  51.19% { stroke-dasharray: 0 1; stroke-dashoffset: -1; visibility: hidden; }
-  66.28%, 100% { stroke-dasharray: 1 1; stroke-dashoffset: 0; visibility: visible; }
+  0%, 50.84% { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+  51.19% { stroke-dasharray: 0 1; stroke-dashoffset: -1; }
+  66.28%, 100% { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
 }

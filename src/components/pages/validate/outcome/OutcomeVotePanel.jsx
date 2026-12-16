@@ -48,8 +48,9 @@ export default function OutcomeVotePanel({
   ) : null;
 
   return (
-    // `hidden` keeps the card's space (OutcomeClient stacks both cards)
-    <section aria-hidden={hidden} className={`card-neon-blue flex flex-col gap-3 rounded-[22px] border-2 border-menu-line justify-center p-3 sm:p-4 lg:gap-3 lg:px-5 lg:py-4 xl:px-6 ${hidden ? "invisible" : ""} ${className}`}>
+    // `hidden`: gone below lg (the shown card fits its content); from lg up it keeps
+    // its space so both cards share one height (OutcomeClient stacks them)
+    <section aria-hidden={hidden} className={`card-neon-blue flex flex-col gap-3 rounded-[22px] border-2 border-menu-line p-3 sm:p-4 lg:justify-center lg:gap-3 lg:px-5 lg:py-4 xl:px-6 ${hidden ? "hidden lg:invisible lg:flex" : ""} ${className}`}>
       {/* ---------- lg and up ---------- */}
       <span className="hidden h-8 items-center gap-1.5 self-center rounded-full border-2 border-active-badge bg-banner-badge/70 px-3 text-sm font-semibold text-active-badge lg:flex">
         <span className="grid size-4 place-items-center rounded-full border-2 border-active-badge">

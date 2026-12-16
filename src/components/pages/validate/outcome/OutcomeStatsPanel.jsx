@@ -117,8 +117,9 @@ export default function OutcomeStatsPanel({ item, total, view, onViewChange, hid
   ];
 
   return (
-    // `hidden` keeps the card's space (OutcomeClient stacks both cards)
-    <section aria-hidden={hidden} className={`card-neon-blue flex flex-col gap-3 rounded-[22px] border-2 border-menu-line p-3 sm:p-4 ${hidden ? "invisible" : ""} ${className}`}>
+    // `hidden`: gone below lg (the shown card fits its content); from lg up it keeps
+    // its space so both cards share one height (OutcomeClient stacks them)
+    <section aria-hidden={hidden} className={`card-neon-blue flex flex-col gap-3 rounded-[22px] border-2 border-menu-line p-3 sm:p-4 ${hidden ? "hidden lg:invisible lg:flex" : ""} ${className}`}>
       <div className="grid grid-cols-2 gap-3 border-b border-divider/30 pb-3 sm:px-6 xl:px-10">
         {tabs.map(({ id, label, Icon }) => {
           const active = id === view;
@@ -137,12 +138,13 @@ export default function OutcomeStatsPanel({ item, total, view, onViewChange, hid
         })}
       </div>
 
-      {/* Both views share one grid cell and the hidden one keeps its space, so the
-          card stays the same height when switching */}
+      {/* From lg up both views share one grid cell and the hidden one keeps its
+          space, so the card keeps its height when switching; below lg the hidden
+          view is removed and the card fits what is shown */}
       <div className="grid">
         <div
           aria-hidden={view !== "stats"}
-          className={`col-start-1 row-start-1 flex flex-col gap-3 ${view === "stats" ? "" : "invisible"}`}
+          className={`col-start-1 row-start-1 flex flex-col gap-3 ${view === "stats" ? "" : "hidden lg:invisible lg:flex"}`}
         >
           <div
             className={`grid gap-3 sm:items-center ${ringsBeside ? "sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2" : ""}`}
@@ -183,7 +185,7 @@ export default function OutcomeStatsPanel({ item, total, view, onViewChange, hid
 
         <div
           aria-hidden={view !== "chart"}
-          className={`col-start-1 row-start-1 flex flex-col gap-3 ${view === "chart" ? "" : "invisible"}`}
+          className={`col-start-1 row-start-1 flex flex-col gap-3 ${view === "chart" ? "" : "hidden lg:invisible lg:flex"}`}
         >
           <OutcomeConsensusChart outcomes={item.outcomes} />
           <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">

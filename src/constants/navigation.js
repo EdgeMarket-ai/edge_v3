@@ -5,7 +5,7 @@ export const PRIMARY_LINK = { label: "Predict", href: ROUTES.home, icon: "trend"
 
 export const NAV_LINKS = [
   { label: "Validate", href: ROUTES.validation, icon: "shield" },
-  { label: "Votes", href: ROUTES.socialSignals, icon: "people" },
+  { label: "Votes", href: ROUTES.vote, icon: "people" },
   { label: "Leaderboard", href: ROUTES.leaderboard, icon: "trophy" },
   { label: "Profile", href: ROUTES.profile, icon: "profile" },
 ];

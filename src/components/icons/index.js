@@ -59,3 +59,11 @@ export { default as GaugeIcon } from "./gauge";
 export { default as CoinsIcon } from "./coins";
 export { default as TargetIcon } from "./target";
 export { default as ClockIcon } from "./clock";
+
+// Vote page categories (user-provided SVGs)
+export { default as LeafIcon } from "./leaf";
+export { default as SproutIcon } from "./sprout";
+export { default as HeartIcon } from "./heart";
+export { default as CpuIcon } from "./cpu";
+export { default as CoinIcon } from "./coin";
+export { default as GraduationCapIcon } from "./graduation-cap";

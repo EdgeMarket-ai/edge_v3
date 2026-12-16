@@ -2,6 +2,7 @@ export const ROUTES = {
   // The predict (markets) page is the home page; "/" redirects here
   home: "/predict",
   validation: "/validate",
+  vote: "/vote",
   socialSignals: "#social-signals",
   leaderboard: "#leaderboard",
   profile: "#profile",
