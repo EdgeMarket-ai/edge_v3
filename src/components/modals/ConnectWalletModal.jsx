@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef } from "react";
-import Image from "next/image";
+import ModalGlobe from "@/components/common/ModalGlobe";
 import {
   CloseIcon,
   CoinbaseWalletIcon,
@@ -16,7 +16,7 @@ import {
   WalletIcon,
 } from "@/components/icons";
 import {
-  CONNECT_WALLET_GLOBE_IMAGE,
+  CONNECT_STEP_DIALOG_SIZE,
   CONNECT_WALLET_MODAL_COPY,
   WALLET_OPTIONS,
   WALLET_TRUST_BADGES,
@@ -64,25 +64,9 @@ export default function ConnectWalletModal({ open, onClose, onSelectWallet }) {
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="modal-neon relative flex max-h-full w-full max-w-sm flex-col overflow-hidden rounded-3xl px-4 pt-5 pb-16 font-mulish outline-none md:max-w-2xl md:rounded-[28px] md:px-7 md:pt-6 md:pb-18"
+        className={`modal-neon relative flex max-h-full w-full max-w-sm flex-col overflow-hidden rounded-3xl px-4 pt-5 pb-16 font-mulish outline-none md:rounded-[28px] ${CONNECT_STEP_DIALOG_SIZE}`}
       >
-        {/* Globe along the bottom edge: the photo's globe sits right of centre (its arc
-            centred at about 70% of the width), so the photo is centred on that point and drawn twice
-            the modal's width, a little flattened, so the arc is level and meets both
-            bottom corners. Its own edges stay outside the modal. */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 overflow-hidden opacity-(--globe-opacity) mix-blend-lighten [mask-image:linear-gradient(to_bottom,transparent,black_30%)] md:h-24 light:mix-blend-normal"
-        >
-          <Image
-            src={CONNECT_WALLET_GLOBE_IMAGE}
-            alt=""
-            width={1792}
-            height={768}
-            sizes="(min-width: 768px) 1344px, 200vw"
-            className="absolute top-4 left-1/2 h-100 w-[200%] max-w-none -translate-x-[69.5%] md:top-6 md:h-115"
-          />
-        </div>
+        <ModalGlobe />
 
         <div className="relative z-10 flex shrink-0 items-start gap-3 md:items-center md:gap-4">
           <span className="grid size-12 shrink-0 place-items-center rounded-xl border-2 border-yellow bg-page/75 shadow-[0_0_14px_rgba(254,227,52,0.45),inset_0_0_10px_rgba(254,227,52,0.2)] light:shadow-none md:size-15 md:rounded-2xl">
@@ -108,8 +92,8 @@ export default function ConnectWalletModal({ open, onClose, onSelectWallet }) {
           </button>
         </div>
 
-        <div className="no-scrollbar relative z-10 -mx-2 mt-4 flex min-h-0 flex-col gap-4 overflow-y-auto px-2 py-2 md:mt-5 md:gap-5">
-          <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+        <div className="no-scrollbar relative z-10 -mx-2 mt-4 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-2 py-2 md:mt-5 md:justify-center md:gap-6">
+          <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
             {WALLET_OPTIONS.map(({ id, label, featured }) => {
               const IconComponent = WALLET_ICONS[id];
               return (
@@ -117,14 +101,14 @@ export default function ConnectWalletModal({ open, onClose, onSelectWallet }) {
                   <button
                     type="button"
                     onClick={() => onSelectWallet(id)}
-                    className={`flex w-full cursor-pointer flex-col items-center justify-center gap-2.5 rounded-2xl px-3 py-4 text-center transition hover:brightness-110 md:gap-3 md:rounded-[18px] md:px-4 md:py-5 ${
+                    className={`flex w-full cursor-pointer flex-col items-center justify-center gap-2.5 rounded-2xl px-3 py-4 text-center transition hover:brightness-110 md:gap-4 md:rounded-[20px] md:px-4 md:py-7 ${
                       featured ? "pill-orange-neon" : "pill-blue border-2 border-blue/80 hover:border-blue"
                     }`}
                   >
-                    <span className="grid size-10 place-items-center md:size-12">
-                      {IconComponent ? <IconComponent size={40} className="size-10 md:size-12" /> : null}
+                    <span className="grid size-10 place-items-center md:size-14">
+                      {IconComponent ? <IconComponent size={40} className="size-10 md:size-14" /> : null}
                     </span>
-                    <span className="whitespace-nowrap text-xs font-semibold text-primary sm:text-sm md:text-base">
+                    <span className="whitespace-nowrap text-xs font-semibold text-primary sm:text-sm md:text-lg">
                       {label}
                     </span>
                   </button>
@@ -133,11 +117,11 @@ export default function ConnectWalletModal({ open, onClose, onSelectWallet }) {
             })}
           </ul>
 
-          <div className="flex flex-col items-start gap-2.5 rounded-2xl border border-divider/40 bg-page/60 px-5 py-3.5 md:flex-row md:items-center md:justify-between md:rounded-full md:px-6 md:py-2.5">
+          <div className="flex flex-col items-start gap-2.5 rounded-2xl border border-divider/40 bg-page/60 px-5 py-3.5 md:flex-row md:items-center md:justify-between md:rounded-full md:px-7 md:py-3">
             {WALLET_TRUST_BADGES.map(({ id, label }) => {
               const TrustIcon = TRUST_ICONS[id];
               return (
-                <span key={id} className="flex items-center gap-2 text-xs font-medium text-body/90 md:text-sm">
+                <span key={id} className="flex items-center gap-2 text-xs font-medium text-body/90 md:text-base">
                   {TrustIcon ? <TrustIcon size={16} className="shrink-0 text-yellow" /> : null}
                   {label}
                 </span>

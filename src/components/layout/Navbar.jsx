@@ -22,7 +22,9 @@ import {
 } from "@/constants/navigation";
 import { ROUTES, isActivePath } from "@/constants/routes";
 import ConnectModal from "@/components/modals/ConnectModal";
+import ConnectEmailModal from "@/components/modals/ConnectEmailModal";
 import ConnectWalletModal from "@/components/modals/ConnectWalletModal";
+import ConnectXModal from "@/components/modals/ConnectXModal";
 import { useSlidingPill } from "@/hooks/useSlidingPill";
 import HamburgerMenu from "./HamburgerMenu";
 import ProfileMenu from "./ProfileMenu";
@@ -36,6 +38,9 @@ export const NAV_ICONS = {
   trophy: TrophyIcon,
   profile: ProfileIcon,
 };
+
+// Connect options that open a modal of their own (the rest sign in straight away)
+const NEXT_MODALS = ["wallet", "x", "email"];
 
 const PILL_CLASS = "flex items-center rounded-full border transition";
 const POPOVER_CLASS =
@@ -55,6 +60,8 @@ export default function Navbar({ onConnect }) {
   const signalOpen = openMenu === "signal";
   const connectOpen = openMenu === "connect";
   const walletOpen = openMenu === "wallet";
+  const xOpen = openMenu === "x";
+  const emailOpen = openMenu === "email";
   const profileOpen = openMenu === "profile";
 
   useEffect(() => {
@@ -73,22 +80,20 @@ export default function Navbar({ onConnect }) {
     };
   }, [openMenu]);
 
-  // Choosing "Connect with Wallet" moves to the wallet picker modal; any other
-  // option signs the visitor in directly (a stand-in until the sign-in API exists).
-  function handleConnectSelect(method) {
-    if (method === "wallet") {
-      setOpenMenu("wallet");
-      return;
-    }
+  // Wallet, X and Email each open their own next modal (NEXT_MODALS); Telegram
+  // signs the visitor in directly. Signing in is a stand-in until the sign-in API exists.
+  function finishConnect(method, detail) {
     setConnected(true);
     setOpenMenu(null);
-    onConnect?.(method);
+    onConnect?.(method, detail);
   }
 
-  function handleWalletSelect(walletId) {
-    setConnected(true);
-    setOpenMenu(null);
-    onConnect?.("wallet", walletId);
+  function handleConnectSelect(method) {
+    if (NEXT_MODALS.includes(method)) {
+      setOpenMenu(method);
+      return;
+    }
+    finishConnect(method);
   }
 
   function handleDisconnect() {
@@ -285,7 +290,14 @@ export default function Navbar({ onConnect }) {
       <ConnectWalletModal
         open={walletOpen}
         onClose={() => setOpenMenu(null)}
-        onSelectWallet={handleWalletSelect}
+        onSelectWallet={(walletId) => finishConnect("wallet", walletId)}
+      />
+      <ConnectXModal open={xOpen} onClose={() => setOpenMenu(null)} onConnect={() => finishConnect("x")} />
+      <ConnectEmailModal
+        open={emailOpen}
+        onClose={() => setOpenMenu(null)}
+        onCreate={(email) => finishConnect("email", email)}
+        onLogIn={() => finishConnect("email")}
       />
     </header>
   );
