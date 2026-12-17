@@ -38,7 +38,8 @@ function renderOptionIcon(id) {
 /**
  * "Connect to Edge Market": four ways to sign in. Picking one calls `onSelect`
  * with its id. Escape and outside clicks close it through Navbar, which renders it
- * inside the header; the backdrop and × close it here.
+ * inside the header; the backdrop and × close it here. The brain icon, title and ×
+ * stay in place; only the options scroll when the screen is too short.
  */
 export default function ConnectModal({ open, onClose, onSelect }) {
   const titleId = useId();
@@ -63,7 +64,7 @@ export default function ConnectModal({ open, onClose, onSelect }) {
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="modal-neon relative outline-none w-full max-w-sm rounded-[28px] px-5 pt-6 pb-6 text-center font-mulish md:max-w-136 md:px-14 md:pt-4 md:pb-10"
+        className="modal-neon relative flex max-h-full w-full max-w-sm flex-col overflow-hidden rounded-[28px] px-5 pt-6 pb-6 text-center font-mulish outline-none md:max-w-136 md:px-14 md:pt-4 md:pb-10"
       >
         <button
           type="button"
@@ -74,16 +75,16 @@ export default function ConnectModal({ open, onClose, onSelect }) {
           <CloseIcon size={18} className="md:size-8" />
         </button>
 
-        <span className="mx-auto grid size-22 place-items-center rounded-full border-6 border-arrow-border bg-page shadow-[0_0_16px_var(--color-arrow-glow)] md:size-25">
+        <span className="mx-auto grid size-22 shrink-0 place-items-center rounded-full border-6 border-arrow-border bg-page shadow-[0_0_16px_var(--color-arrow-glow)] md:size-25">
           <BrainIcon size={36} className="text-gold md:size-14" />
         </span>
 
-        <h2 id={titleId} className="mt-4 text-2xl font-extrabold text-primary md:mt-1 md:text-4xl md:leading-tight">
+        <h2 id={titleId} className="mt-4 shrink-0 text-2xl font-extrabold text-primary md:mt-1 md:text-4xl md:leading-tight">
           {CONNECT_MODAL_COPY.titleStart}{" "}
           <span className="text-yellow">{CONNECT_MODAL_COPY.titleHighlight}</span>{" "}
           {CONNECT_MODAL_COPY.titleEnd}
         </h2>
-        <p className="mx-auto mt-2 max-w-xs text-sm leading-snug text-body/80 md:mt-3 md:max-w-none md:text-lg">
+        <p className="mx-auto mt-2 max-w-xs shrink-0 text-sm leading-snug text-body/80 md:mt-3 md:max-w-none md:text-lg">
           {CONNECT_MODAL_COPY.subtitleLines.map((line) => (
             <span key={line} className="md:block">
               {line}{" "}
@@ -91,24 +92,28 @@ export default function ConnectModal({ open, onClose, onSelect }) {
           ))}
         </p>
 
-        <ul className="mt-6 flex flex-col gap-3 md:mt-4">
-          {CONNECT_OPTIONS.map(({ id, label }) => (
-            <li key={id}>
-              <button
-                type="button"
-                onClick={() => onSelect(id)}
-                className={`flex h-14 w-full cursor-pointer items-center rounded-full border-2 px-5 text-base font-bold text-primary transition hover:brightness-110 md:text-22 ${OPTION_STYLES[id]}`}
-              >
-                {/* Same-width column centred in every button, so the icons line up
-                    above each other and the labels start at the same point */}
-                <span className="mx-auto flex w-60 items-center gap-6 md:w-80">
-                  <span className="flex w-7 shrink-0 justify-center md:w-10">{renderOptionIcon(id)}</span>
-                  {label}
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
+        {/* Only the options scroll on short screens; the heading and × stay put.
+            The side and vertical padding keep the buttons' glow from being cut off. */}
+        <div className="no-scrollbar -mx-3 mt-3 min-h-0 overflow-y-auto px-3 py-3 md:mt-1">
+          <ul className="flex flex-col gap-3">
+            {CONNECT_OPTIONS.map(({ id, label }) => (
+              <li key={id}>
+                <button
+                  type="button"
+                  onClick={() => onSelect(id)}
+                  className={`flex h-14 w-full cursor-pointer items-center rounded-full border-2 px-5 text-base font-bold text-primary transition hover:brightness-110 md:text-22 ${OPTION_STYLES[id]}`}
+                >
+                  {/* Same-width column centred in every button, so the icons line up
+                      above each other and the labels start at the same point */}
+                  <span className="mx-auto flex w-60 items-center gap-6 md:w-80">
+                    <span className="flex w-7 shrink-0 justify-center md:w-10">{renderOptionIcon(id)}</span>
+                    {label}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   );

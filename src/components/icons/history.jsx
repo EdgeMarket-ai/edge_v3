@@ -1,9 +1,9 @@
 import Icon from "./icon";
 
-// Animated clock with rewind arrow: the History tab on the market page (from history.svg).
-export default function HistoryIcon(props) {
+// Clock with rewind arrow (from history.svg); animates on hover.
+export default function HistoryIcon({ className = "", ...props }) {
   return (
-    <Icon viewBox="0 0 31 31" strokeWidth={2.52} {...props}>
+    <Icon viewBox="0 0 31 31" strokeWidth={2.52} className={`anim-hover ${className}`.trim()} {...props}>
       <path
         className="anim-history-ring"
         transform="translate(3.78012 3.78035)"

@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import SectionWrapper from "@/components/layout/SectionWrapper";
+import VoteDetailsModal from "@/components/modals/VoteDetailsModal";
 import { PlusIcon } from "@/components/icons";
 import {
   ACTIVE_VOTES,
@@ -42,7 +43,8 @@ function withMyVote(vote, myVote) {
 /**
  * Vote page: header, filters, the active-vote count and the vote cards (three
  * columns from lg up, two from sm, one on phones). Stand-in votes are filtered
- * and sorted in the browser until the vote API takes over.
+ * and sorted in the browser until the vote API takes over. A card's Details
+ * opens the Vote Details modal for it.
  */
 export default function VoteClient() {
   const [category, setCategory] = useState(ALL_VOTE_CATEGORIES);
@@ -50,6 +52,11 @@ export default function VoteClient() {
   const [sort, setSort] = useState(DEFAULT_VOTE_SORT);
   const [query, setQuery] = useState("");
   const [myVotes, setMyVotes] = useState({});
+  const [detailsId, setDetailsId] = useState(null);
+
+  const vote = useCallback((id, choice) => setMyVotes((current) => ({ ...current, [id]: choice })), []);
+  const closeDetails = useCallback(() => setDetailsId(null), []);
+  const detailsVote = VOTES.find((item) => item.id === detailsId);
 
   const search = query.trim().toLowerCase();
   const votes = useMemo(
@@ -96,13 +103,25 @@ export default function VoteClient() {
               vote={vote}
               myVote={myVotes[vote.id]}
               {...withMyVote(vote, myVotes[vote.id])}
-              onVote={(id, choice) => setMyVotes((current) => ({ ...current, [id]: choice }))}
+              onVote={vote}
+              onDetails={setDetailsId}
             />
           ))}
         </div>
       ) : (
         <p className="py-10 text-center text-body/80">{VOTE_COPY.emptyMessage}</p>
       )}
+
+      {detailsVote ? (
+        <VoteDetailsModal
+          vote={detailsVote}
+          myVote={myVotes[detailsVote.id]}
+          {...withMyVote(detailsVote, myVotes[detailsVote.id])}
+          onVote={vote}
+          onClose={closeDetails}
+          onSelectVote={setDetailsId}
+        />
+      ) : null}
     </SectionWrapper>
   );
 }

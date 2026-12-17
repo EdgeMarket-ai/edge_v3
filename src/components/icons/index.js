@@ -67,3 +67,8 @@ export { default as HeartIcon } from "./heart";
 export { default as CpuIcon } from "./cpu";
 export { default as CoinIcon } from "./coin";
 export { default as GraduationCapIcon } from "./graduation-cap";
+
+// Vote Details modal (user-provided SVGs)
+export { default as ShareIcon } from "./share";
+export { default as ChatIcon } from "./chat";
+export { default as LinkIcon } from "./link";

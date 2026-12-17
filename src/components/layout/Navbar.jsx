@@ -22,6 +22,7 @@ import {
 } from "@/constants/navigation";
 import { ROUTES, isActivePath } from "@/constants/routes";
 import ConnectModal from "@/components/modals/ConnectModal";
+import { useSlidingPill } from "@/hooks/useSlidingPill";
 import HamburgerMenu from "./HamburgerMenu";
 import ProfileMenu from "./ProfileMenu";
 import ThemeToggle from "./ThemeToggle";
@@ -46,6 +47,8 @@ export default function Navbar({ onConnect }) {
   const PrimaryIcon = NAV_ICONS[PRIMARY_LINK.icon];
   const pathname = usePathname();
   const primaryActive = isActivePath(pathname, PRIMARY_LINK.href);
+  const navIndex = NAV_LINKS.findIndex(({ href }) => isActivePath(pathname, href));
+  const { containerRef: navRef, pillRef: navPillRef, moveTo: moveNavPill } = useSlidingPill(navIndex);
 
   const menuOpen = openMenu === "nav";
   const signalOpen = openMenu === "signal";
@@ -143,20 +146,29 @@ export default function Navbar({ onConnect }) {
           </Link>
 
           <nav
+            ref={navRef}
             aria-label="Primary"
             // No inner padding: the active page's pill sits flush against the group's border
-            className={`${PILL_CLASS} hidden h-10 gap-1 border-neutral-outline/60 xl:flex xl:h-(--nav-pill-h)`}
+            className={`${PILL_CLASS} relative hidden h-10 gap-1 border-neutral-outline/60 xl:flex xl:h-(--nav-pill-h)`}
           >
-            {NAV_LINKS.map(({ label, href, icon }) => {
+            {/* The current page's orange pill, sliding from link to link (useSlidingPill) */}
+            <span
+              ref={navPillRef}
+              aria-hidden="true"
+              className="pill-orange-neon pointer-events-none absolute inset-y-0 left-0 rounded-full opacity-0 transition-[transform,width,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+            />
+            {NAV_LINKS.map(({ label, href, icon }, index) => {
               const NavIcon = NAV_ICONS[icon];
               const active = isActivePath(pathname, href);
               return (
                 <Link
                   key={label}
                   href={href}
+                  data-pill-item
+                  onClick={() => moveNavPill(index)}
                   aria-current={active ? "page" : undefined}
-                  className={`flex h-full items-center gap-2 rounded-full px-3 text-base font-medium transition xl:gap-(--nav-pill-gap) xl:px-(--nav-link-px) xl:text-(length:--nav-font) ${
-                    active ? "pill-orange-neon text-primary" : "text-body hover:text-yellow"
+                  className={`relative flex h-full items-center gap-2 rounded-full border-2 border-transparent px-3 text-base font-medium transition-colors xl:gap-(--nav-pill-gap) xl:px-(--nav-link-px) xl:text-(length:--nav-font) ${
+                    active ? "text-primary" : "text-body hover:text-yellow"
                   }`}
                 >
                   <NavIcon size={18} className="shrink-0 xl:size-(--nav-icon)" />
