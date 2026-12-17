@@ -72,3 +72,11 @@ export { default as GraduationCapIcon } from "./graduation-cap";
 export { default as ShareIcon } from "./share";
 export { default as ChatIcon } from "./chat";
 export { default as LinkIcon } from "./link";
+
+// Connect Wallet modal (user-provided SVGs)
+export { default as MetaMaskIcon } from "./metamask";
+export { default as TrustWalletIcon } from "./trust-wallet";
+export { default as WalletConnectIcon } from "./wallet-connect";
+export { default as CoinbaseWalletIcon } from "./coinbase-wallet";
+export { default as OkxWalletIcon } from "./okx-wallet";
+export { default as GateWalletIcon } from "./gate-wallet";

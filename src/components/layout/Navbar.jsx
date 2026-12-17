@@ -22,6 +22,7 @@ import {
 } from "@/constants/navigation";
 import { ROUTES, isActivePath } from "@/constants/routes";
 import ConnectModal from "@/components/modals/ConnectModal";
+import ConnectWalletModal from "@/components/modals/ConnectWalletModal";
 import { useSlidingPill } from "@/hooks/useSlidingPill";
 import HamburgerMenu from "./HamburgerMenu";
 import ProfileMenu from "./ProfileMenu";
@@ -53,6 +54,7 @@ export default function Navbar({ onConnect }) {
   const menuOpen = openMenu === "nav";
   const signalOpen = openMenu === "signal";
   const connectOpen = openMenu === "connect";
+  const walletOpen = openMenu === "wallet";
   const profileOpen = openMenu === "profile";
 
   useEffect(() => {
@@ -71,12 +73,22 @@ export default function Navbar({ onConnect }) {
     };
   }, [openMenu]);
 
-  // Any option in the Connect modal signs the visitor in (a stand-in until the
-  // sign-in API exists): Connect gives way to the SIGNAL dropdown.
+  // Choosing "Connect with Wallet" moves to the wallet picker modal; any other
+  // option signs the visitor in directly (a stand-in until the sign-in API exists).
   function handleConnectSelect(method) {
+    if (method === "wallet") {
+      setOpenMenu("wallet");
+      return;
+    }
     setConnected(true);
     setOpenMenu(null);
     onConnect?.(method);
+  }
+
+  function handleWalletSelect(walletId) {
+    setConnected(true);
+    setOpenMenu(null);
+    onConnect?.("wallet", walletId);
   }
 
   function handleDisconnect() {
@@ -269,6 +281,11 @@ export default function Navbar({ onConnect }) {
         open={connectOpen}
         onClose={() => setOpenMenu(null)}
         onSelect={handleConnectSelect}
+      />
+      <ConnectWalletModal
+        open={walletOpen}
+        onClose={() => setOpenMenu(null)}
+        onSelectWallet={handleWalletSelect}
       />
     </header>
   );
