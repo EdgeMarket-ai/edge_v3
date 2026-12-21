@@ -1,7 +1,6 @@
 // "Connect to Edge Market" modal (components/modals/ConnectModal.jsx), opened by
-// the Connect button in the top bar. Wallet opens ConnectWalletModal, X opens
-// ConnectXModal and Email opens ConnectEmailModal; Telegram signs the visitor in
-// directly (a stand-in until the sign-in API exists).
+// the Connect button in the top bar. Wallet opens ConnectWalletModal, Telegram
+// opens ConnectTelegramModal, X opens ConnectXModal and Email opens ConnectEmailModal.
 
 export const CONNECT_MODAL_COPY = {
   // "Connect to Edge Market", with "Edge" highlighted
@@ -47,12 +46,12 @@ export const WALLET_TRUST_BADGES = [
   { id: "keys", label: "Your Keys, Your Assets" },
 ];
 
-// Size shared by the Connect Wallet, X and Email modals from md up, so moving
-// between them never changes the modal's size (the bottom padding leaves room
-// for the globe)
-export const CONNECT_STEP_DIALOG_SIZE = "md:h-160 md:max-w-3xl md:px-8 md:pt-7 md:pb-24 lg:max-w-4xl";
+// Size shared by the Connect Wallet, X, Email (and Telegram) modals from md up, so
+// moving between them never changes the modal's size: 768px wide at every width
+// from md (the bottom padding leaves room for the globe)
+export const CONNECT_STEP_DIALOG_SIZE = "md:h-160 md:max-w-3xl md:px-8 md:pt-7 md:pb-24";
 
-// Globe along the bottom of the Connect Wallet, X and Email modals (ModalGlobe.jsx)
+// Globe along the bottom of the Connect Wallet, Telegram, X and Email modals (ModalGlobe.jsx)
 export const CONNECT_GLOBE_IMAGE = "/images/hero-earth.jpg";
 
 // "Connect with X" modal (components/modals/ConnectXModal.jsx)
@@ -70,6 +69,23 @@ export const CONNECT_X_STEPS = [
   { id: "open", icon: "x", label: "Open the X app or X.com" },
   { id: "authorise", icon: "sign-in", label: "Sign in and authorise EdgeMarket" },
   { id: "connected", icon: "check", label: "Your X account will be connected" },
+];
+
+// "Connect with Telegram" modal (components/modals/ConnectTelegramModal.jsx)
+export const CONNECT_TELEGRAM_MODAL_COPY = {
+  title: "Connect with Telegram",
+  subtitle: "Link your Telegram account to join, predict and earn SIGNAL rewards.",
+  stepsLabel: "How it works",
+  connectLabel: "Connect Telegram",
+  cancelLabel: "Cancel",
+  closeLabel: "Close",
+};
+
+// `icon` is a key of STEP_ICONS in ConnectTelegramModal.jsx
+export const CONNECT_TELEGRAM_STEPS = [
+  { id: "open", icon: "telegram", label: "Open Telegram" },
+  { id: "start", icon: "user", label: "Tap “Start” in our official bot" },
+  { id: "connected", icon: "check", label: "Your account will be connected automatically", compact: true },
 ];
 
 // "Connect with Email" modal (components/modals/ConnectEmailModal.jsx)
@@ -98,9 +114,10 @@ export const CONNECT_EMAIL_MODAL_COPY = {
 
 export const MIN_PASSWORD_LENGTH = 8;
 
-// Illustrations beside the X and Email modals (desktop only), from public/images
+// Illustrations beside the Telegram, X and Email modals (desktop only), from public/images
 export const CONNECT_ART = {
   phoneX: "/images/PhoneX.png",
+  phoneTelegram: "/images/phoneTelegram.png",
   ringGlow: "/images/Ring glow.png",
   envelope: "/images/Envelope.png",
   card: "/images/EdgeMarket card.png",

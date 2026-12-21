@@ -23,6 +23,7 @@ import {
 import { ROUTES, isActivePath } from "@/constants/routes";
 import ConnectModal from "@/components/modals/ConnectModal";
 import ConnectEmailModal from "@/components/modals/ConnectEmailModal";
+import ConnectTelegramModal from "@/components/modals/ConnectTelegramModal";
 import ConnectWalletModal from "@/components/modals/ConnectWalletModal";
 import ConnectXModal from "@/components/modals/ConnectXModal";
 import { useSlidingPill } from "@/hooks/useSlidingPill";
@@ -40,7 +41,7 @@ export const NAV_ICONS = {
 };
 
 // Connect options that open a modal of their own (the rest sign in straight away)
-const NEXT_MODALS = ["wallet", "x", "email"];
+const NEXT_MODALS = ["wallet", "telegram", "x", "email"];
 
 const PILL_CLASS = "flex items-center rounded-full border transition";
 const POPOVER_CLASS =
@@ -60,6 +61,7 @@ export default function Navbar({ onConnect }) {
   const signalOpen = openMenu === "signal";
   const connectOpen = openMenu === "connect";
   const walletOpen = openMenu === "wallet";
+  const telegramOpen = openMenu === "telegram";
   const xOpen = openMenu === "x";
   const emailOpen = openMenu === "email";
   const profileOpen = openMenu === "profile";
@@ -69,8 +71,9 @@ export default function Navbar({ onConnect }) {
     const onPointerDown = (e) => {
       if (!headerRef.current?.contains(e.target)) setOpenMenu(null);
     };
+    // Escape from a sign-in method's modal steps back to the Connect chooser
     const onKeyDown = (e) => {
-      if (e.key === "Escape") setOpenMenu(null);
+      if (e.key === "Escape") setOpenMenu(NEXT_MODALS.includes(openMenu) ? "connect" : null);
     };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -80,8 +83,8 @@ export default function Navbar({ onConnect }) {
     };
   }, [openMenu]);
 
-  // Wallet, X and Email each open their own next modal (NEXT_MODALS); Telegram
-  // signs the visitor in directly. Signing in is a stand-in until the sign-in API exists.
+  // Wallet, Telegram, X and Email each open their own next modal (NEXT_MODALS).
+  // Signing in is a stand-in until the sign-in API exists.
   function finishConnect(method, detail) {
     setConnected(true);
     setOpenMenu(null);
@@ -95,6 +98,9 @@ export default function Navbar({ onConnect }) {
     }
     finishConnect(method);
   }
+
+  // Closing a sign-in method's modal (×, Cancel or backdrop) returns to the Connect chooser
+  const backToConnect = () => setOpenMenu("connect");
 
   function handleDisconnect() {
     setConnected(false);
@@ -289,13 +295,18 @@ export default function Navbar({ onConnect }) {
       />
       <ConnectWalletModal
         open={walletOpen}
-        onClose={() => setOpenMenu(null)}
+        onClose={backToConnect}
         onSelectWallet={(walletId) => finishConnect("wallet", walletId)}
       />
-      <ConnectXModal open={xOpen} onClose={() => setOpenMenu(null)} onConnect={() => finishConnect("x")} />
+      <ConnectTelegramModal
+        open={telegramOpen}
+        onClose={backToConnect}
+        onConnect={() => finishConnect("telegram")}
+      />
+      <ConnectXModal open={xOpen} onClose={backToConnect} onConnect={() => finishConnect("x")} />
       <ConnectEmailModal
         open={emailOpen}
-        onClose={() => setOpenMenu(null)}
+        onClose={backToConnect}
         onCreate={(email) => finishConnect("email", email)}
         onLogIn={() => finishConnect("email")}
       />

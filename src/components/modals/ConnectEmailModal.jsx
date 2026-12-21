@@ -11,16 +11,13 @@ import ConnectMethodModal, { ConnectBadge } from "./ConnectMethodModal";
 const FIELD =
   "flex h-11 items-center rounded-full border border-divider/50 bg-page/60 text-sm text-primary transition focus-within:border-blue md:h-12 md:text-lg";
 
-/** Desktop art: the mail badge, then the EdgeMarket card in an envelope on a glowing ring. */
+/** Desktop art: the EdgeMarket card in an envelope on a glowing ring (the mail badge is in the header). */
 function EmailArt() {
   return (
-    <div className="relative h-100 w-full">
-      <ConnectBadge tone="email" size="lg" className="relative z-10 ml-6">
-        <MailIcon size={60} strokeWidth={1.4} />
-      </ConnectBadge>
-      <Image src={CONNECT_ART.platformRing} alt="" width={371} height={119} loading="eager" className="absolute top-76 left-0 w-64" />
-      <Image src={CONNECT_ART.envelope} alt="" width={356} height={242} loading="eager" className="absolute top-48 left-4 w-56" />
-      <Image src={CONNECT_ART.card} alt="" width={297} height={220} loading="eager" className="absolute top-36 left-6 w-52" />
+    <div className="relative h-64 w-64">
+      <Image src={CONNECT_ART.platformRing} alt="" width={371} height={119} loading="eager" className="absolute top-40 left-0 w-64" />
+      <Image src={CONNECT_ART.envelope} alt="" width={356} height={242} loading="eager" className="absolute top-12 left-4 w-56" />
+      <Image src={CONNECT_ART.card} alt="" width={297} height={220} loading="eager" className="absolute top-0 left-6 w-52" />
     </div>
   );
 }
@@ -181,6 +178,11 @@ export default function ConnectEmailModal({ open, onClose, onCreate, onLogIn }) 
       badge={
         <ConnectBadge tone="email">
           <MailIcon size={28} strokeWidth={1.4} />
+        </ConnectBadge>
+      }
+      badgeLarge={
+        <ConnectBadge tone="email" size="lg">
+          <MailIcon size={60} strokeWidth={1.4} />
         </ConnectBadge>
       }
       art={<EmailArt />}
