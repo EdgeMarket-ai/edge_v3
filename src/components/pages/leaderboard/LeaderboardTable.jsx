@@ -2,32 +2,77 @@
 
 import { useMemo, useState } from "react";
 import {
-  CoinsIcon,
   CopyIcon,
   CheckIcon,
   ChevronIcon,
+  InfoIcon,
 } from "@/components/icons";
+import { SIGNAL_CLAIMED_COLUMNS } from "@/constants/leaderboard";
+
+function getInitials(username = "") {
+  return username.slice(0, 2).toUpperCase();
+}
+
+function getRankStyle(rank) {
+  if (rank === 1) {
+    return "rounded-full border-[#ffc928] text-[#ffcf32] shadow-[0_0_9px_rgba(255,201,40,0.65)]";
+  }
+
+  if (rank === 2) {
+    return "rounded-full border-[#d7e4f2] text-[#e5edf7] shadow-[0_0_8px_rgba(220,235,255,0.5)]";
+  }
+
+  if (rank === 3) {
+    return "rounded-full border-[#ff9635] text-[#ff9635] shadow-[0_0_9px_rgba(255,150,53,0.6)]";
+  }
+
+  return "rounded-xl border-[#4daeff] text-white";
+}
+
+function getPageNumbers(page, pages) {
+  if (pages <= 6) {
+    return Array.from({ length: pages }, (_, i) => i + 1);
+  }
+
+  if (page <= 3) return [1, 2, 3, 4, 5, "...", pages];
+
+  if (page >= pages - 2) {
+    return [1, "...", pages - 4, pages - 3, pages - 2, pages - 1, pages];
+  }
+
+  return [1, "...", page - 1, page, page + 1, "...", pages];
+}
 
 export function LeaderboardTable({
   records = [],
+  columns = SIGNAL_CLAIMED_COLUMNS,
+  tableHeader = null,
   pageSize = 5,
   currentPage,
   totalPages,
   onPageChange,
+  sortKey,
+  sortDescending,
+  onSortChange,
 }) {
   const [localPage, setLocalPage] = useState(1);
-  const [sortDescending, setSortDescending] = useState(true);
+  const [localSortKey, setLocalSortKey] = useState(
+    columns.find((col) => col.sortable)?.key ?? "signalBalance",
+  );
+  const [localSortDesc, setLocalSortDesc] = useState(true);
   const [copiedWallet, setCopiedWallet] = useState(null);
 
   const page = currentPage ?? localPage;
+  const activeSortKey = sortKey ?? localSortKey;
+  const isDescending = sortDescending ?? localSortDesc;
 
   const sortedRecords = useMemo(() => {
-    return [...records].sort((a, b) =>
-      sortDescending
-        ? b.signalBalance - a.signalBalance
-        : a.signalBalance - b.signalBalance,
-    );
-  }, [records, sortDescending]);
+    return [...records].sort((a, b) => {
+      const valA = Number(a[activeSortKey] ?? 0);
+      const valB = Number(b[activeSortKey] ?? 0);
+      return isDescending ? valB - valA : valA - valB;
+    });
+  }, [records, activeSortKey, isDescending]);
 
   const calculatedPages = Math.max(
     1,
@@ -35,11 +80,27 @@ export function LeaderboardTable({
   );
 
   const pages = totalPages ?? calculatedPages;
+  const safePage = Math.min(page, pages);
 
-  const visibleRecords =
-    currentPage !== undefined
-      ? sortedRecords
-      : sortedRecords.slice((page - 1) * pageSize, page * pageSize);
+  const visibleRecords = sortedRecords.slice(
+    (safePage - 1) * pageSize,
+    safePage * pageSize,
+  );
+
+  const handleSort = (key) => {
+    if (onSortChange) {
+      onSortChange(key);
+      return;
+    }
+
+    if (activeSortKey === key) {
+      setLocalSortDesc((prev) => !prev);
+    } else {
+      setLocalSortKey(key);
+      setLocalSortDesc(true);
+    }
+    setLocalPage(1);
+  };
 
   const changePage = (nextPage) => {
     if (nextPage < 1 || nextPage > pages) return;
@@ -52,41 +113,77 @@ export function LeaderboardTable({
     try {
       await navigator.clipboard.writeText(wallet);
       setCopiedWallet(wallet);
-
       window.setTimeout(() => setCopiedWallet(null), 1500);
     } catch {
       console.error("Unable to copy wallet address.");
     }
   };
 
-  const getInitials = (username) => username.slice(0, 2).toUpperCase();
+  const renderCell = (column, record, displayRank) => {
+    const value = record[column.key];
 
-  const getRankStyle = (rank) => {
-    if (rank === 1)
-      return "border-[#ffc928] text-[#ffcf32] shadow-[0_0_9px_rgba(255,201,40,0.65)]";
-
-    if (rank === 2)
-      return "border-[#d7e4f2] text-[#e5edf7] shadow-[0_0_8px_rgba(220,235,255,0.5)]";
-
-    if (rank === 3)
-      return "border-[#ff9635] text-[#ff9635] shadow-[0_0_9px_rgba(255,150,53,0.6)]";
-
-    return "border-[#4daeff] text-white";
-  };
-
-  const getPageNumbers = () => {
-    if (pages <= 6) {
-      return Array.from({ length: pages }, (_, i) => i + 1);
+    if (column.type === "rank") {
+      return (
+        <div
+          className={`flex h-9 w-10 items-center justify-center
+          border-2 text-lg font-bold ${getRankStyle(displayRank)}`}
+        >
+          {displayRank}
+        </div>
+      );
     }
 
-    if (page <= 3) return [1, 2, 3, 4, 5, "...", pages];
+    if (column.type === "user") {
+      return (
+        <div className="flex items-center gap-3">
+          <div
+            className="flex h-10 w-10 shrink-0 items-center justify-center
+            rounded-full border-2 border-[#47b5ff] bg-linear-to-br
+            from-[#182b70] to-[#851c9b] text-sm font-bold text-white
+            shadow-[0_0_8px_rgba(52,163,255,0.5)]"
+          >
+            {getInitials(value)}
+          </div>
 
-    if (page >= pages - 2) {
-      return [1, "...", pages - 4, pages - 3, pages - 2, pages - 1, pages];
+          <span className="font-semibold text-[#f0f5fb]">@{value}</span>
+        </div>
+      );
     }
 
-    return [1, "...", page - 1, page, page + 1, "...", pages];
+    if (column.type === "wallet") {
+      return (
+        <div className="flex items-center gap-3">
+          <span className="text-sm text-[#d4e0ed]">{value}</span>
+
+          <button
+            type="button"
+            onClick={() => copyWallet(value)}
+            aria-label="Copy wallet address"
+            className="cursor-pointer text-[#40baff] transition hover:text-white"
+          >
+            {copiedWallet === value ? (
+              <CheckIcon className="h-5 w-5 text-[#35e98b]" />
+            ) : (
+              <CopyIcon className="h-5 w-5" />
+            )}
+          </button>
+        </div>
+      );
+    }
+
+    if (column.type === "numberHighlight") {
+      return (
+        <span className="text-2xl font-extrabold tracking-wide text-[#ffdf48]">
+          {Number(value ?? 0).toLocaleString("en-US")}
+        </span>
+      );
+    }
+
+    return <span className="text-sm font-semibold text-[#f0f5fb]">{value}</span>;
   };
+
+  const minWidthClass = columns.length <= 3 ? "min-w-120" : "min-w-182.5";
+  const HeaderIcon = tableHeader?.icon;
 
   return (
     <section
@@ -95,117 +192,122 @@ export function LeaderboardTable({
       shadow-[0_0_12px_rgba(54,156,255,0.45)]
       sm:p-4 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col"
     >
+      {/* Optional table header bar (e.g. Unclaimed SIGNAL Rewards) */}
+      {tableHeader ? (
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3 border-b border-[#263b50] pb-3">
+          <div className="flex min-w-0 items-center gap-2.5">
+            {HeaderIcon ? (
+              <HeaderIcon className="h-6 w-6 shrink-0 text-[#ffcf35]" />
+            ) : null}
+
+            <h3 className="text-base font-bold text-[#f0f5fb] sm:text-lg">
+              {tableHeader.title}
+            </h3>
+
+            {tableHeader.infoTooltip ? (
+              <span
+                title={tableHeader.infoTooltip}
+                aria-label={tableHeader.infoTooltip}
+                className="inline-flex cursor-help items-center text-[#9bbbd5] transition hover:text-white"
+              >
+                <InfoIcon className="h-4.5 w-4.5" />
+              </span>
+            ) : null}
+          </div>
+
+          {tableHeader.badgeLabel ? (
+            <span
+              className="rounded-full border border-[#a5b8ca] bg-[#0a1d30]
+              px-4 py-1 text-xs font-medium text-[#e0eaf4] sm:text-sm"
+            >
+              {tableHeader.badgeLabel}
+            </span>
+          ) : null}
+        </div>
+      ) : null}
+
       <div className="overflow-auto lg:min-h-0 lg:flex-1">
-        <table className="w-full min-w-182.5 border-collapse text-left">
+        <table className={`w-full border-collapse text-left ${minWidthClass}`}>
           <thead>
             <tr className="border-b border-[#53677a] text-sm text-[#e0eaf4]">
-              <th className="px-3 py-1 font-semibold">Rank</th>
+              {columns.map((column) => {
+                const ColIcon = column.icon;
+                const alignClass =
+                  column.align === "right" ? "text-right" : "text-left";
+                const isActiveSort = activeSortKey === column.key;
 
-              <th className="px-3 py-1 font-semibold">User</th>
-
-              <th className="px-3 py-1 font-semibold">
-                <span className="flex items-center gap-2">
-                  <span className="text-lg text-[#ffce35]">✥</span>
-                  BNB Wallet Address
-                </span>
-              </th>
-
-              <th className="px-3 py-1 text-right">
-                <button
-                  onClick={() => setSortDescending((prev) => !prev)}
-                  className="ml-auto flex items-center gap-2 font-semibold
-                    transition hover:text-[#ffcf35]"
-                >
-                  <CoinsIcon className="h-5 w-5 text-[#ffcf35]" />
-                  SIGNAL Balance
-                  <ChevronIcon
-                    className={`h-4 w-4 transition-transform ${
-                      sortDescending ? "rotate-90" : "rotate-270"
-                    }`}
-                  />
-                </button>
-              </th>
+                return (
+                  <th
+                    key={column.key}
+                    className={`px-3 py-1.5 font-semibold ${alignClass}`}
+                  >
+                    {column.sortable ? (
+                      <button
+                        type="button"
+                        onClick={() => handleSort(column.key)}
+                        className={`inline-flex cursor-pointer items-center gap-2
+                          font-semibold transition hover:text-[#ffcf35] ${
+                            column.align === "right" ? "ml-auto" : ""
+                          } ${isActiveSort ? "text-[#f0f5fb]" : ""}`}
+                      >
+                        {ColIcon ? (
+                          <ColIcon className="h-5 w-5 text-[#ffcf35]" />
+                        ) : null}
+                        {column.label}
+                        <ChevronIcon
+                          direction={
+                            isActiveSort && !isDescending ? "up" : "down"
+                          }
+                          className={`h-3.5 w-3.5 transition-opacity ${
+                            isActiveSort ? "opacity-100" : "opacity-50"
+                          }`}
+                        />
+                      </button>
+                    ) : (
+                      <span className="inline-flex items-center gap-2">
+                        {ColIcon ? (
+                          <ColIcon className="h-5 w-5 text-[#ffcf35]" />
+                        ) : null}
+                        {column.label}
+                      </span>
+                    )}
+                  </th>
+                );
+              })}
             </tr>
           </thead>
 
           <tbody>
             {visibleRecords.length > 0 ? (
-              visibleRecords.map((record) => (
-                <tr
-                  key={record.rank}
-                  className="border-b border-[#263b50]
-                    transition hover:bg-[#102337]/70"
-                >
-                  {/* Rank */}
-                  <td className="px-3 py-1.5">
-                    <div
-                      className={`flex h-9 w-11 items-center
-                      justify-center rounded-xl border-2 font-bold
-                      text-xl ${getRankStyle(record.rank)}`}
-                    >
-                      {record.rank <= 3 ? (
-                        <span className="text-2xl">♕</span>
-                      ) : (
-                        record.rank
-                      )}
-                    </div>
-                  </td>
+              visibleRecords.map((record, index) => {
+                const displayRank =
+                  record.rank ?? (safePage - 1) * pageSize + index + 1;
 
-                  {/* User */}
-                  <td className="px-3 py-1.5">
-                    <div className="flex items-center gap-3">
-                      <div
-                        className="flex h-10 w-10 shrink-0
-                        items-center justify-center rounded-full
-                        border-2 border-[#47b5ff] bg-linear-to-br
-                        from-[#182b70] to-[#851c9b] text-sm
-                        font-bold text-white shadow-[0_0_8px_rgba(52,163,255,0.5)]"
+                return (
+                  <tr
+                    key={`${record.username ?? record.wallet}-${displayRank}`}
+                    className="border-b border-[#263b50]
+                      transition hover:bg-[#102337]/70"
+                  >
+                    {columns.map((column) => (
+                      <td
+                        key={column.key}
+                        className={`px-3 py-2 ${
+                          column.align === "right" ? "text-right" : ""
+                        }`}
                       >
-                        {getInitials(record.username)}
-                      </div>
-
-                      <span className="font-semibold text-[#f0f5fb]">
-                        @{record.username}
-                      </span>
-                    </div>
-                  </td>
-
-                  {/* Wallet */}
-                  <td className="px-3 py-2.5">
-                    <div className="flex items-center gap-3">
-                      <span className="text-sm text-[#d4e0ed]">
-                        {record.wallet}
-                      </span>
-
-                      <button
-                        onClick={() => copyWallet(record.wallet)}
-                        aria-label="Copy wallet address"
-                        className="text-[#40baff] transition
-                          hover:text-white"
-                      >
-                        {copiedWallet === record.wallet ? (
-                          <CheckIcon className="h-5 w-5 text-[#35e98b]" />
-                        ) : (
-                          <CopyIcon className="h-5 w-5" />
-                        )}
-                      </button>
-                    </div>
-                  </td>
-
-                  {/* Balance */}
-                  <td className="px-3 py-2.5 text-right">
-                    <span
-                      className="text-2xl font-extrabold
-                      tracking-wide text-[#ffdf48]"
-                    >
-                      {record.signalBalance.toLocaleString("en-US")}
-                    </span>
-                  </td>
-                </tr>
-              ))
+                        {renderCell(column, record, displayRank)}
+                      </td>
+                    ))}
+                  </tr>
+                );
+              })
             ) : (
               <tr>
-                <td colSpan={4} className="py-12 text-center text-[#a6b8ca]">
+                <td
+                  colSpan={columns.length}
+                  className="py-12 text-center text-[#a6b8ca]"
+                >
                   No leaderboard records found.
                 </td>
               </tr>
@@ -221,28 +323,32 @@ export function LeaderboardTable({
       >
         {/* Previous */}
         <button
-          onClick={() => changePage(page - 1)}
-          disabled={page <= 1}
+          type="button"
+          onClick={() => changePage(safePage - 1)}
+          disabled={safePage <= 1}
           aria-label="Previous page"
-          className="flex h-9 w-9 shrink-0 items-center justify-center
+          className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center
             rounded-full border border-[#dce7f2] text-white
-            transition hover:bg-white/10 disabled:opacity-30"
+            transition hover:bg-white/10 disabled:cursor-default disabled:opacity-30"
         >
-          <ChevronIcon className="h-5 w-5 rotate-180" />
+          <ChevronIcon direction="left" className="h-4 w-4" />
         </button>
 
         {/* Page Numbers */}
         <div className="flex min-w-0 items-center justify-center gap-1 sm:gap-3">
-          {getPageNumbers().map((number, index) => (
+          {getPageNumbers(safePage, pages).map((number, index) => (
             <button
               key={`${number}-${index}`}
+              type="button"
               disabled={number === "..."}
               onClick={() => typeof number === "number" && changePage(number)}
               className={`flex h-9 min-w-9 items-center justify-center
                 rounded-full px-2 text-sm font-bold transition ${
-                  number === page
+                  number === safePage
                     ? "bg-linear-to-b from-[#ffca37] to-[#ff8d18] text-[#111827] shadow-[0_0_12px_rgba(255,165,30,0.75)]"
-                    : "text-[#e6eef7] hover:bg-white/10"
+                    : number === "..."
+                      ? "cursor-default text-[#a6b8ca]"
+                      : "cursor-pointer text-[#e6eef7] hover:bg-white/10"
                 }`}
             >
               {number}
@@ -252,14 +358,15 @@ export function LeaderboardTable({
 
         {/* Next */}
         <button
-          onClick={() => changePage(page + 1)}
-          disabled={page >= pages}
+          type="button"
+          onClick={() => changePage(safePage + 1)}
+          disabled={safePage >= pages}
           aria-label="Next page"
-          className="flex h-9 w-9 shrink-0 items-center justify-center
+          className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center
             rounded-full border border-[#dce7f2] text-white
-            transition hover:bg-white/10 disabled:opacity-30"
+            transition hover:bg-white/10 disabled:cursor-default disabled:opacity-30"
         >
-          <ChevronIcon className="h-5 w-5" />
+          <ChevronIcon direction="right" className="h-4 w-4" />
         </button>
       </div>
     </section>
