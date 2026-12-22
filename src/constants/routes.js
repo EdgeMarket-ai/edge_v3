@@ -4,7 +4,7 @@ export const ROUTES = {
   validation: "/validate",
   vote: "/vote",
   socialSignals: "#social-signals",
-  leaderboard: "#leaderboard",
+  leaderboard: "/leaderboard",
   profile: "#profile",
 
   // Profile dropdown pages (placeholders until the pages exist)
