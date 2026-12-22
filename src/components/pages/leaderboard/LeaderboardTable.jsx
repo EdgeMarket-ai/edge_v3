@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
 import {
   CopyIcon,
@@ -8,6 +9,14 @@ import {
   InfoIcon,
 } from "@/components/icons";
 import { SIGNAL_CLAIMED_COLUMNS, TIMEFRAME_OPTIONS } from "@/constants/leaderboard";
+
+const WALLET_SWATCH_STYLES = {
+  purple: "border-[#b44dff] bg-[#2a1242] shadow-[0_0_8px_rgba(180,77,255,0.45)]",
+  green: "border-[#28e070] bg-[#092b1a] shadow-[0_0_8px_rgba(40,224,112,0.45)]",
+  pink: "border-[#e040fb] bg-[#36113b] shadow-[0_0_8px_rgba(224,64,251,0.45)]",
+  blue: "border-[#369cff] bg-[#0b2340] shadow-[0_0_8px_rgba(54,156,255,0.45)]",
+  orange: "border-[#ff9635] bg-[#381d0a] shadow-[0_0_8px_rgba(255,150,53,0.45)]",
+};
 
 function getInitials(username = "") {
   return username.slice(0, 2).toUpperCase();
@@ -47,6 +56,11 @@ export function LeaderboardTable({
   records = [],
   columns = SIGNAL_CLAIMED_COLUMNS,
   tableHeader = null,
+  sourceTabs = [],
+  sourceLabel = "",
+  sourceInfoTooltip = "",
+  activeSource = "",
+  onSourceChange,
   showTimeframes = false,
   timeframe = "7d",
   onTimeframeChange,
@@ -205,6 +219,50 @@ export function LeaderboardTable({
       );
     }
 
+    if (column.type === "walletAvatar") {
+      const swatchClass =
+        WALLET_SWATCH_STYLES[record.swatch] ?? WALLET_SWATCH_STYLES.blue;
+
+      return (
+        <div className="flex items-center gap-3">
+          <span
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 ${swatchClass}`}
+          >
+            <span className="h-4 w-4 rounded-sm border-2 border-white/80" />
+          </span>
+
+          <span className="font-mono text-sm font-semibold text-[#f0f5fb]">
+            {value}
+          </span>
+
+          <button
+            type="button"
+            onClick={() => copyWallet(value)}
+            aria-label="Copy wallet address"
+            className="cursor-pointer text-[#a6b8ca] transition hover:text-white"
+          >
+            {copiedWallet === value ? (
+              <CheckIcon className="h-4.5 w-4.5 text-[#35e98b]" />
+            ) : (
+              <CopyIcon className="h-4.5 w-4.5" />
+            )}
+          </button>
+        </div>
+      );
+    }
+
+    if (column.type === "currency") {
+      return (
+        <span className="text-xl font-extrabold tracking-wide text-[#4ce98c]">
+          $
+          {Number(value ?? 0).toLocaleString("en-US", {
+            minimumFractionDigits: Number.isInteger(Number(value)) ? 0 : 2,
+            maximumFractionDigits: 2,
+          })}
+        </span>
+      );
+    }
+
     if (column.type === "numberHighlight") {
       return (
         <span className="text-2xl font-extrabold tracking-wide text-[#ffdf48]">
@@ -226,6 +284,69 @@ export function LeaderboardTable({
       shadow-[0_0_12px_rgba(54,156,255,0.45)]
       sm:p-4 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col"
     >
+      {/* Optional source switcher bar (e.g. EdgeMarket / GatePredict) */}
+      {sourceTabs.length > 0 ? (
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3 border-b border-[#263b50] pb-3">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            {sourceLabel ? (
+              <span className="text-sm font-semibold text-[#f0f5fb] sm:text-base">
+                {sourceLabel}
+              </span>
+            ) : null}
+
+            <div className="flex flex-wrap items-center gap-2">
+              {sourceTabs.map((tab) => {
+                const active = activeSource === tab.id;
+                const activeClass =
+                  tab.theme === "purple"
+                    ? "border-[#b44dff] bg-[#1a0d2e] text-white shadow-[0_0_12px_rgba(180,77,255,0.75)]"
+                    : "border-[#ffb52e] bg-[#211707] text-white shadow-[0_0_12px_rgba(255,174,34,0.75)]";
+
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => onSourceChange?.(tab.id)}
+                    className={`inline-flex cursor-pointer items-center gap-2
+                      rounded-full border px-4 py-1.5 text-sm font-semibold
+                      transition-all ${
+                        active
+                          ? activeClass
+                          : "border-[#a5b8ca] bg-[#071725] text-[#dce7f2] hover:bg-white/5"
+                      }`}
+                  >
+                    {tab.logoSrc ? (
+                      <Image
+                        src={tab.logoSrc}
+                        alt=""
+                        width={20}
+                        height={20}
+                        className="h-5 w-5 shrink-0 object-contain"
+                      />
+                    ) : tab.monogram ? (
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#4285f4] via-[#34a853] to-[#fbbc05] text-xs font-extrabold text-white">
+                        {tab.monogram}
+                      </span>
+                    ) : null}
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {sourceInfoTooltip ? (
+            <span
+              title={sourceInfoTooltip}
+              aria-label={sourceInfoTooltip}
+              className="inline-flex cursor-help items-center text-[#9bbbd5] transition hover:text-white"
+            >
+              <InfoIcon className="h-5 w-5" />
+            </span>
+          ) : null}
+        </div>
+      ) : null}
+
       {/* Optional table header bar */}
       {tableHeader ? (
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3 border-b border-[#263b50] pb-3">
@@ -290,41 +411,73 @@ export function LeaderboardTable({
         </div>
       ) : null}
 
-      {/* Optional Sort By bar */}
-      {sortOptions.length > 0 ? (
+      {/* Optional Sort By bar (with inline timeframes when source tabs are shown) */}
+      {sortOptions.length > 0 || (sourceTabs.length > 0 && showTimeframes) ? (
         <div className="mb-3 flex flex-wrap items-center gap-2 border-b border-[#263b50] pb-3 sm:gap-2.5">
-          <span className="mr-1 text-sm font-medium text-[#e0eaf4]">
-            Sort By:
-          </span>
+          {sourceTabs.length > 0 && showTimeframes ? (
+            <>
+              <div className="inline-flex items-center rounded-full border border-[#8ba2b8] bg-[#071725] p-0.5">
+                {TIMEFRAME_OPTIONS.map((option) => {
+                  const active = timeframe === option.id;
+                  return (
+                    <button
+                      key={option.id}
+                      type="button"
+                      onClick={() => onTimeframeChange?.(option.id)}
+                      className={`cursor-pointer rounded-full px-3 py-1 text-xs font-semibold transition sm:px-3.5 sm:text-sm ${
+                        active
+                          ? "bg-linear-to-b from-[#ffae24] to-[#e06a00] text-white shadow-[0_0_10px_rgba(255,150,30,0.65)]"
+                          : "text-[#d4e0ed] hover:text-white"
+                      }`}
+                    >
+                      {option.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <span
+                aria-hidden="true"
+                className="hidden h-6 w-px bg-[#52677b] sm:inline-block"
+              />
+            </>
+          ) : null}
 
-          {sortOptions.map((option) => {
-            const SortIcon = option.icon;
-            const active = activeSortKey === option.key;
+          {sortOptions.length > 0 ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="mr-0.5 text-sm font-medium text-[#e0eaf4]">
+                Sort By:
+              </span>
 
-            return (
-              <button
-                key={option.key}
-                type="button"
-                onClick={() => handleSort(option.key)}
-                className={`inline-flex cursor-pointer items-center gap-2
-                  rounded-full border px-4 py-1.5 text-xs font-semibold
-                  transition-all sm:text-sm ${
-                    active
-                      ? "border-[#ffb52e] bg-[#211707] text-white shadow-[0_0_12px_rgba(255,174,34,0.7)]"
-                      : "border-[#a5b8ca] text-[#dce7f2] hover:bg-white/5"
-                  }`}
-              >
-                {SortIcon ? (
-                  <SortIcon
-                    className={`h-4 w-4 shrink-0 ${
-                      active ? "text-[#ffca36]" : "text-[#dce7f2]"
-                    }`}
-                  />
-                ) : null}
-                {option.label}
-              </button>
-            );
-          })}
+              {sortOptions.map((option) => {
+                const SortIcon = option.icon;
+                const active = activeSortKey === option.key;
+
+                return (
+                  <button
+                    key={option.key}
+                    type="button"
+                    onClick={() => handleSort(option.key)}
+                    className={`inline-flex cursor-pointer items-center gap-2
+                      rounded-full border px-3.5 py-1.5 text-xs font-semibold
+                      transition-all sm:px-4 sm:text-sm ${
+                        active
+                          ? "border-[#ffb52e] bg-[#211707] text-white shadow-[0_0_12px_rgba(255,174,34,0.7)]"
+                          : "border-[#a5b8ca] text-[#dce7f2] hover:bg-white/5"
+                      }`}
+                  >
+                    {SortIcon ? (
+                      <SortIcon
+                        className={`h-4 w-4 shrink-0 ${
+                          active ? "text-[#ffca36]" : "text-[#dce7f2]"
+                        }`}
+                      />
+                    ) : null}
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
         </div>
       ) : null}
 

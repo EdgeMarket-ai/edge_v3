@@ -10,7 +10,7 @@ import { LeaderboardTable } from "./LeaderboardTable";
 import { BOARD_CONFIGS, SIGNAL_VIEWS } from "@/constants/leaderboard";
 import SectionWrapper from "@/components/layout/SectionWrapper";
 
-function resolveBoardView(boardId, claimFilter, timeframe) {
+function resolveBoardView(boardId, claimFilter, timeframe, activeSource) {
   const board = BOARD_CONFIGS[boardId] ?? BOARD_CONFIGS.signal;
 
   if (board.views) {
@@ -22,9 +22,34 @@ function resolveBoardView(boardId, claimFilter, timeframe) {
       columns: view.columns,
       records: view.records,
       tableHeader: view.tableHeader,
+      sourceTabs: [],
+      sourceLabel: "",
+      sourceInfoTooltip: "",
       sortOptions: [],
       showTimeframes: false,
       defaultSortKey: view.defaultSortKey,
+    };
+  }
+
+  if (board.sources) {
+    const sourceKey = board.sources[activeSource]
+      ? activeSource
+      : board.defaultSource;
+    const source = board.sources[sourceKey];
+    const tfData = source.timeframes?.[timeframe] ?? source.timeframes?.["7d"];
+    return {
+      copy: source.copy,
+      searchPlaceholder: source.searchPlaceholder,
+      stats: tfData?.stats ?? [],
+      columns: source.columns,
+      records: tfData?.records ?? [],
+      tableHeader: null,
+      sourceTabs: board.sourceTabs ?? [],
+      sourceLabel: board.sourceLabel ?? "",
+      sourceInfoTooltip: board.sourceInfoTooltip ?? "",
+      sortOptions: source.sortOptions ?? [],
+      showTimeframes: Boolean(source.showTimeframes),
+      defaultSortKey: source.defaultSortKey,
     };
   }
 
@@ -36,6 +61,9 @@ function resolveBoardView(boardId, claimFilter, timeframe) {
     columns: board.columns,
     records: tfData?.records ?? [],
     tableHeader: board.tableHeader,
+    sourceTabs: [],
+    sourceLabel: "",
+    sourceInfoTooltip: "",
     sortOptions: board.sortOptions ?? [],
     showTimeframes: Boolean(board.showTimeframes),
     defaultSortKey: board.defaultSortKey,
@@ -45,6 +73,7 @@ function resolveBoardView(boardId, claimFilter, timeframe) {
 export function LeaderboardClient() {
   const [activeBoard, setActiveBoard] = useState("signal");
   const [claimFilter, setClaimFilter] = useState("claimed");
+  const [activeSource, setActiveSource] = useState("edgemarket");
   const [timeframe, setTimeframe] = useState("7d");
   const [search, setSearch] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
@@ -53,7 +82,12 @@ export function LeaderboardClient() {
     descending: true,
   });
 
-  const activeView = resolveBoardView(activeBoard, claimFilter, timeframe);
+  const activeView = resolveBoardView(
+    activeBoard,
+    claimFilter,
+    timeframe,
+    activeSource,
+  );
 
   const filteredRecords = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -67,8 +101,30 @@ export function LeaderboardClient() {
   }, [activeView.records, search]);
 
   const handleBoardChange = (boardId) => {
-    const nextView = resolveBoardView(boardId, claimFilter, timeframe);
+    const nextView = resolveBoardView(
+      boardId,
+      claimFilter,
+      timeframe,
+      activeSource,
+    );
     setActiveBoard(boardId);
+    setSearch("");
+    setCurrentPage(1);
+    setSortState({
+      key: nextView.defaultSortKey,
+      descending: true,
+    });
+  };
+
+  const handleSourceChange = (sourceId) => {
+    const nextView = resolveBoardView(
+      activeBoard,
+      claimFilter,
+      timeframe,
+      sourceId,
+    );
+    setActiveSource(sourceId);
+    setSearch("");
     setCurrentPage(1);
     setSortState({
       key: nextView.defaultSortKey,
@@ -128,6 +184,11 @@ export function LeaderboardClient() {
             records={filteredRecords}
             columns={activeView.columns}
             tableHeader={activeView.tableHeader}
+            sourceTabs={activeView.sourceTabs}
+            sourceLabel={activeView.sourceLabel}
+            sourceInfoTooltip={activeView.sourceInfoTooltip}
+            activeSource={activeSource}
+            onSourceChange={handleSourceChange}
             showTimeframes={activeView.showTimeframes}
             timeframe={timeframe}
             onTimeframeChange={handleTimeframeChange}
