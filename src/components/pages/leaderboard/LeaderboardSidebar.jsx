@@ -1,0 +1,118 @@
+"use client";
+
+import { useState } from "react";
+import { SearchIcon, CoinsIcon, PlusIcon } from "@/components/icons";
+
+import { BOARDS } from "@/constants/leaderboard";
+
+export function LeaderboardSidebar({
+  activeBoard = "signal",
+  onBoardChange,
+  claimFilter = "claimed",
+  onClaimFilterChange,
+  onSearchChange,
+}) {
+  const [search, setSearch] = useState("");
+
+  const handleSearch = (value) => {
+    setSearch(value);
+    onSearchChange?.(value);
+  };
+
+  return (
+    <aside
+      className="w-full rounded-3xl border border-[#369cff]
+      bg-[#061322]/95 p-4 shadow-[0_0_12px_rgba(54,156,255,0.45)]
+      sm:p-5 lg:w-73.75 lg:shrink-0"
+    >
+      {/* Search */}
+      <div
+        className="flex h-11 items-center gap-3 rounded-xl
+        border border-[#9bbbd5] bg-[#071725] px-3"
+      >
+        <SearchIcon className="h-5 w-5 shrink-0 text-[#c8d8e8]" />
+
+        <input
+          value={search}
+          onChange={(e) => handleSearch(e.target.value)}
+          placeholder="Search username or wallet..."
+          className="min-w-0 w-full bg-transparent text-sm text-white
+            outline-none placeholder:text-[#a6b8ca]"
+        />
+      </div>
+
+      {/* Navigation */}
+      <nav className="mt-6 space-y-2">
+        {BOARDS.map((board) => {
+          const Icon = board.icon;
+          const active = activeBoard === board.id;
+
+          return (
+            <button
+              key={board.id}
+              onClick={() => onBoardChange?.(board.id)}
+              className={`flex w-full items-center gap-3 rounded-full
+                px-4 py-3 text-left text-sm font-semibold transition-all
+                ${
+                  active
+                    ? "border border-[#ffb52e] bg-[#211707] text-white shadow-[0_0_12px_rgba(255,174,34,0.75)]"
+                    : "border border-transparent text-[#e3edf7] hover:bg-white/5"
+                }`}
+            >
+              <Icon
+                className={`h-6 w-6 shrink-0 ${
+                  active ? "text-[#ffca36]" : "text-[#e3edf7]"
+                }`}
+              />
+
+              <span className="min-w-0">
+                {board.label}
+
+                {board.subtitle && (
+                  <span className="block text-xs font-normal text-[#a6b8ca]">
+                    {board.subtitle}
+                  </span>
+                )}
+              </span>
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* Claim filters */}
+      <div className="my-6 border-t border-[#263b50]" />
+
+      <div className="flex flex-wrap gap-2">
+        {/* Claimed */}
+        <button
+          onClick={() => onClaimFilterChange?.("claimed")}
+          className={`flex flex-1 items-center justify-center gap-2
+            rounded-full border px-3 py-2.5 text-sm font-semibold
+            transition-all ${
+              claimFilter === "claimed"
+                ? "border-[#ffb52e] bg-[#211707] text-white shadow-[0_0_12px_rgba(255,174,34,0.7)]"
+                : "border-[#a5b8ca] text-[#dce7f2] hover:bg-white/5"
+            }`}
+        >
+          <CoinsIcon className="h-5 w-5 text-[#ffca36]" />
+          Claimed
+        </button>
+
+        {/* Unclaimed */}
+        <button
+          onClick={() => onClaimFilterChange?.("unclaimed")}
+          className={`flex flex-1 items-center justify-center gap-2
+            rounded-full border px-3 py-2.5 text-sm font-semibold
+            transition-all ${
+              claimFilter === "unclaimed"
+                ? "border-[#ffb52e] bg-[#211707] text-white shadow-[0_0_12px_rgba(255,174,34,0.7)]"
+                : "border-[#a5b8ca] text-[#dce7f2] hover:bg-white/5"
+            }`}
+        >
+          <PlusIcon className="h-5 w-5" />
+          Unclaimed
+        </button>
+      </div>
+    </aside>
+  );
+}
