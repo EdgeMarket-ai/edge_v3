@@ -7,7 +7,7 @@ import {
   ChevronIcon,
   InfoIcon,
 } from "@/components/icons";
-import { SIGNAL_CLAIMED_COLUMNS } from "@/constants/leaderboard";
+import { SIGNAL_CLAIMED_COLUMNS, TIMEFRAME_OPTIONS } from "@/constants/leaderboard";
 
 function getInitials(username = "") {
   return username.slice(0, 2).toUpperCase();
@@ -47,6 +47,10 @@ export function LeaderboardTable({
   records = [],
   columns = SIGNAL_CLAIMED_COLUMNS,
   tableHeader = null,
+  showTimeframes = false,
+  timeframe = "7d",
+  onTimeframeChange,
+  sortOptions = [],
   pageSize = 5,
   currentPage,
   totalPages,
@@ -145,7 +149,17 @@ export function LeaderboardTable({
             {getInitials(value)}
           </div>
 
-          <span className="font-semibold text-[#f0f5fb]">@{value}</span>
+          <div className="flex items-center gap-1.5">
+            <span className="font-semibold text-[#f0f5fb]">@{value}</span>
+            {column.showVerified && record.verified ? (
+              <span
+                title="Verified validator"
+                className="inline-flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#2ea8ff] text-white"
+              >
+                <CheckIcon className="h-3 w-3" strokeWidth={3.2} />
+              </span>
+            ) : null}
+          </div>
         </div>
       );
     }
@@ -171,6 +185,26 @@ export function LeaderboardTable({
       );
     }
 
+    if (column.type === "number") {
+      return (
+        <span className="text-lg font-bold tracking-wide text-[#f0f5fb]">
+          {Number(value ?? 0).toLocaleString("en-US")}
+        </span>
+      );
+    }
+
+    if (column.type === "accuracy") {
+      return (
+        <span
+          className="inline-flex items-center justify-center rounded-full
+          border border-[#16c765] bg-[#062619] px-3.5 py-0.5
+          text-sm font-bold text-[#4ce98c]"
+        >
+          {Number(value ?? 0).toFixed(1)}%
+        </span>
+      );
+    }
+
     if (column.type === "numberHighlight") {
       return (
         <span className="text-2xl font-extrabold tracking-wide text-[#ffdf48]">
@@ -192,10 +226,10 @@ export function LeaderboardTable({
       shadow-[0_0_12px_rgba(54,156,255,0.45)]
       sm:p-4 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col"
     >
-      {/* Optional table header bar (e.g. Unclaimed SIGNAL Rewards) */}
+      {/* Optional table header bar */}
       {tableHeader ? (
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3 border-b border-[#263b50] pb-3">
-          <div className="flex min-w-0 items-center gap-2.5">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
             {HeaderIcon ? (
               <HeaderIcon className="h-6 w-6 shrink-0 text-[#ffcf35]" />
             ) : null}
@@ -203,6 +237,12 @@ export function LeaderboardTable({
             <h3 className="text-base font-bold text-[#f0f5fb] sm:text-lg">
               {tableHeader.title}
             </h3>
+
+            {tableHeader.subtitle ? (
+              <span className="text-sm font-normal text-[#a6b8ca]">
+                {tableHeader.subtitle}
+              </span>
+            ) : null}
 
             {tableHeader.infoTooltip ? (
               <span
@@ -215,14 +255,76 @@ export function LeaderboardTable({
             ) : null}
           </div>
 
-          {tableHeader.badgeLabel ? (
-            <span
-              className="rounded-full border border-[#a5b8ca] bg-[#0a1d30]
-              px-4 py-1 text-xs font-medium text-[#e0eaf4] sm:text-sm"
-            >
-              {tableHeader.badgeLabel}
-            </span>
-          ) : null}
+          <div className="flex flex-wrap items-center gap-2">
+            {showTimeframes ? (
+              <div className="inline-flex items-center rounded-full border border-[#8ba2b8] bg-[#071725] p-0.5">
+                {TIMEFRAME_OPTIONS.map((option) => {
+                  const active = timeframe === option.id;
+                  return (
+                    <button
+                      key={option.id}
+                      type="button"
+                      onClick={() => onTimeframeChange?.(option.id)}
+                      className={`cursor-pointer rounded-full px-3 py-1 text-xs font-semibold transition sm:px-3.5 sm:text-sm ${
+                        active
+                          ? "bg-linear-to-b from-[#ffae24] to-[#e06a00] text-white shadow-[0_0_10px_rgba(255,150,30,0.65)]"
+                          : "text-[#d4e0ed] hover:text-white"
+                      }`}
+                    >
+                      {option.label}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
+
+            {tableHeader.badgeLabel ? (
+              <span
+                className="rounded-full border border-[#a5b8ca] bg-[#0a1d30]
+                px-4 py-1 text-xs font-medium text-[#e0eaf4] sm:text-sm"
+              >
+                {tableHeader.badgeLabel}
+              </span>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+
+      {/* Optional Sort By bar */}
+      {sortOptions.length > 0 ? (
+        <div className="mb-3 flex flex-wrap items-center gap-2 border-b border-[#263b50] pb-3 sm:gap-2.5">
+          <span className="mr-1 text-sm font-medium text-[#e0eaf4]">
+            Sort By:
+          </span>
+
+          {sortOptions.map((option) => {
+            const SortIcon = option.icon;
+            const active = activeSortKey === option.key;
+
+            return (
+              <button
+                key={option.key}
+                type="button"
+                onClick={() => handleSort(option.key)}
+                className={`inline-flex cursor-pointer items-center gap-2
+                  rounded-full border px-4 py-1.5 text-xs font-semibold
+                  transition-all sm:text-sm ${
+                    active
+                      ? "border-[#ffb52e] bg-[#211707] text-white shadow-[0_0_12px_rgba(255,174,34,0.7)]"
+                      : "border-[#a5b8ca] text-[#dce7f2] hover:bg-white/5"
+                  }`}
+              >
+                {SortIcon ? (
+                  <SortIcon
+                    className={`h-4 w-4 shrink-0 ${
+                      active ? "text-[#ffca36]" : "text-[#dce7f2]"
+                    }`}
+                  />
+                ) : null}
+                {option.label}
+              </button>
+            );
+          })}
         </div>
       ) : null}
 
@@ -233,7 +335,17 @@ export function LeaderboardTable({
               {columns.map((column) => {
                 const ColIcon = column.icon;
                 const alignClass =
-                  column.align === "right" ? "text-right" : "text-left";
+                  column.align === "right"
+                    ? "text-right"
+                    : column.align === "center"
+                      ? "text-center"
+                      : "text-left";
+                const flexAlignClass =
+                  column.align === "right"
+                    ? "ml-auto"
+                    : column.align === "center"
+                      ? "mx-auto"
+                      : "";
                 const isActiveSort = activeSortKey === column.key;
 
                 return (
@@ -246,12 +358,12 @@ export function LeaderboardTable({
                         type="button"
                         onClick={() => handleSort(column.key)}
                         className={`inline-flex cursor-pointer items-center gap-2
-                          font-semibold transition hover:text-[#ffcf35] ${
-                            column.align === "right" ? "ml-auto" : ""
-                          } ${isActiveSort ? "text-[#f0f5fb]" : ""}`}
+                          font-semibold transition hover:text-[#ffcf35] ${flexAlignClass} ${
+                            isActiveSort ? "text-[#f0f5fb]" : ""
+                          }`}
                       >
                         {ColIcon ? (
-                          <ColIcon className="h-5 w-5 text-[#ffcf35]" />
+                          <ColIcon className="h-4.5 w-4.5 text-[#ffcf35]" />
                         ) : null}
                         {column.label}
                         <ChevronIcon
@@ -264,9 +376,11 @@ export function LeaderboardTable({
                         />
                       </button>
                     ) : (
-                      <span className="inline-flex items-center gap-2">
+                      <span
+                        className={`inline-flex items-center gap-2 ${flexAlignClass}`}
+                      >
                         {ColIcon ? (
-                          <ColIcon className="h-5 w-5 text-[#ffcf35]" />
+                          <ColIcon className="h-4.5 w-4.5 text-[#ffcf35]" />
                         ) : null}
                         {column.label}
                       </span>
@@ -293,7 +407,11 @@ export function LeaderboardTable({
                       <td
                         key={column.key}
                         className={`px-3 py-2 ${
-                          column.align === "right" ? "text-right" : ""
+                          column.align === "right"
+                            ? "text-right"
+                            : column.align === "center"
+                              ? "text-center"
+                              : ""
                         }`}
                       >
                         {renderCell(column, record, displayRank)}

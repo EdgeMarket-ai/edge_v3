@@ -7,12 +7,45 @@ import { LeaderboardSidebar } from "./LeaderboardSidebar";
 import { LeaderboardStats } from "./LeaderboardStats";
 import { LeaderboardTable } from "./LeaderboardTable";
 
-import { LEADERBOARD_COPY, SIGNAL_VIEWS } from "@/constants/leaderboard";
+import { BOARD_CONFIGS, SIGNAL_VIEWS } from "@/constants/leaderboard";
 import SectionWrapper from "@/components/layout/SectionWrapper";
+
+function resolveBoardView(boardId, claimFilter, timeframe) {
+  const board = BOARD_CONFIGS[boardId] ?? BOARD_CONFIGS.signal;
+
+  if (board.views) {
+    const view = board.views[claimFilter] ?? board.views.claimed;
+    return {
+      copy: board.copy,
+      searchPlaceholder: board.searchPlaceholder,
+      stats: view.stats,
+      columns: view.columns,
+      records: view.records,
+      tableHeader: view.tableHeader,
+      sortOptions: [],
+      showTimeframes: false,
+      defaultSortKey: view.defaultSortKey,
+    };
+  }
+
+  const tfData = board.timeframes?.[timeframe] ?? board.timeframes?.["7d"];
+  return {
+    copy: board.copy,
+    searchPlaceholder: board.searchPlaceholder,
+    stats: tfData?.stats ?? [],
+    columns: board.columns,
+    records: tfData?.records ?? [],
+    tableHeader: board.tableHeader,
+    sortOptions: board.sortOptions ?? [],
+    showTimeframes: Boolean(board.showTimeframes),
+    defaultSortKey: board.defaultSortKey,
+  };
+}
 
 export function LeaderboardClient() {
   const [activeBoard, setActiveBoard] = useState("signal");
   const [claimFilter, setClaimFilter] = useState("claimed");
+  const [timeframe, setTimeframe] = useState("7d");
   const [search, setSearch] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [sortState, setSortState] = useState({
@@ -20,7 +53,7 @@ export function LeaderboardClient() {
     descending: true,
   });
 
-  const activeView = SIGNAL_VIEWS[claimFilter] ?? SIGNAL_VIEWS.claimed;
+  const activeView = resolveBoardView(activeBoard, claimFilter, timeframe);
 
   const filteredRecords = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -34,8 +67,13 @@ export function LeaderboardClient() {
   }, [activeView.records, search]);
 
   const handleBoardChange = (boardId) => {
+    const nextView = resolveBoardView(boardId, claimFilter, timeframe);
     setActiveBoard(boardId);
     setCurrentPage(1);
+    setSortState({
+      key: nextView.defaultSortKey,
+      descending: true,
+    });
   };
 
   const handleClaimFilterChange = (nextFilter) => {
@@ -46,6 +84,11 @@ export function LeaderboardClient() {
       key: SIGNAL_VIEWS[nextFilter].defaultSortKey,
       descending: true,
     });
+  };
+
+  const handleTimeframeChange = (nextTimeframe) => {
+    setTimeframe(nextTimeframe);
+    setCurrentPage(1);
   };
 
   const handleSearchChange = (value) => {
@@ -64,7 +107,7 @@ export function LeaderboardClient() {
 
   return (
     <SectionWrapper as="div" className="gap-3 md:gap-4" medium>
-      <LeaderboardHeader copy={LEADERBOARD_COPY} />
+      <LeaderboardHeader copy={activeView.copy} />
 
       <div className="flex flex-col gap-5 lg:h-[calc(100dvh-225px)] lg:min-h-0 lg:flex-row lg:items-stretch lg:gap-4">
         <LeaderboardSidebar
@@ -74,6 +117,7 @@ export function LeaderboardClient() {
           showActiveClaimFilter={activeBoard === "signal"}
           onClaimFilterChange={handleClaimFilterChange}
           search={search}
+          searchPlaceholder={activeView.searchPlaceholder}
           onSearchChange={handleSearchChange}
         />
 
@@ -84,6 +128,10 @@ export function LeaderboardClient() {
             records={filteredRecords}
             columns={activeView.columns}
             tableHeader={activeView.tableHeader}
+            showTimeframes={activeView.showTimeframes}
+            timeframe={timeframe}
+            onTimeframeChange={handleTimeframeChange}
+            sortOptions={activeView.sortOptions}
             pageSize={5}
             currentPage={currentPage}
             onPageChange={setCurrentPage}
