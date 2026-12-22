@@ -1,4 +1,3 @@
-import { PeopleIcon, CoinsIcon } from "@/components/icons";
 import { LEADERBOARD_STATS } from "@/constants/leaderboard";
 
 function GrowthBadge({ value }) {
@@ -15,21 +14,6 @@ function GrowthBadge({ value }) {
 }
 
 export function LeaderboardStats() {
-  const stats = [
-    {
-      title: "Total Claimed",
-      value: LEADERBOARD_STATS.totalClaimed,
-      growth: LEADERBOARD_STATS.claimedGrowth,
-      icon: PeopleIcon,
-    },
-    {
-      title: "Circulating Supply",
-      value: LEADERBOARD_STATS.circulatingSupply,
-      growth: LEADERBOARD_STATS.supplyGrowth,
-      icon: CoinsIcon,
-    },
-  ];
-
   return (
     <section
       className="grid grid-cols-1 gap-3 rounded-2xl
@@ -37,7 +21,7 @@ export function LeaderboardStats() {
       shadow-[0_0_12px_rgba(54,156,255,0.45)]
       sm:grid-cols-2 sm:gap-5 sm:px-6 sm:py-4"
     >
-      {stats.map((stat, index) => {
+      {LEADERBOARD_STATS.map((stat, index) => {
         const Icon = stat.icon;
 
         return (

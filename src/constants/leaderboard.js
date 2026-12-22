@@ -25,12 +25,27 @@ export const BOARDS = [
   { id: "creators", label: "Creators Leaderboard", icon: PlusIcon },
 ];
 
-export const LEADERBOARD_STATS = {
+const LEADERBOARD_METRICS = {
   totalClaimed: 1250000,
   claimedGrowth: "12.5%",
   circulatingSupply: 5000000,
   supplyGrowth: "5.2%",
 };
+
+export const LEADERBOARD_STATS = [
+  {
+    title: "Total Claimed",
+    value: LEADERBOARD_METRICS.totalClaimed,
+    growth: LEADERBOARD_METRICS.claimedGrowth,
+    icon: PeopleIcon,
+  },
+  {
+    title: "Circulating Supply",
+    value: LEADERBOARD_METRICS.circulatingSupply,
+    growth: LEADERBOARD_METRICS.supplyGrowth,
+    icon: CoinsIcon,
+  },
+];
 
 export const LEADERBOARD_RECORDS = [
   {

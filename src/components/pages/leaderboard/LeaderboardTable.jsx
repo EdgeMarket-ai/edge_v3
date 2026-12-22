@@ -120,7 +120,7 @@ export function LeaderboardTable({
                   SIGNAL Balance
                   <ChevronIcon
                     className={`h-4 w-4 transition-transform ${
-                      sortDescending ? "" : "rotate-180"
+                      sortDescending ? "rotate-90" : "rotate-270"
                     }`}
                   />
                 </button>
