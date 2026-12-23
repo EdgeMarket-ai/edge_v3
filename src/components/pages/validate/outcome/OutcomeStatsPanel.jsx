@@ -7,6 +7,7 @@ import {
   CloseIcon,
   CoinsIcon,
   GaugeIcon,
+  HistoryIcon,
   PeopleIcon,
   TargetIcon,
   TrophyIcon,
@@ -88,8 +89,8 @@ export default function OutcomeStatsPanel({ item, total, view, onViewChange, hid
     item.outcomes.length > 2 ? item.outcomes.filter((o) => o.id !== "draw").slice(0, 2) : item.outcomes;
   const ringsBeside = chartRings.length < 3;
   const tabs = [
-    { id: "chart", label: OUTCOME_COPY.chartTab, Icon: BarChartIcon },
-    { id: "stats", label: OUTCOME_COPY.statsTab, Icon: ClockIcon },
+    { id: "chart", label: OUTCOME_COPY.chartTab, Icon: BarChartIcon, iconSize: 18 },
+    { id: "stats", label: OUTCOME_COPY.statsTab, Icon: HistoryIcon, iconSize: 16 },
   ];
 
   const counts = [
@@ -121,7 +122,7 @@ export default function OutcomeStatsPanel({ item, total, view, onViewChange, hid
     // its space so both cards share one height (OutcomeClient stacks them)
     <section aria-hidden={hidden} className={`card-neon-blue flex flex-col gap-3 rounded-[22px] border-2 border-menu-line p-3 sm:p-4 ${hidden ? "hidden lg:invisible lg:flex" : ""} ${className}`}>
       <div className="grid grid-cols-2 gap-3 border-b border-divider/30 pb-3 sm:px-6 xl:px-10">
-        {tabs.map(({ id, label, Icon }) => {
+        {tabs.map(({ id, label, Icon, iconSize }) => {
           const active = id === view;
           return (
             <button
@@ -131,7 +132,7 @@ export default function OutcomeStatsPanel({ item, total, view, onViewChange, hid
               onClick={() => onViewChange(id)}
               className={`${TAB_CLASS} ${active ? "pill-orange-neon" : "border-2 border-neutral-outline/60 bg-page/60 hover:border-neutral-outline"}`}
             >
-              <Icon size={16} className="shrink-0" />
+              <Icon size={iconSize} className="shrink-0" />
               {label}
             </button>
           );

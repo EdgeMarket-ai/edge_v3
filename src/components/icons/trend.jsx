@@ -1,9 +1,9 @@
 import Icon from "./icon";
 
-// Animated rising market bars in the navbar "Predict" pill (from Market bars.svg).
-export default function TrendIcon(props) {
+// Rising market bars (from Market bars.svg); animates on hover.
+export default function TrendIcon({ className = "", ...props }) {
   return (
-    <Icon viewBox="0 0 22 23" strokeWidth={2.29167} {...props}>
+    <Icon viewBox="0 0 22 23" strokeWidth={2.29167} className={`anim-hover ${className}`.trim()} {...props}>
       <g transform="translate(1.75 1.91667)">
         <path className="anim-trend-1" transform="translate(0 12.8333)" pathLength="1" d="M0 6.41667V0" />
         <path className="anim-trend-2" transform="translate(4.58333 9.16602)" pathLength="1" d="M0 10.0833V0" />

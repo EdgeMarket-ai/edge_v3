@@ -1,43 +1,20 @@
 import Image from "next/image";
-import {
-  CheckIcon,
-  CloseIcon,
-  CoinIcon,
-  CpuIcon,
-  GraduationCapIcon,
-  HeartIcon,
-  LeafIcon,
-  ProfileIcon,
-  SproutIcon,
-} from "@/components/icons";
-import { VOTE_CATEGORIES, VOTE_COPY, VOTE_COUNTRIES } from "@/constants/votes";
+import { ProfileIcon } from "@/components/icons";
+import { VOTE_COPY } from "@/constants/votes";
 import VoteCardActions from "./VoteCardActions";
-
-const CATEGORY_ICONS = { leaf: LeafIcon, sprout: SproutIcon, heart: HeartIcon, cap: GraduationCapIcon, coin: CoinIcon, cpu: CpuIcon };
-
-const CHOICE_CLASS =
-  "flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full text-sm font-bold text-primary transition disabled:cursor-default md:h-9 md:text-base";
+import VoteChoices from "./VoteChoices";
+import { voteMeta } from "./voteUi";
 
 const FOOT_PILL = "flex h-6 items-center rounded-full border px-2.5 text-xs font-medium transition md:h-7 md:px-3 md:text-sm";
-
-// Green up to the Yes share, a short gold blend, then red for No
-function barBackground(yes) {
-  if (yes >= 100) return "var(--color-vote-green)";
-  if (yes <= 0) return "var(--color-vote-no-border)";
-  return `linear-gradient(90deg, var(--color-vote-green) 0%, var(--color-vote-green) ${Math.max(yes - 6, 0)}%, var(--color-gold) ${yes}%, var(--color-vote-no-border) ${Math.min(yes + 6, 100)}%, var(--color-vote-no-border) 100%)`;
-}
 
 /**
  * One vote: category, id (phones) and share links, the question and country,
  * Yes / No, the split bar, then participants, the pool (phones), Details and
  * Sponsor. `myVote` is the visitor's pick, already counted in `yesShare` and
- * `participants` by VoteClient.
+ * `participants` by VoteClient. Details opens the Vote Details modal (`onDetails`).
  */
-export default function VoteCard({ vote, yesShare, participants, myVote, onVote }) {
-  const category = VOTE_CATEGORIES.find((item) => item.id === vote.category);
-  const country = VOTE_COUNTRIES.find((item) => item.id === vote.country);
-  const CategoryIcon = CATEGORY_ICONS[category.icon];
-  const voted = Boolean(myVote);
+export default function VoteCard({ vote, yesShare, participants, myVote, onVote, onDetails }) {
+  const { category, country, CategoryIcon } = voteMeta(vote);
 
   return (
     <article className="card-neon-blue flex flex-col gap-2 rounded-[20px] border-2 border-menu-line p-3 md:p-3.5">
@@ -59,36 +36,8 @@ export default function VoteCard({ vote, yesShare, participants, myVote, onVote 
         {country.label}
       </p>
 
-      <div className="mt-auto grid grid-cols-2 gap-2.5">
-        {[
-          { id: "yes", label: VOTE_COPY.yesLabel, Icon: CheckIcon, className: "btn-vote-yes" },
-          { id: "no", label: VOTE_COPY.noLabel, Icon: CloseIcon, className: "btn-vote-no" },
-        ].map(({ id, label, Icon, className }) => (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={myVote === id}
-            disabled={voted}
-            onClick={() => onVote(vote.id, id)}
-            className={`${CHOICE_CLASS} ${className} ${myVote === id ? "ring-2 ring-primary/80" : ""} ${voted && myVote !== id ? "opacity-40" : ""}`}
-          >
-            <Icon size={14} strokeWidth={3} className="shrink-0" />
-            {label}
-          </button>
-        ))}
-      </div>
-
-      <div className="flex items-center gap-3">
-        <span
-          role="img"
-          aria-label={`${VOTE_COPY.yesLabel} ${yesShare}%, ${VOTE_COPY.noLabel} ${100 - yesShare}%`}
-          className="h-2 flex-1 rounded-full"
-          style={{ background: barBackground(yesShare) }}
-        />
-        <span aria-hidden="true" className="flex shrink-0 gap-3 text-xs font-semibold text-primary md:text-sm">
-          <span>{yesShare}%</span>
-          <span>{100 - yesShare}%</span>
-        </span>
+      <div className="mt-auto flex flex-col gap-2">
+        <VoteChoices voteId={vote.id} yesShare={yesShare} myVote={myVote} onVote={onVote} />
       </div>
 
       <div className="flex items-center gap-2 text-xs text-body/90 md:text-sm">
@@ -102,7 +51,11 @@ export default function VoteCard({ vote, yesShare, participants, myVote, onVote 
           {vote.pool}
         </strong>
         <span className="ml-auto flex items-center gap-1.5">
-          <button type="button" className={`${FOOT_PILL} cursor-pointer border-neutral-outline/70 text-primary hover:border-primary`}>
+          <button
+            type="button"
+            onClick={() => onDetails(vote.id)}
+            className={`${FOOT_PILL} cursor-pointer border-neutral-outline/70 text-primary hover:border-primary`}
+          >
             {VOTE_COPY.detailsLabel}
           </button>
           <button type="button" className={`${FOOT_PILL} cursor-pointer border-gold bg-gold/10 text-yellow hover:bg-gold/20`}>

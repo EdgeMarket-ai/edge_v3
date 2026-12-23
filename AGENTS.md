@@ -191,6 +191,12 @@ web/
 - **Layout Wrappers Standard:**
   - `PageWrapper`: Wraps every top-level page, providing uniform page background (`bg-bgPrimary`), min-height screen, and base flex structure.
   - `SectionWrapper`: Standard wrapper for all page sub-sections providing consistent horizontal padding (`px-6 sm:px-8 lg:px-12`) and responsive vertical padding (`py-16 sm:py-20`). Includes a `centered` boolean prop to automatically center forms and small containers (ideal for Auth and compact utility pages).
+- **Consistent Modal & Layout Sizes (No Content-Driven Resizing):**
+  - Modals, panels, cards and tabbed layouts must keep **one fixed size** whatever they show. Switching tabs (e.g. Overview / Discussion / Related Votes), switching to another item, or receiving more API data must never make the modal or its cards grow, shrink or jump.
+  - Give variable-content areas (tab panels, descriptions, lists, comments, long text) a fixed or max height and let the content **scroll inside** that area (`overflow-y-auto` with the `no-scrollbar` utility), or clamp it (`line-clamp-*`, with the full text in `title`). Never let a long API response push the modal past the screen or break the layout.
+  - Modals open below the site header and stay within the viewport on every screen size; the modal itself never shows a scrollbar.
+  - Every modal's heading row (title, icon and the × close button) stays fixed at the top; only the body below it scrolls (a `min-h-0 overflow-y-auto no-scrollbar` body inside an `overflow-hidden`, `max-h-full` flex-column dialog). Never let the × or the title scroll out of view.
+  - Apply the same rule on mobile: the mobile layout keeps the same fixed-size areas as desktop.
 - **`common/` vs `pages/` Directory Separation:**
   - `src/components/common/`: Standard directory used instead of `ui/`. All reusable, generic UI primitives live here — `Button.jsx`, `Card.jsx`, `Table.jsx`, `Modal.jsx`, `Input.jsx`, `ReactSelect.jsx`, `Badge.jsx`, `Loader.jsx`, etc.
   - `src/components/pages/`: Contains strictly page-specific components grouped by page (e.g., `pages/home/` contains only sections and subcomponents exclusive to the Home page). Generic cards, tables, or inputs must never be defined inside `pages/`.

@@ -1,13 +1,14 @@
 import { TelegramBadgeIcon, XLogoIcon } from "@/components/icons";
 import { VOTE_COPY } from "@/constants/votes";
+import { shareLinks } from "./voteUi";
 
 /** Share the vote's question on X or Telegram (opens in a new tab). */
 export default function VoteCardActions({ question }) {
-  const text = encodeURIComponent(question);
+  const links = shareLinks(question);
   return (
     <span className="flex shrink-0 items-center gap-1.5">
       <a
-        href={`https://x.com/intent/post?text=${text}`}
+        href={links.x}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={VOTE_COPY.shareOnX}
@@ -16,7 +17,7 @@ export default function VoteCardActions({ question }) {
         <XLogoIcon size={10} className="md:size-3" />
       </a>
       <a
-        href={`https://t.me/share/url?text=${text}`}
+        href={links.telegram}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={VOTE_COPY.shareOnTelegram}
