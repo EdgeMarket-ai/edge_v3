@@ -1,6 +1,6 @@
 "use client";
 
-import { SearchIcon, CoinsIcon, PlusIcon } from "@/components/icons";
+import { SearchIcon, CoinsIcon, GiftIcon } from "@/components/icons";
 import { BOARDS } from "@/constants/leaderboard";
 
 export function LeaderboardSidebar({
@@ -37,7 +37,7 @@ export function LeaderboardSidebar({
 
       {/* Navigation */}
       <nav className="mt-6 space-y-2">
-        {BOARDS.map((board) => {
+        {BOARDS.map((board, index) => {
           const Icon = board.icon;
           const active = activeBoard === board.id;
 
@@ -46,13 +46,17 @@ export function LeaderboardSidebar({
               key={board.id}
               type="button"
               onClick={() => onBoardChange?.(board.id)}
-              className={`flex w-full cursor-pointer items-center gap-3 rounded-full
-                px-4 py-3 text-left text-sm font-semibold transition-all
-                ${
-                  active
-                    ? "border border-[#ffb52e] bg-[#211707] text-white shadow-[0_0_12px_rgba(255,174,34,0.75)]"
-                    : "border border-transparent text-[#e3edf7] hover:bg-white/5"
-                }`}
+              className={`flex w-full cursor-pointer items-center gap-3 
+              border-b-2 px-4 py-3 text-left text-sm font-semibold transition-all
+              ${
+                active
+                  ? `border-[#ffb52e] bg-[#211707] text-white shadow-[0_0_12px_rgba(255,174,34,0.75)] rounded-full`
+                  : `${
+                      index === BOARDS.length - 1
+                        ? "border-none"
+                        : "border-[#263b50]"
+                    }  text-[#e3edf7] hover:bg-white/5`
+              }`}
             >
               <Icon
                 className={`h-6 w-6 shrink-0 ${
@@ -112,7 +116,7 @@ export function LeaderboardSidebar({
                 : "border-[#a5b8ca] text-[#dce7f2] hover:bg-white/5"
             }`}
         >
-          <PlusIcon
+          <GiftIcon
             className={`h-5 w-5 ${
               showActiveClaimFilter && claimFilter === "unclaimed"
                 ? "text-[#ffca36]"

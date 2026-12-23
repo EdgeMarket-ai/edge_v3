@@ -68,6 +68,11 @@ export { default as CpuIcon } from "./cpu";
 export { default as CoinIcon } from "./coin";
 export { default as GraduationCapIcon } from "./graduation-cap";
 
+// Leaderboard icons
+export { default as StarIcon } from "./star";
+export { default as GiftIcon } from "./gift";
+export { default as RankIcon } from "./rank";
+export { default as BarChartV2Icon } from "./barchartv2";
 // Vote Details modal (user-provided SVGs)
 export { default as ShareIcon } from "./share";
 export { default as ChatIcon } from "./chat";
