@@ -7,15 +7,21 @@ import {
   CheckIcon,
   ChevronIcon,
   InfoIcon,
+  RankIcon,
 } from "@/components/icons";
-import { SIGNAL_CLAIMED_COLUMNS, TIMEFRAME_OPTIONS } from "@/constants/leaderboard";
+import {
+  SIGNAL_CLAIMED_COLUMNS,
+  TIMEFRAME_OPTIONS,
+} from "@/constants/leaderboard";
 
 const WALLET_SWATCH_STYLES = {
-  purple: "border-[#b44dff] bg-[#2a1242] shadow-[0_0_8px_rgba(180,77,255,0.45)]",
+  purple:
+    "border-[#b44dff] bg-[#2a1242] shadow-[0_0_8px_rgba(180,77,255,0.45)]",
   green: "border-[#28e070] bg-[#092b1a] shadow-[0_0_8px_rgba(40,224,112,0.45)]",
   pink: "border-[#e040fb] bg-[#36113b] shadow-[0_0_8px_rgba(224,64,251,0.45)]",
   blue: "border-[#369cff] bg-[#0b2340] shadow-[0_0_8px_rgba(54,156,255,0.45)]",
-  orange: "border-[#ff9635] bg-[#381d0a] shadow-[0_0_8px_rgba(255,150,53,0.45)]",
+  orange:
+    "border-[#ff9635] bg-[#381d0a] shadow-[0_0_8px_rgba(255,150,53,0.45)]",
 };
 
 function getInitials(username = "") {
@@ -141,10 +147,30 @@ export function LeaderboardTable({
     const value = record[column.key];
 
     if (column.type === "rank") {
+      const rank = Number(displayRank);
+
+      const rankColors = {
+        1: "#FFC62E",
+        2: "#E6F0FFB2",
+        3: "#FF9A2EB2",
+      };
+
+      if (rank <= 3) {
+        return (
+          <div className="flex h-13 w-13 items-center justify-center">
+            <RankIcon
+              number={rank}
+              color={rankColors[rank]}
+              className="h-13 w-13"
+            />
+          </div>
+        );
+      }
+
       return (
         <div
-          className={`flex h-9 w-10 items-center justify-center
-          border-2 text-lg font-bold ${getRankStyle(displayRank)}`}
+          className={`flex h-12 w-12 items-center justify-center
+        border-2 text-lg font-bold ${getRankStyle(displayRank)}`}
         >
           {displayRank}
         </div>
@@ -210,9 +236,10 @@ export function LeaderboardTable({
     if (column.type === "accuracy") {
       return (
         <span
-          className="inline-flex items-center justify-center rounded-full
-          border border-[#16c765] bg-[#062619] px-3.5 py-0.5
-          text-sm font-bold text-[#4ce98c]"
+          className="inline-flex min-w-24 items-center justify-center rounded-[19px]
+          border-2 border-[#29E85A] bg-linear-to-b from-[#0A3A1B] to-[#0D5A28]
+          px-4 py-1 text-sm font-bold text-white
+          shadow-[0_0_6px_rgba(41,232,90,0.6)]"
         >
           {Number(value ?? 0).toFixed(1)}%
         </span>
@@ -271,7 +298,9 @@ export function LeaderboardTable({
       );
     }
 
-    return <span className="text-sm font-semibold text-[#f0f5fb]">{value}</span>;
+    return (
+      <span className="text-sm font-semibold text-[#f0f5fb]">{value}</span>
+    );
   };
 
   const minWidthClass = columns.length <= 3 ? "min-w-120" : "min-w-182.5";
@@ -287,14 +316,14 @@ export function LeaderboardTable({
       {/* Optional source switcher bar (e.g. EdgeMarket / GatePredict) */}
       {sourceTabs.length > 0 ? (
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3 border-b border-[#263b50] pb-3">
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-10 sm:px-5">
             {sourceLabel ? (
               <span className="text-sm font-semibold text-[#f0f5fb] sm:text-base">
                 {sourceLabel}
               </span>
             ) : null}
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-10">
               {sourceTabs.map((tab) => {
                 const active = activeSource === tab.id;
                 const activeClass =
@@ -308,7 +337,7 @@ export function LeaderboardTable({
                     type="button"
                     onClick={() => onSourceChange?.(tab.id)}
                     className={`inline-flex cursor-pointer items-center gap-2
-                      rounded-full border px-4 py-1.5 text-sm font-semibold
+                      rounded-full border px-15 py-2 text-sm font-semibold
                       transition-all ${
                         active
                           ? activeClass
@@ -413,10 +442,16 @@ export function LeaderboardTable({
 
       {/* Optional Sort By bar (with inline timeframes when source tabs are shown) */}
       {sortOptions.length > 0 || (sourceTabs.length > 0 && showTimeframes) ? (
-        <div className="mb-3 flex flex-wrap items-center gap-2 border-b border-[#263b50] pb-3 sm:gap-2.5">
+        <div
+          className={`mb-3 flex flex-wrap items-center gap-2 border-b border-[#263b50] pb-3 sm:gap-3 ${
+            sourceTabs.length > 0 && showTimeframes
+              ? "justify-center xl:justify-between"
+              : "justify-center"
+          }`}
+        >
           {sourceTabs.length > 0 && showTimeframes ? (
             <>
-              <div className="inline-flex items-center rounded-full border border-[#8ba2b8] bg-[#071725] p-0.5">
+              <div className="inline-flex shrink-0  items-center rounded-full border border-[#8ba2b8] bg-[#071725] p-0.5">
                 {TIMEFRAME_OPTIONS.map((option) => {
                   const active = timeframe === option.id;
                   return (
@@ -424,7 +459,7 @@ export function LeaderboardTable({
                       key={option.id}
                       type="button"
                       onClick={() => onTimeframeChange?.(option.id)}
-                      className={`cursor-pointer rounded-full px-3 py-1 text-xs font-semibold transition sm:px-3.5 sm:text-sm ${
+                      className={`cursor-pointer whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold transition sm:px-8 sm:text-sm ${
                         active
                           ? "bg-linear-to-b from-[#ffae24] to-[#e06a00] text-white shadow-[0_0_10px_rgba(255,150,30,0.65)]"
                           : "text-[#d4e0ed] hover:text-white"
@@ -437,14 +472,18 @@ export function LeaderboardTable({
               </div>
               <span
                 aria-hidden="true"
-                className="hidden h-6 w-px bg-[#52677b] sm:inline-block"
+                className="hidden h-6 w-px shrink-0 bg-[#52677b] xl:inline-block"
               />
             </>
           ) : null}
 
           {sortOptions.length > 0 ? (
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="mr-0.5 text-sm font-medium text-[#e0eaf4]">
+            <div
+              className={`flex flex-wrap items-center justify-center gap-2 ${
+                sourceTabs.length > 0 && showTimeframes ? "" : "sm:w-full"
+              }`}
+            >
+              <span className="mr-0.5 whitespace-nowrap text-sm font-medium text-[#e0eaf4]">
                 Sort By:
               </span>
 
