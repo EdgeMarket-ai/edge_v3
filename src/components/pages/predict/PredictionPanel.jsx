@@ -2,7 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRightIcon, CheckIcon, ChevronIcon, InfoIcon } from "@/components/icons";
+import {
+  ArrowRightIcon,
+  CheckIcon,
+  ChevronIcon,
+  InfoIcon,
+} from "@/components/icons";
 import { MARKET_OPTION_STYLES } from "@/constants/markets";
 import { MARKET_DETAIL_COPY } from "@/constants/marketDetail";
 import { marketPath } from "@/constants/routes";
@@ -24,7 +29,10 @@ function renderNeighbour(market, label, direction) {
       </>
     );
   return market ? (
-    <Link href={marketPath(market.id)} className={`${NEIGHBOUR_CLASS} hover:border-blue`}>
+    <Link
+      href={marketPath(market.id)}
+      className={`${NEIGHBOUR_CLASS} hover:border-blue`}
+    >
       {content}
     </Link>
   ) : (
@@ -39,7 +47,12 @@ function renderNeighbour(market, label, direction) {
  * and links to the previous and next markets. The first outcome starts picked,
  * unless `initialPick` (the outcome chosen on the market card) names another.
  */
-export default function PredictionPanel({ market, initialPick, previousMarket, nextMarket }) {
+export default function PredictionPanel({
+  market,
+  initialPick,
+  previousMarket,
+  nextMarket,
+}) {
   // The outcome picked on the card if there was one, otherwise the first (home) one
   const [selectedId, setSelectedId] = useState(
     market.options.some((option) => option.id === initialPick)
@@ -98,18 +111,28 @@ export default function PredictionPanel({ market, initialPick, previousMarket, n
             <CheckIcon className="size-[0.85em]" />
           </span>
           {MARKET_DETAIL_COPY.correctLabel}
-          <strong className="font-semibold text-yellow">{MARKET_DETAIL_COPY.correctReward}</strong>
+          <strong className="font-semibold text-yellow">
+            {MARKET_DETAIL_COPY.correctReward}
+          </strong>
         </span>
-        <span aria-hidden="true" className="h-[1.3em] w-px shrink-0 bg-divider/40" />
+        <span
+          aria-hidden="true"
+          className="h-[1.3em] w-px shrink-0 bg-divider/40"
+        />
         <span className="flex items-center gap-[0.4em]">
           <InfoIcon className="size-[1.3em] shrink-0" />
           {MARKET_DETAIL_COPY.incorrectLabel}
-          <strong className="font-semibold text-yellow">{MARKET_DETAIL_COPY.incorrectReward}</strong>
+          <strong className="font-semibold text-yellow">
+            {MARKET_DETAIL_COPY.incorrectReward}
+          </strong>
         </span>
       </p>
 
       {showHint && !selected ? (
-        <p role="alert" className="text-center text-sm font-semibold text-orange-text">
+        <p
+          role="alert"
+          className="text-center text-sm font-semibold text-orange-text"
+        >
           {MARKET_DETAIL_COPY.pickHint}
         </p>
       ) : null}
@@ -144,7 +167,11 @@ export default function PredictionPanel({ market, initialPick, previousMarket, n
       ) : null}
 
       <div className="flex items-center justify-between gap-3">
-        {renderNeighbour(previousMarket, MARKET_DETAIL_COPY.previousLabel, "left")}
+        {renderNeighbour(
+          previousMarket,
+          MARKET_DETAIL_COPY.previousLabel,
+          "left",
+        )}
         {renderNeighbour(nextMarket, MARKET_DETAIL_COPY.nextLabel, "right")}
       </div>
     </section>

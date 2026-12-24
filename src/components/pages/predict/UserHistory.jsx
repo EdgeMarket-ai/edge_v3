@@ -4,7 +4,12 @@ import { useState } from "react";
 import { createColumnHelper } from "@tanstack/react-table";
 import Pagination from "@/components/common/Pagination";
 import Table from "@/components/common/Table";
-import { BarChartIcon, CheckIcon, CloseIcon, ProfileIcon } from "@/components/icons";
+import {
+  BarChartIcon,
+  CheckIcon,
+  CloseIcon,
+  ProfileIcon,
+} from "@/components/icons";
 import {
   MARKET_DETAIL_COPY,
   USER_HISTORY,
@@ -17,8 +22,18 @@ import {
 const column = createColumnHelper();
 
 const COLUMNS = [
-  column.accessor("date", { header: USER_HISTORY_COLUMNS.date, meta: { wrap: true } }),
-  column.accessor("market", { header: USER_HISTORY_COLUMNS.market, meta: { wrap: true } }),
+  column.accessor("userId", {
+    header: USER_HISTORY_COLUMNS.userId,
+    meta: { wrap: true },
+  }),
+  column.accessor("date", {
+    header: USER_HISTORY_COLUMNS.date,
+    meta: { wrap: true },
+  }),
+  column.accessor("market", {
+    header: USER_HISTORY_COLUMNS.market,
+    meta: { wrap: true },
+  }),
   column.accessor("prediction", {
     header: USER_HISTORY_COLUMNS.prediction,
     meta: { className: "text-center" },
@@ -36,8 +51,14 @@ const COLUMNS = [
     cell: ({ getValue }) => {
       const correct = getValue() === "correct";
       return (
-        <span className={`inline-flex items-center gap-1 font-medium sm:gap-1.5 ${correct ? "text-success" : "text-danger"}`}>
-          {correct ? <CheckIcon size={13} className="sm:size-4" /> : <CloseIcon size={13} strokeWidth={2.6} className="sm:size-4" />}
+        <span
+          className={`inline-flex items-center gap-1 font-medium sm:gap-1.5 ${correct ? "text-success" : "text-danger"}`}
+        >
+          {correct ? (
+            <CheckIcon size={13} className="sm:size-4" />
+          ) : (
+            <CloseIcon size={13} strokeWidth={2.6} className="sm:size-4" />
+          )}
           {USER_HISTORY_RESULTS[getValue()]}
         </span>
       );
@@ -47,7 +68,11 @@ const COLUMNS = [
     header: USER_HISTORY_COLUMNS.signal,
     meta: { className: "text-center" },
     cell: ({ getValue }) => (
-      <span className={`font-bold ${getValue() > 0 ? "text-success" : "text-primary"}`}>+{getValue()}</span>
+      <span
+        className={`font-bold ${getValue() > 0 ? "text-success" : "text-primary"}`}
+      >
+        +{getValue()}
+      </span>
     ),
   }),
 ];
