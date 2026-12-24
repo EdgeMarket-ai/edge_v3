@@ -8,21 +8,23 @@ export function LeaderboardHeader({ copy = LEADERBOARD_COPY }) {
   const HeaderIcon = copy.icon ?? TrophyIcon;
 
   return (
-    <div className="flex flex-col gap-3 lg:gap-4">
+    <div className="flex flex-col gap-2 px-1 sm:px-0 lg:gap-4">
       <div>
-        <h1 className="flex flex-wrap items-center gap-x-3 gap-y-1 leading-none">
+        <h1 className="flex items-center gap-x-2 leading-none sm:gap-x-3">
           <HeaderIcon
-            size={34}
-            className="shrink-0 text-gold md:size-12 lg:size-16"
+            size={30}
+            className="shrink-0 text-gold sm:size-10 md:size-12 lg:size-16"
           />
-          <span className="text-3xl font-extrabold italic text-gold md:text-4xl lg:text-5xl">
-            {copy.title}
-          </span>
-          <span className="text-3xl font-extrabold italic text-primary md:text-4xl lg:text-5xl">
-            {copy.subtitle}
+          <span className="flex flex-wrap items-baseline gap-x-2 sm:gap-x-3">
+            <span className="text-2xl font-extrabold italic text-gold sm:text-3xl md:text-4xl lg:text-5xl">
+              {copy.title}
+            </span>
+            <span className="text-2xl font-extrabold italic text-primary sm:text-3xl md:text-4xl lg:text-5xl">
+              {copy.subtitle}
+            </span>
           </span>
         </h1>
-        <p className="ml-11 mt-1.5 text-xs italic text-body/90 sm:text-sm md:ml-15 md:not-italic lg:ml-19 lg:text-base">
+        <p className="ml-9.5 mt-1 text-xs text-body/90 sm:ml-13 sm:text-sm md:ml-15 lg:ml-19 lg:text-base">
           {copy.description}
         </p>
       </div>

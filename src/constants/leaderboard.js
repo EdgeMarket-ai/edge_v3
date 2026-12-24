@@ -62,16 +62,17 @@ export const LEADERBOARD_COPY = {
 };
 
 export const BOARDS = [
-  { id: "signal", label: "SIGNAL Leaderboard", icon: CoinsIcon },
+  { id: "signal", label: "SIGNAL Leaderboard", shortLabel: "SIGNAL", icon: CoinsIcon },
   {
     id: "truth",
     label: "Truth Leaderboard",
+    shortLabel: "Validators",
     icon: ShieldCheckIcon,
     subtitle: "(Validations)",
   },
-  { id: "predictions", label: "Prediction Leaderboard", icon: BarChartIcon },
-  { id: "social", label: "Social Votes Leaderboard", icon: PeopleIcon },
-  { id: "creators", label: "Creators Leaderboard", icon: StarIcon },
+  { id: "predictions", label: "Prediction Leaderboard", shortLabel: "Predictions", icon: BarChartIcon },
+  { id: "social", label: "Social Votes Leaderboard", shortLabel: "Social Votes", icon: PeopleIcon },
+  { id: "creators", label: "Creators Leaderboard", shortLabel: "Creators", icon: StarIcon },
 ];
 
 export const LEADERBOARD_STATS = [
