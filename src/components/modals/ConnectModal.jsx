@@ -11,6 +11,7 @@ import {
 } from "@/components/icons";
 import { CONNECT_MODAL_COPY, CONNECT_OPTIONS } from "@/constants/connect";
 import { useScrollLock } from "@/hooks/useScrollLock";
+import Image from "next/image";
 
 // The look of each sign-in option (keys are the `id`s in constants/connect.js)
 const OPTION_STYLES = {
@@ -56,7 +57,11 @@ export default function ConnectModal({ open, onClose, onSelect }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div aria-hidden="true" onClick={onClose} className="absolute inset-0 bg-backdrop" />
+      <div
+        aria-hidden="true"
+        onClick={onClose}
+        className="absolute inset-0 bg-backdrop"
+      />
 
       <div
         ref={dialogRef}
@@ -75,13 +80,24 @@ export default function ConnectModal({ open, onClose, onSelect }) {
           <CloseIcon size={18} className="md:size-8" />
         </button>
 
-        <span className="mx-auto grid size-22 shrink-0 place-items-center rounded-full border-6 border-arrow-border bg-page shadow-[0_0_16px_var(--color-arrow-glow)] md:size-25">
-          <BrainIcon size={36} className="text-gold md:size-14" />
+        <span className="mx-auto grid size-22 shrink-0 place-items-center overflow-hidden rounded-full border-6 border-arrow-border bg-page shadow-[0_0_16px_var(--color-arrow-glow)] md:size-25">
+          <Image
+            src="/images/edge-market-logo.jpeg"
+            alt="Edge Market logo"
+            width={120}
+            height={120}
+            className="h-full w-full rounded-full object-cover"
+          />
         </span>
 
-        <h2 id={titleId} className="mt-4 shrink-0 text-2xl font-extrabold text-primary md:mt-1 md:text-4xl md:leading-tight">
+        <h2
+          id={titleId}
+          className="mt-4 shrink-0 text-2xl font-extrabold text-primary md:mt-1 md:text-4xl md:leading-tight"
+        >
           {CONNECT_MODAL_COPY.titleStart}{" "}
-          <span className="text-yellow">{CONNECT_MODAL_COPY.titleHighlight}</span>{" "}
+          <span className="text-yellow">
+            {CONNECT_MODAL_COPY.titleHighlight}
+          </span>{" "}
           {CONNECT_MODAL_COPY.titleEnd}
         </h2>
         <p className="mx-auto mt-2 max-w-xs shrink-0 text-sm leading-snug text-body/80 md:mt-3 md:max-w-none md:text-lg">
@@ -106,7 +122,9 @@ export default function ConnectModal({ open, onClose, onSelect }) {
                   {/* Same-width column centred in every button, so the icons line up
                       above each other and the labels start at the same point */}
                   <span className="mx-auto flex w-60 items-center gap-6 md:w-80">
-                    <span className="flex w-7 shrink-0 justify-center md:w-10">{renderOptionIcon(id)}</span>
+                    <span className="flex w-7 shrink-0 justify-center md:w-10">
+                      {renderOptionIcon(id)}
+                    </span>
                     {label}
                   </span>
                 </button>

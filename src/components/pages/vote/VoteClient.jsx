@@ -54,7 +54,10 @@ export default function VoteClient() {
   const [myVotes, setMyVotes] = useState({});
   const [detailsId, setDetailsId] = useState(null);
 
-  const vote = useCallback((id, choice) => setMyVotes((current) => ({ ...current, [id]: choice })), []);
+  const handleVote = useCallback(
+    (id, choice) => setMyVotes((current) => ({ ...current, [id]: choice })),
+    [],
+  );
   const closeDetails = useCallback(() => setDetailsId(null), []);
   const detailsVote = VOTES.find((item) => item.id === detailsId);
 
@@ -103,7 +106,7 @@ export default function VoteClient() {
               vote={vote}
               myVote={myVotes[vote.id]}
               {...withMyVote(vote, myVotes[vote.id])}
-              onVote={vote}
+              onVote={handleVote}
               onDetails={setDetailsId}
             />
           ))}
@@ -117,7 +120,7 @@ export default function VoteClient() {
           vote={detailsVote}
           myVote={myVotes[detailsVote.id]}
           {...withMyVote(detailsVote, myVotes[detailsVote.id])}
-          onVote={vote}
+          onVote={handleVote}
           onClose={closeDetails}
           onSelectVote={setDetailsId}
         />

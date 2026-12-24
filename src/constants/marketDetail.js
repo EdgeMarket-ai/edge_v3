@@ -26,9 +26,10 @@ export const MARKET_DETAIL_COPY = {
 };
 
 export const USER_HISTORY_COLUMNS = {
+  userId: "User ID",
   date: "Date (UTC)",
   market: "Market",
-  prediction: "Your Prediction",
+  prediction: "Prediction",
   result: "Result",
   signal: "SIGNAL",
 };
@@ -48,10 +49,46 @@ export const USER_HISTORY_PICK_STYLES = {
 // Stand-in rows until the history API exists: one page of results, with a pager
 // showing USER_HISTORY_PAGES pages (search, sort and paging will come from the API)
 export const USER_HISTORY = [
-  { id: "h1", date: "08 Nov 16:20", market: "Argentina vs Brazil", prediction: "Brazil", tone: "blue", result: "correct", signal: 5 },
-  { id: "h2", date: "07 Nov 21:05", market: "USA vs Mexico", prediction: "USA", tone: "blue", result: "incorrect", signal: 0 },
-  { id: "h3", date: "06 Nov 18:31", market: "France vs Italy", prediction: "Draw", tone: "purple", result: "correct", signal: 5 },
-  { id: "h4", date: "05 Nov 14:17", market: "Germany vs Spain", prediction: "Spain", tone: "teal", result: "correct", signal: 5 },
+  {
+    id: "h1",
+    userId: "USR-82941",
+    date: "08 Nov 16:20",
+    market: "Argentina vs Brazil",
+    prediction: "Brazil",
+    tone: "blue",
+    result: "correct",
+    signal: 5,
+  },
+  {
+    id: "h2",
+    userId: "USR-19375",
+    date: "07 Nov 21:05",
+    market: "USA vs Mexico",
+    prediction: "USA",
+    tone: "blue",
+    result: "incorrect",
+    signal: 0,
+  },
+  {
+    id: "h3",
+    userId: "USR-57208",
+    date: "06 Nov 18:31",
+    market: "France vs Italy",
+    prediction: "Draw",
+    tone: "purple",
+    result: "correct",
+    signal: 5,
+  },
+  {
+    id: "h4",
+    userId: "USR-64092",
+    date: "05 Nov 14:17",
+    market: "Germany vs Spain",
+    prediction: "Spain",
+    tone: "teal",
+    result: "correct",
+    signal: 5,
+  },
 ];
 
 export const USER_HISTORY_PAGES = 10;

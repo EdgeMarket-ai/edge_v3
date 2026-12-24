@@ -203,7 +203,7 @@ export default function HamburgerMenu({ open, onClose }) {
             <nav
               key={section.title}
               aria-label={section.title}
-              className={`py-2 md:py-3 ${sectionIndex === MENU_SECTIONS.length - 1 ? "" : "border-b-2 border-menu-line"
+              className={`py-2 md:py-4 [@media(min-width:1300px)_and_(max-width:1360px)]:py-[clamp(0rem,1.2vh,0.75rem)] ${sectionIndex === MENU_SECTIONS.length - 1 ? "" : "border-b-2 border-menu-line"
                 }`}
             >
               <h2 className="flex h-7 items-center gap-3 pl-1 text-15 font-bold text-orange-text md:h-10 md:gap-3.5 md:text-lg">
