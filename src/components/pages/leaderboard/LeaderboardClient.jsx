@@ -162,10 +162,14 @@ export function LeaderboardClient() {
   };
 
   return (
-    <SectionWrapper as="div" className="gap-3 md:gap-4" medium>
+    <SectionWrapper
+      as="div"
+      className="gap-2.5 px-2.5! pb-24! pt-3! sm:gap-4 sm:px-8! sm:pb-6! sm:pt-4! lg:px-16! lg:pb-3!"
+      medium
+    >
       <LeaderboardHeader copy={activeView.copy} />
 
-      <div className="flex flex-col gap-5 lg:h-[calc(100dvh-225px)] lg:min-h-0 lg:flex-row lg:items-stretch lg:gap-4">
+      <div className="flex flex-col gap-3 sm:gap-4 lg:h-[calc(100dvh-225px)] lg:min-h-0 lg:flex-row lg:items-stretch lg:gap-4">
         <LeaderboardSidebar
           activeBoard={activeBoard}
           onBoardChange={handleBoardChange}
@@ -177,7 +181,7 @@ export function LeaderboardClient() {
           onSearchChange={handleSearchChange}
         />
 
-        <main className="min-w-0 flex-1 space-y-4 lg:flex lg:min-h-0 lg:flex-col">
+        <main className="min-w-0 flex-1 space-y-3 sm:space-y-4 lg:flex lg:min-h-0 lg:flex-col">
           <LeaderboardStats stats={activeView.stats} />
 
           <LeaderboardTable
