@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import {
   ChevronIcon,
   ConnectIcon,
+  LogoutIcon,
   MenuIcon,
   PeopleIcon,
   ProfileIcon,
@@ -18,7 +19,10 @@ import {
   NAV_COPY,
   NAV_LINKS,
   PRIMARY_LINK,
+  PROFILE_MENU,
   SIGNAL_BALANCE,
+  SIGNAL_BALANCE_COPY,
+  SIGNAL_FORMAT_OPTIONS,
 } from "@/constants/navigation";
 import { ROUTES, isActivePath } from "@/constants/routes";
 import ConnectModal from "@/components/modals/ConnectModal";
@@ -27,6 +31,8 @@ import ConnectTelegramModal from "@/components/modals/ConnectTelegramModal";
 import ConnectWalletModal from "@/components/modals/ConnectWalletModal";
 import ConnectXModal from "@/components/modals/ConnectXModal";
 import { useSlidingPill } from "@/hooks/useSlidingPill";
+import { useWalletAuth } from "@/hooks/useWalletAuth";
+import { preloadThirdweb } from "@/lib/thirdweb";
 import HamburgerMenu from "./HamburgerMenu";
 import ProfileMenu from "./ProfileMenu";
 import ThemeToggle from "./ThemeToggle";
@@ -49,7 +55,17 @@ const POPOVER_CLASS =
 
 export default function Navbar({ onConnect }) {
   const [openMenu, setOpenMenu] = useState(null);
-  const [connected, setConnected] = useState(false);
+  // Stand-in for Telegram, X and Email until their sign-in API exists
+  const [mockConnected, setMockConnected] = useState(false);
+  const { user, pendingWallet, error: walletError, login, cancelLogin, logout } = useWalletAuth();
+  const connected = user !== null || mockConnected;
+  // The backend picks the amount by how the visitor signed in: a wallet gives the tokens in it,
+  // anything else the SIGNAL earned here. Null when the blockchain could not be read.
+  const balance = user ? user.balance : SIGNAL_BALANCE;
+  const balanceCopy = SIGNAL_BALANCE_COPY[user?.balanceType ?? "off-chain"];
+  const signalBalance =
+    balance?.toLocaleString("en-US", SIGNAL_FORMAT_OPTIONS) ??
+    NAV_COPY.signalUnknown;
   const headerRef = useRef(null);
   const PrimaryIcon = NAV_ICONS[PRIMARY_LINK.icon];
   const pathname = usePathname();
@@ -69,11 +85,15 @@ export default function Navbar({ onConnect }) {
   useEffect(() => {
     if (!openMenu) return;
     const onPointerDown = (e) => {
+      // While a wallet signs in, clicks outside belong to thirdweb's QR code
+      if (pendingWallet) return;
       if (!headerRef.current?.contains(e.target)) setOpenMenu(null);
     };
     // Escape from a sign-in method's modal steps back to the Connect chooser
     const onKeyDown = (e) => {
-      if (e.key === "Escape") setOpenMenu(NEXT_MODALS.includes(openMenu) ? "connect" : null);
+      if (e.key !== "Escape") return;
+      if (openMenu === "wallet") cancelLogin();
+      setOpenMenu(NEXT_MODALS.includes(openMenu) ? "connect" : null);
     };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -81,17 +101,26 @@ export default function Navbar({ onConnect }) {
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [openMenu]);
+  }, [openMenu, pendingWallet, cancelLogin]);
 
   // Wallet, Telegram, X and Email each open their own next modal (NEXT_MODALS).
-  // Signing in is a stand-in until the sign-in API exists.
+  // Only the wallet really signs in; the others are a stand-in until their API exists.
   function finishConnect(method, detail) {
-    setConnected(true);
+    setMockConnected(true);
     setOpenMenu(null);
     onConnect?.(method, detail);
   }
 
+  // The modal stays open while the wallet signs in, and after an error to try again
+  async function handleWalletSelect(walletId) {
+    const signedInUser = await login(walletId);
+    if (!signedInUser) return;
+    setOpenMenu(null);
+    onConnect?.("wallet", walletId);
+  }
+
   function handleConnectSelect(method) {
+    if (method === "wallet") preloadThirdweb();
     if (NEXT_MODALS.includes(method)) {
       setOpenMenu(method);
       return;
@@ -102,8 +131,14 @@ export default function Navbar({ onConnect }) {
   // Closing a sign-in method's modal (×, Cancel or backdrop) returns to the Connect chooser
   const backToConnect = () => setOpenMenu("connect");
 
+  function closeWalletModal() {
+    cancelLogin();
+    backToConnect();
+  }
+
   function handleDisconnect() {
-    setConnected(false);
+    logout();
+    setMockConnected(false);
     setOpenMenu(null);
   }
 
@@ -225,7 +260,7 @@ export default function Navbar({ onConnect }) {
                   {NAV_COPY.signalLabel}
                 </span>
                 <span className="text-xs font-medium text-yellow md:text-base md:text-primary xl:text-(length:--nav-font)">
-                  {SIGNAL_BALANCE.toLocaleString("en-US")}
+                  {signalBalance}
                 </span>
                 <ChevronIcon
                   direction="down"
@@ -236,26 +271,36 @@ export default function Navbar({ onConnect }) {
 
               {signalOpen ? (
                 <div role="menu" aria-label={NAV_COPY.signalMenuTitle} className={POPOVER_CLASS}>
-                  <div className="flex items-center justify-between border-b border-blue/20 pb-2">
+                  <div className="flex flex-wrap items-center justify-between gap-x-3 border-b border-blue/20 pb-2">
                     <span className="text-xs font-semibold uppercase tracking-wide text-muted">
                       {NAV_COPY.signalMenuTitle}
                     </span>
-                    <span className="text-sm font-bold text-yellow">
-                      {SIGNAL_BALANCE.toLocaleString("en-US")} {NAV_COPY.signalLabel}
+                    <span className="ml-auto text-sm font-bold text-yellow">
+                      {signalBalance} {NAV_COPY.signalLabel}
                     </span>
                   </div>
                   <div className="mt-2 flex flex-col gap-1.5 text-sm">
                     <div className="flex items-center justify-between text-body">
                       <span className="text-muted">{NAV_COPY.signalNetworkLabel}</span>
                       <span className="font-semibold text-primary">
-                        {NAV_COPY.signalNetworkValue}
+                        {balanceCopy.network}
                       </span>
                     </div>
                     <div className="flex items-center justify-between text-body">
                       <span className="text-muted">{NAV_COPY.signalStatusLabel}</span>
-                      <span className="font-semibold text-blue">{NAV_COPY.signalStatusValue}</span>
+                      <span className="font-semibold text-blue">{balanceCopy.mode}</span>
                     </div>
                   </div>
+                  {/* From md up only: phones have Disconnect in the account menu */}
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={handleDisconnect}
+                    className="mt-2 hidden w-full cursor-pointer items-center gap-2 border-t border-blue/20 pt-3 text-left text-sm font-semibold text-danger transition hover:brightness-125 md:flex"
+                  >
+                    <LogoutIcon size={18} className="shrink-0" />
+                    {PROFILE_MENU.disconnectLabel}
+                  </button>
                 </div>
               ) : null}
             </div>
@@ -295,8 +340,10 @@ export default function Navbar({ onConnect }) {
       />
       <ConnectWalletModal
         open={walletOpen}
-        onClose={backToConnect}
-        onSelectWallet={(walletId) => finishConnect("wallet", walletId)}
+        onClose={closeWalletModal}
+        onSelectWallet={handleWalletSelect}
+        pendingWallet={pendingWallet}
+        error={walletError}
       />
       <ConnectTelegramModal
         open={telegramOpen}

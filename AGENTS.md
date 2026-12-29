@@ -99,6 +99,10 @@ web/
 │   │   ├── socket.js               # WebSocket / Socket.IO singleton
 │   │   └── analytics.js            # GA4, Mixpanel, or PostHog init
 │   │
+│   ├── config/                     # Settings of the app: the only place that reads process.env
+│   │   ├── env.js                  # Values that differ per server (API URL, thirdweb client ID)
+│   │   └── chain.js                # Public blockchain settings (chain, SIGNAL contract address)
+│   │
 │   ├── constants/                  # 7. Fixed Application Constants
 │   │   ├── routes.js               # Path definitions (`/dashboard`, etc.)
 │   │   └── config.js               # App metadata, default limits, pagination sizes

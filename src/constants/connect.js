@@ -28,16 +28,31 @@ export const CONNECT_OPTIONS = [
 export const CONNECT_WALLET_MODAL_COPY = {
   title: "Connect Wallet",
   subtitle: "Choose your wallet to connect and start predicting.",
+  // Takes the subtitle's place while the wallet is open
+  pending: "Confirm in your wallet. Signing in is free.",
   closeLabel: "Close",
 };
 
+// Shown in the subtitle's place too, so keep them about as short as the subtitle
+export const WALLET_LOGIN_ERRORS = {
+  rejected: "You cancelled the request in your wallet.",
+  alreadyOpen: "Open your wallet, a request is waiting there.",
+  unsupported: "This type of wallet is not supported yet.",
+  blocked: "This account is blocked.",
+  tooMany: "Too many tries. Please wait a few minutes.",
+  offline: "Could not reach the server. Please try again.",
+  failed: "Could not sign in. Please try again.",
+};
+
+// `thirdwebId` is the wallet's name in thirdweb (lib/thirdweb.js). thirdweb does not
+// list Gate Wallet, so it connects by scanning the WalletConnect QR code.
 export const WALLET_OPTIONS = [
-  { id: "metamask", label: "MetaMask", featured: true },
-  { id: "trust-wallet", label: "Trust Wallet" },
-  { id: "wallet-connect", label: "WalletConnect" },
-  { id: "coinbase-wallet", label: "Coinbase Wallet" },
-  { id: "okx-wallet", label: "OKX Wallet" },
-  { id: "gate-wallet", label: "Gate Wallet" },
+  { id: "metamask", label: "MetaMask", featured: true, thirdwebId: "io.metamask" },
+  { id: "trust-wallet", label: "Trust Wallet", thirdwebId: "com.trustwallet.app" },
+  { id: "wallet-connect", label: "WalletConnect", thirdwebId: "walletConnect" },
+  { id: "coinbase-wallet", label: "Coinbase Wallet", thirdwebId: "com.coinbase.wallet" },
+  { id: "okx-wallet", label: "OKX Wallet", thirdwebId: "com.okex.wallet" },
+  { id: "gate-wallet", label: "Gate Wallet", thirdwebId: "walletConnect" },
 ];
 
 export const WALLET_TRUST_BADGES = [

@@ -41,8 +41,10 @@ const TRUST_ICONS = {
  * "Connect Wallet": second step opened when clicking "Connect with Wallet" in
  * ConnectModal. Displays a 2x3 wallet grid on mobile and 3x2 on desktop, with
  * the header and close button pinned at the top and a trust strip below.
+ * `pendingWallet` is the id of the wallet that is signing in: the buttons are off
+ * meanwhile. `error` says why the last try failed.
  */
-export default function ConnectWalletModal({ open, onClose, onSelectWallet }) {
+export default function ConnectWalletModal({ open, onClose, onSelectWallet, pendingWallet = null, error = null }) {
   const titleId = useId();
   const dialogRef = useRef(null);
 
@@ -86,8 +88,14 @@ export default function ConnectWalletModal({ open, onClose, onSelectWallet }) {
             >
               {CONNECT_WALLET_MODAL_COPY.title}
             </h2>
-            <p className="mt-0.5 text-xs leading-snug text-body/75 md:mt-1 md:text-[clamp(0.8125rem,1.7vh,1rem)]">
-              {CONNECT_WALLET_MODAL_COPY.subtitle}
+            {/* Status and errors take the subtitle's place, so the modal keeps its size */}
+            <p
+              aria-live="polite"
+              className={`mt-0.5 line-clamp-2 min-h-[2lh] text-xs leading-snug md:mt-1 md:min-h-[1lh] md:text-[clamp(0.8125rem,1.7vh,1rem)] ${
+                error ? "text-danger" : "text-body/75"
+              }`}
+            >
+              {error ?? (pendingWallet ? CONNECT_WALLET_MODAL_COPY.pending : CONNECT_WALLET_MODAL_COPY.subtitle)}
             </p>
           </div>
 
@@ -111,11 +119,13 @@ export default function ConnectWalletModal({ open, onClose, onSelectWallet }) {
                     <button
                       type="button"
                       onClick={() => onSelectWallet(id)}
-                      className={`flex w-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl px-2 py-2.5 text-center transition hover:brightness-110 sm:gap-2 sm:px-3 sm:py-3 md:gap-[clamp(0.5rem,1.4vh,0.875rem)] md:rounded-[20px] md:px-4 md:py-[clamp(0.75rem,2.5vh,1.5rem)] ${
+                      disabled={pendingWallet !== null}
+                      aria-busy={pendingWallet === id}
+                      className={`flex w-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl px-2 py-2.5 text-center transition hover:brightness-110 disabled:cursor-default sm:gap-2 sm:px-3 sm:py-3 md:gap-[clamp(0.5rem,1.4vh,0.875rem)] md:rounded-[20px] md:px-4 md:py-[clamp(0.75rem,2.5vh,1.5rem)] ${
                         featured
                           ? "pill-orange-neon"
                           : "pill-blue border-2 border-blue/80 hover:border-blue"
-                      }`}
+                      } ${pendingWallet && pendingWallet !== id ? "opacity-50" : ""}`}
                     >
                       <span className="grid size-8 place-items-center sm:size-9 md:size-[clamp(2.25rem,6vh,3.5rem)]">
                         {IconComponent ? (
