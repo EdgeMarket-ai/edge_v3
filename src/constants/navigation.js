@@ -39,7 +39,7 @@ export const SIGNAL_BALANCE_COPY = {
 export const PROFILE_MENU = {
   buttonLabel: "Account menu",
   title: "My Profile",
-  handle: "@DubaiLabs5", // stand-in until accounts exist
+  notConnected: "Not connected", // in the account's place until the visitor connects
   themeLabel: "Theme",
   disconnectLabel: "Disconnect",
   links: [
@@ -82,6 +82,8 @@ export const NAV_COPY = {
   signalNetworkLabel: "Network",
   signalStatusLabel: "Mode",
   connectLabel: "Connect",
+  checkingLabel: "Checking your login",
+  connectedWithLabel: "Connected with",
   openMenuLabel: "Open menu",
   closeMenuLabel: "Close menu",
   bottomNavLabel: "Main",

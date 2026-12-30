@@ -24,6 +24,14 @@ export const CONNECT_OPTIONS = [
   { id: "email", label: "Continue with Email" },
 ];
 
+// How the visitor signed in, by the user's `loginProvider`, as the backend sends it
+export const LOGIN_PROVIDER_LABELS = {
+  wallet: "Wallet",
+  telegram: "Telegram",
+  x: "X",
+  email: "Email",
+};
+
 // "Connect Wallet" modal (components/modals/ConnectWalletModal.jsx)
 export const CONNECT_WALLET_MODAL_COPY = {
   title: "Connect Wallet",
@@ -106,9 +114,7 @@ export const CONNECT_TELEGRAM_STEPS = [
 // "Connect with Email" modal (components/modals/ConnectEmailModal.jsx)
 export const CONNECT_EMAIL_MODAL_COPY = {
   title: "Connect with Email",
-  subtitle: "Create your EdgeMarket account with your email to start predicting and earn SIGNAL rewards.",
   emailPlaceholder: "Enter your email address",
-  passwordPlaceholder: "Create a password",
   confirmPlaceholder: "Confirm your password",
   showPassword: "Show password",
   hidePassword: "Hide password",
@@ -118,16 +124,67 @@ export const CONNECT_EMAIL_MODAL_COPY = {
   termsLink: "Terms of Use",
   termsAnd: "and",
   privacyLink: "Privacy Policy",
-  submitLabel: "Create Account",
+  pendingLabel: "Please wait...",
   orLabel: "or",
-  haveAccount: "Already have an account?",
   logInLabel: "Log In",
   closeLabel: "Close",
   passwordTooShort: "Use at least 8 characters.",
   passwordMismatch: "Passwords don't match.",
+  forgotLabel: "Forgot password?",
+  codeSentTo: "We sent a code to",
+  codePlaceholder: "Enter the 6-digit code",
+  codeHint: "The code works for 10 minutes. No email? Check your spam folder.",
+  changeEmailLabel: "Change email",
+  resendLabel: "Send a new code",
+  resendInLabel: "New code in",
 };
 
+// Fits the tallest step with an error line, so no step changes the modal's size on phones
+export const EMAIL_MODAL_PHONE_HEIGHT = "h-150";
+
+// The steps of that modal. All have the same size; only the form and the subtitle change.
+export const EMAIL_STEPS = {
+  signup: {
+    subtitle: "Create your EdgeMarket account with your email to start predicting and earn SIGNAL rewards.",
+    passwordPlaceholder: "Create a password",
+    submitLabel: "Create Account",
+    switchQuestion: "Already have an account?",
+  },
+  login: {
+    subtitle: "Log in with your email to keep predicting and earning SIGNAL rewards.",
+    passwordPlaceholder: "Enter your password",
+    submitLabel: "Log In",
+    switchQuestion: "New to EdgeMarket?",
+  },
+  // Also for accounts from the old site, which have no password yet
+  reset: {
+    subtitle: "Choose a new password. We will email you a code to confirm it is you.",
+    passwordPlaceholder: "Create a new password",
+    submitLabel: "Send Code",
+    switchQuestion: "Remember your password?",
+  },
+  code: {
+    subtitle: "Almost done. Confirm your email with the code we just sent you.",
+    submitLabel: "Confirm",
+  },
+};
+
+export const EMAIL_LOGIN_ERRORS = {
+  invalid: "Check your email address and try again.",
+  wrongPassword: "Wrong email or password. From the old site? Use “Forgot password?” once.",
+  wrongCode: "This code is wrong or has expired.",
+  blocked: "This account is blocked.",
+  tooMany: "Too many tries. Please wait a little and try again.",
+  notSent: "We could not send the email. Please try again.",
+  offline: "Could not reach the server. Please try again.",
+  failed: "Something went wrong. Please try again.",
+};
+
+// The same rules as the backend (utils/password.js and services/emailCode.js)
 export const MIN_PASSWORD_LENGTH = 8;
+export const MAX_PASSWORD_LENGTH = 128;
+export const EMAIL_CODE_LENGTH = 6;
+export const RESEND_WAIT_SECONDS = 60;
 
 // Illustrations beside the Telegram, X and Email modals (desktop only), from public/images
 export const CONNECT_ART = {

@@ -45,8 +45,11 @@ const ROW_CLASS =
  * and Disconnect, as in the design. Navbar shows it on phones whether or not the
  * visitor has connected, owns the open state and closes it on Escape or a click
  * outside the header.
+ * `connection` is null until the visitor connects, then `{ Icon, label, account }`: how they
+ * signed in and their short wallet address or email. The button then shows that icon and a green dot.
  */
 export default function ProfileMenu({
+  connection,
   open,
   onToggle,
   onClose,
@@ -54,6 +57,7 @@ export default function ProfileMenu({
   className = "",
 }) {
   const panelId = useId();
+  const ButtonIcon = connection?.Icon ?? ProfileIcon;
 
   return (
     <div className={`relative ${className}`}>
@@ -63,9 +67,15 @@ export default function ProfileMenu({
         aria-controls={panelId}
         aria-label={PROFILE_MENU.buttonLabel}
         onClick={onToggle}
-        className="pill-blue flex size-8 cursor-pointer items-center justify-center gap-0.5 rounded-full border-2 border-blue text-primary transition xs:w-auto xs:px-2"
+        className="pill-blue relative flex size-8 cursor-pointer items-center justify-center gap-0.5 rounded-full border-2 border-blue text-primary transition xs:w-auto xs:px-2"
       >
-        <ProfileIcon size={16} className="shrink-0" />
+        <ButtonIcon size={16} className="shrink-0" />
+        {connection ? (
+          <span
+            aria-hidden="true"
+            className="absolute -top-1 -right-1 size-3 rounded-full border-2 border-nav bg-success"
+          />
+        ) : null}
         <ChevronIcon
           direction="down"
           size={10}
@@ -96,7 +106,14 @@ export default function ProfileMenu({
               <span className="block truncate text-base font-bold text-primary">
                 {PROFILE_MENU.title}
               </span>
-              <span className="block truncate text-xs text-body/70">{PROFILE_MENU.handle}</span>
+              {connection ? (
+                <span className="flex items-center gap-1.5 text-xs text-body">
+                  <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-success" />
+                  <span className="truncate">{connection.account ?? connection.label}</span>
+                </span>
+              ) : (
+                <span className="block truncate text-xs text-body/70">{PROFILE_MENU.notConnected}</span>
+              )}
             </span>
             <ChevronIcon size={12} strokeWidth={2.5} className="shrink-0 text-body/80" />
           </Link>
@@ -121,10 +138,12 @@ export default function ProfileMenu({
             ))}
           </ul>
 
-          <button type="button" onClick={onDisconnect} className={`${ROW_CLASS} mt-1 text-danger`}>
-            <span className="flex w-6 shrink-0 justify-center">{renderIcon("logout")}</span>
-            {PROFILE_MENU.disconnectLabel}
-          </button>
+          {connection ? (
+            <button type="button" onClick={onDisconnect} className={`${ROW_CLASS} mt-1 text-danger`}>
+              <span className="flex w-6 shrink-0 justify-center">{renderIcon("logout")}</span>
+              {PROFILE_MENU.disconnectLabel}
+            </button>
+          ) : null}
         </div>
       ) : null}
     </div>

@@ -1,18 +1,13 @@
-import { useEffect, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import { WALLET_LOGIN_ERRORS, WALLET_OPTIONS } from "@/constants/connect";
+import { setSignedInUser } from "@/hooks/useSession";
 import { ApiError } from "@/lib/apiClient";
 import { WalletCancelledError, connectWallet } from "@/lib/thirdweb";
-import {
-  endSession,
-  fetchCurrentUser,
-  requestWalletMessage,
-  verifyWalletSignature,
-} from "@/services/authService";
+import { requestWalletMessage, verifyWalletSignature } from "@/services/authService";
+import { shortAddress } from "@/utils/account";
 
-// Every page has its own Navbar, so the login lives outside React: moving to
-// another page keeps the user and does not ask the backend again.
+// Outside React, so a login that is waiting for the wallet survives moving to another page
 const INITIAL_STATE = {
-  user: null, // the signed-in user as the backend sends it, or null
   pendingWallet: null, // id of the WALLET_OPTIONS entry that is signing in
   error: null, // text for the visitor when signing in failed
 };
@@ -29,30 +24,8 @@ function subscribe(listener) {
   return () => listeners.delete(listener);
 }
 
-// The connected wallet, kept to disconnect it on logout. Null after a page reload.
-let activeWallet = null;
 // Number of the newest login. A login with an older number was cancelled.
 let currentAttempt = 0;
-let sessionRequested = false;
-let loggingOut = false;
-
-// 0x1234...abcd, so full addresses do not end up in the console
-const shortAddress = (address) => `${address.slice(0, 6)}...${address.slice(-4)}`;
-
-/** Restores the login after a page load. Asks the backend once per load, whoever calls it. */
-async function restoreSession() {
-  if (sessionRequested) return;
-  sessionRequested = true;
-  try {
-    const user = await fetchCurrentUser();
-    console.log(user ? `[wallet] session restored for ${user.publicId}` : "[wallet] no session");
-    // A login that finished while we waited is newer than this answer
-    if (user && !state.user) setState({ user });
-  } catch (error) {
-    // A warning, not an error: the page works without a login, e.g. while the backend is starting
-    console.warn("[wallet] could not restore the session:", error.message);
-  }
-}
 
 function toErrorText(error) {
   if (error instanceof ApiError) {
@@ -83,6 +56,7 @@ async function login(walletId) {
     wallet = await connectWallet(thirdwebId);
     if (isCancelled()) return null;
 
+    // Short, so full addresses do not end up in the console
     console.log(`[wallet] 2/4 connected ${shortAddress(wallet.address)}, asking the backend for a message`);
     const { nonce, message } = await requestWalletMessage(wallet.address);
     if (isCancelled()) return null;
@@ -97,9 +71,10 @@ async function login(walletId) {
     const user = await verifyWalletSignature({ walletAddress: wallet.address, nonce, signature });
 
     // The cookie is set now, so from here the visitor is signed in even if they just pressed cancel
-    activeWallet = wallet;
     console.log(`[wallet] signed in as ${user.publicId}`);
-    setState({ user, pendingWallet: null, error: null });
+    const connectedWallet = wallet;
+    setSignedInUser(user, { onLogout: () => connectedWallet.disconnect() });
+    setState({ pendingWallet: null, error: null });
     return user;
   } catch (error) {
     if (isCancelled()) return null;
@@ -119,34 +94,13 @@ function cancelLogin() {
   setState({ pendingWallet: null, error: null });
 }
 
-/** Ends the session in the backend first: only the backend can remove the cookie. */
-async function logout() {
-  if (loggingOut || !state.user) return;
-  loggingOut = true;
-  try {
-    await endSession();
-    setState({ user: null });
-    console.log("[wallet] signed out");
-    await activeWallet?.disconnect();
-    activeWallet = null;
-  } catch (error) {
-    console.error("[wallet] signing out failed:", error.message);
-  } finally {
-    loggingOut = false;
-  }
-}
-
-/** The wallet login: who is signed in, and the actions to sign in and out. */
+/** The wallet login: its state and the actions to start and cancel it. useSession has the user. */
 export function useWalletAuth() {
-  const { user, pendingWallet, error } = useSyncExternalStore(
+  const { pendingWallet, error } = useSyncExternalStore(
     subscribe,
     () => state,
     () => INITIAL_STATE,
   );
 
-  useEffect(() => {
-    restoreSession();
-  }, []);
-
-  return { user, pendingWallet, error, login, cancelLogin, logout };
+  return { pendingWallet, error, login, cancelLogin };
 }

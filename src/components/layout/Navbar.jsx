@@ -8,13 +8,18 @@ import {
   ChevronIcon,
   ConnectIcon,
   LogoutIcon,
+  MailIcon,
   MenuIcon,
   PeopleIcon,
   ProfileIcon,
   ShieldIcon,
+  TelegramIcon,
   TrendIcon,
   TrophyIcon,
+  WalletIcon,
+  XLogoIcon,
 } from "@/components/icons";
+import { LOGIN_PROVIDER_LABELS } from "@/constants/connect";
 import {
   NAV_COPY,
   NAV_LINKS,
@@ -30,9 +35,11 @@ import ConnectEmailModal from "@/components/modals/ConnectEmailModal";
 import ConnectTelegramModal from "@/components/modals/ConnectTelegramModal";
 import ConnectWalletModal from "@/components/modals/ConnectWalletModal";
 import ConnectXModal from "@/components/modals/ConnectXModal";
+import { useSession } from "@/hooks/useSession";
 import { useSlidingPill } from "@/hooks/useSlidingPill";
 import { useWalletAuth } from "@/hooks/useWalletAuth";
 import { preloadThirdweb } from "@/lib/thirdweb";
+import { shortAccount } from "@/utils/account";
 import HamburgerMenu from "./HamburgerMenu";
 import ProfileMenu from "./ProfileMenu";
 import ThemeToggle from "./ThemeToggle";
@@ -46,6 +53,14 @@ export const NAV_ICONS = {
   profile: ProfileIcon,
 };
 
+// Icon of each way to sign in (keys are the ids in constants/connect.js)
+const LOGIN_PROVIDER_ICONS = {
+  wallet: WalletIcon,
+  telegram: TelegramIcon,
+  x: XLogoIcon,
+  email: MailIcon,
+};
+
 // Connect options that open a modal of their own (the rest sign in straight away)
 const NEXT_MODALS = ["wallet", "telegram", "x", "email"];
 
@@ -55,10 +70,19 @@ const POPOVER_CLASS =
 
 export default function Navbar({ onConnect }) {
   const [openMenu, setOpenMenu] = useState(null);
-  // Stand-in for Telegram, X and Email until their sign-in API exists
-  const [mockConnected, setMockConnected] = useState(false);
-  const { user, pendingWallet, error: walletError, login, cancelLogin, logout } = useWalletAuth();
-  const connected = user !== null || mockConnected;
+  // Stand-in for Telegram and X until their sign-in API exists
+  const [mockProvider, setMockProvider] = useState(null);
+  const { user, checking, logout } = useSession();
+  const { pendingWallet, error: walletError, login, cancelLogin } = useWalletAuth();
+  // How the visitor is signed in, for the top bar and the account menu. Null when they are not.
+  const provider = user?.loginProvider ?? mockProvider;
+  const connection = provider
+    ? {
+        Icon: LOGIN_PROVIDER_ICONS[provider],
+        label: LOGIN_PROVIDER_LABELS[provider],
+        account: shortAccount(provider, user?.account),
+      }
+    : null;
   // The backend picks the amount by how the visitor signed in: a wallet gives the tokens in it,
   // anything else the SIGNAL earned here. Null when the blockchain could not be read.
   const balance = user ? user.balance : SIGNAL_BALANCE;
@@ -104,9 +128,9 @@ export default function Navbar({ onConnect }) {
   }, [openMenu, pendingWallet, cancelLogin]);
 
   // Wallet, Telegram, X and Email each open their own next modal (NEXT_MODALS).
-  // Only the wallet really signs in; the others are a stand-in until their API exists.
+  // Telegram and X do not really sign in yet; this is a stand-in until their API exists.
   function finishConnect(method, detail) {
-    setMockConnected(true);
+    setMockProvider(method);
     setOpenMenu(null);
     onConnect?.(method, detail);
   }
@@ -117,6 +141,11 @@ export default function Navbar({ onConnect }) {
     if (!signedInUser) return;
     setOpenMenu(null);
     onConnect?.("wallet", walletId);
+  }
+
+  function handleEmailSignedIn() {
+    setOpenMenu(null);
+    onConnect?.("email");
   }
 
   function handleConnectSelect(method) {
@@ -138,7 +167,7 @@ export default function Navbar({ onConnect }) {
 
   function handleDisconnect() {
     logout();
-    setMockConnected(false);
+    setMockProvider(null);
     setOpenMenu(null);
   }
 
@@ -239,11 +268,12 @@ export default function Navbar({ onConnect }) {
 
         {/* Right: theme switch (md up), then Connect until the visitor connects and
             the SIGNAL dropdown after, on every screen size; then the account menu
-            on phones */}
+            on phones. The dropdown's button also names the wallet or email from md up;
+            phones have no room for it and mark the account menu's button instead. */}
         <div className="flex shrink-0 items-center gap-1.5 md:gap-4 xl:gap-(--nav-gap-right)">
           <ThemeToggle className="hidden md:flex" />
 
-          {connected ? (
+          {connection ? (
             <div className="relative">
               <button
                 type="button"
@@ -252,10 +282,17 @@ export default function Navbar({ onConnect }) {
                 onClick={() => setOpenMenu((cur) => (cur === "signal" ? null : "signal"))}
                 className={`${PILL_CLASS} h-8 cursor-pointer gap-1 border-2 border-yellow/80 px-2.5 md:h-10 md:gap-2 md:px-4 xl:h-(--nav-pill-h) xl:gap-(--nav-pill-gap) xl:px-(--nav-pill-px)`}
               >
-                <span
-                  aria-hidden="true"
-                  className="hidden size-2 rounded-full bg-yellow shadow-[0_0_6px_var(--yellow)] md:block xl:size-2.5"
-                />
+                <span className="hidden items-center gap-2 text-primary md:flex">
+                  <span
+                    aria-hidden="true"
+                    className="size-2 shrink-0 rounded-full bg-success shadow-[0_0_6px_var(--success)] xl:size-2.5"
+                  />
+                  <connection.Icon size={18} className="shrink-0 xl:size-(--nav-icon)" />
+                  <span className="max-w-44 truncate text-sm font-medium">
+                    {connection.account ?? connection.label}
+                  </span>
+                  <span aria-hidden="true" className="h-5 w-px shrink-0 bg-yellow/50" />
+                </span>
                 <span className="text-xs font-bold tracking-tight text-yellow md:text-base xl:text-(length:--nav-font)">
                   {NAV_COPY.signalLabel}
                 </span>
@@ -271,6 +308,20 @@ export default function Navbar({ onConnect }) {
 
               {signalOpen ? (
                 <div role="menu" aria-label={NAV_COPY.signalMenuTitle} className={POPOVER_CLASS}>
+                  <div className="mb-3 flex items-center gap-2.5 border-b border-blue/20 pb-3 text-primary">
+                    <connection.Icon size={22} className="shrink-0" />
+                    <div className="min-w-0 flex-1">
+                      <p className="flex items-center gap-1.5 text-xs font-semibold text-success">
+                        <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-success" />
+                        {NAV_COPY.connectedWithLabel} {connection.label}
+                      </p>
+                      {connection.account ? (
+                        <p className="truncate text-sm font-semibold" title={user.account}>
+                          {connection.account}
+                        </p>
+                      ) : null}
+                    </div>
+                  </div>
                   <div className="flex flex-wrap items-center justify-between gap-x-3 border-b border-blue/20 pb-2">
                     <span className="text-xs font-semibold uppercase tracking-wide text-muted">
                       {NAV_COPY.signalMenuTitle}
@@ -304,6 +355,13 @@ export default function Navbar({ onConnect }) {
                 </div>
               ) : null}
             </div>
+          ) : checking ? (
+            // An empty pill of Connect's size, so someone who is signed in never sees "Connect" first
+            <span
+              role="status"
+              aria-label={NAV_COPY.checkingLabel}
+              className="h-8 w-26 animate-pulse rounded-full border border-divider/40 bg-control/60 md:h-10 md:w-32 xl:h-(--nav-pill-h)"
+            />
           ) : (
             <button
               type="button"
@@ -322,6 +380,7 @@ export default function Navbar({ onConnect }) {
           <span aria-hidden="true" className="hidden h-6 w-px bg-divider/40 xs:block md:hidden" />
           <ProfileMenu
             className="md:hidden"
+            connection={connection}
             open={profileOpen}
             onToggle={() => setOpenMenu((cur) => (cur === "profile" ? null : "profile"))}
             onClose={() => setOpenMenu(null)}
@@ -354,8 +413,7 @@ export default function Navbar({ onConnect }) {
       <ConnectEmailModal
         open={emailOpen}
         onClose={backToConnect}
-        onCreate={(email) => finishConnect("email", email)}
-        onLogIn={() => finishConnect("email")}
+        onSignedIn={handleEmailSignedIn}
       />
     </header>
   );

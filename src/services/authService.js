@@ -21,6 +21,28 @@ export async function verifyWalletSignature({
   return user;
 }
 
+/** Emails a 6-digit code to the address. The answer never says whether it has an account. */
+export function requestEmailCode(email) {
+  return apiRequest("/auth/email/code", { method: "POST", body: { email } });
+}
+
+/** Checks the code, sets the password, sets the login cookie and returns the user. */
+export async function verifyEmailCode({ email, code, password }) {
+  const { user } = await apiRequest("/auth/email/verify", {
+    method: "POST",
+    body: { email, code, password },
+  });
+  return user;
+}
+
+export async function loginWithEmail({ email, password }) {
+  const { user } = await apiRequest("/auth/email/login", {
+    method: "POST",
+    body: { email, password },
+  });
+  return user;
+}
+
 /** The signed-in user, or null for a visitor who is not signed in. */
 export async function fetchCurrentUser() {
   try {

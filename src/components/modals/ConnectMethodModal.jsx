@@ -41,6 +41,7 @@ export function ConnectBadge({ tone, size = "sm", className = "", children }) {
  * - ConnectModalHeader: the badge (`badgeLarge` from md, `badge` on phones), title and subtitle.
  * - The body: from md, `art` on the left sized to the art itself, `gap-4` from `children`
  *   on the right; phones show `children` only (no art and no globe).
+ * `phoneHeight` is a height class for phones, for a modal whose content changes while it is open.
  * The header and × stay put; only `children` scrolls on short screens. Escape and
  * clicks outside the header close it through Navbar; the backdrop and × close it here.
  */
@@ -53,6 +54,7 @@ export default function ConnectMethodModal({
   badge,
   badgeLarge,
   art,
+  phoneHeight = "",
   children,
 }) {
   const titleId = useId();
@@ -77,7 +79,7 @@ export default function ConnectMethodModal({
         aria-labelledby={titleId}
         aria-describedby={subtitleId}
         tabIndex={-1}
-        className={`modal-neon relative flex max-h-full w-full max-w-sm flex-col overflow-hidden rounded-3xl px-5 pt-6 pb-6 font-mulish outline-none md:rounded-[28px] md:pl-6 ${CONNECT_STEP_DIALOG_SIZE}`}
+        className={`modal-neon relative flex max-h-full w-full max-w-sm flex-col overflow-hidden rounded-3xl px-5 pt-6 pb-6 font-mulish outline-none md:rounded-[28px] md:pl-6 ${phoneHeight} ${CONNECT_STEP_DIALOG_SIZE}`}
       >
         <ModalGlobe className="hidden md:block" />
 
