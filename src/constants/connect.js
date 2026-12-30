@@ -100,14 +100,28 @@ export const CONNECT_TELEGRAM_MODAL_COPY = {
   subtitle: "Link your Telegram account to join, predict and earn SIGNAL rewards.",
   stepsLabel: "How it works",
   connectLabel: "Connect Telegram",
+  // Takes the subtitle's place while Telegram's window is open
+  pending: "Waiting for Telegram. Please confirm in the window that it opens.",
+  pendingLabel: "Please wait...",
   cancelLabel: "Cancel",
   closeLabel: "Close",
 };
 
+// Shown in the subtitle's place too, so keep them about as short as the subtitle
+export const TELEGRAM_LOGIN_ERRORS = {
+  cancelled: "The Telegram window was closed. Please try again to connect.",
+  unreachable: "Telegram did not open. Check your connection or VPN and try again.",
+  expired: "This Telegram login has expired. Please try again to connect.",
+  blocked: "This account is blocked.",
+  tooMany: "Too many tries. Please wait a few minutes and try again.",
+  offline: "Could not reach the server. Please try again in a moment.",
+  failed: "Could not sign in with Telegram. Please try again.",
+};
+
 // `icon` is a key of STEP_ICONS in ConnectTelegramModal.jsx
 export const CONNECT_TELEGRAM_STEPS = [
-  { id: "open", icon: "telegram", label: "Open Telegram" },
-  { id: "start", icon: "user", label: "Tap “Start” in our official bot" },
+  { id: "phone", icon: "user", label: "Enter your phone number" },
+  { id: "confirm", icon: "telegram", label: "Confirm in your Telegram app" },
   { id: "connected", icon: "check", label: "Your account will be connected automatically", compact: true },
 ];
 

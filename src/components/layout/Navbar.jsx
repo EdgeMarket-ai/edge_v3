@@ -70,7 +70,7 @@ const POPOVER_CLASS =
 
 export default function Navbar({ onConnect }) {
   const [openMenu, setOpenMenu] = useState(null);
-  // Stand-in for Telegram and X until their sign-in API exists
+  // Stand-in for X until its sign-in API exists
   const [mockProvider, setMockProvider] = useState(null);
   const { user, checking, logout } = useSession();
   const { pendingWallet, error: walletError, login, cancelLogin } = useWalletAuth();
@@ -128,7 +128,7 @@ export default function Navbar({ onConnect }) {
   }, [openMenu, pendingWallet, cancelLogin]);
 
   // Wallet, Telegram, X and Email each open their own next modal (NEXT_MODALS).
-  // Telegram and X do not really sign in yet; this is a stand-in until their API exists.
+  // X does not really sign in yet; this is a stand-in until its API exists.
   function finishConnect(method, detail) {
     setMockProvider(method);
     setOpenMenu(null);
@@ -143,9 +143,9 @@ export default function Navbar({ onConnect }) {
     onConnect?.("wallet", walletId);
   }
 
-  function handleEmailSignedIn() {
+  function handleSignedIn(method) {
     setOpenMenu(null);
-    onConnect?.("email");
+    onConnect?.(method);
   }
 
   function handleConnectSelect(method) {
@@ -407,13 +407,13 @@ export default function Navbar({ onConnect }) {
       <ConnectTelegramModal
         open={telegramOpen}
         onClose={backToConnect}
-        onConnect={() => finishConnect("telegram")}
+        onSignedIn={() => handleSignedIn("telegram")}
       />
       <ConnectXModal open={xOpen} onClose={backToConnect} onConnect={() => finishConnect("x")} />
       <ConnectEmailModal
         open={emailOpen}
         onClose={backToConnect}
-        onSignedIn={handleEmailSignedIn}
+        onSignedIn={() => handleSignedIn("email")}
       />
     </header>
   );

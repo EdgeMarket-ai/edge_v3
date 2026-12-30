@@ -3,9 +3,10 @@
  * each with its icon, then the yellow Connect button and Cancel.
  * - `steps`: [{ id, icon, label, compact }]; `icons` maps each step's `icon` to an element.
  *   `compact` sets a long label smaller so it stays on one line (as in the Telegram design).
+ * - `pendingLabel` replaces `connectLabel` and the button is off while `pending`.
  * - `connectIcon` sits before `connectLabel` on the Connect button.
  */
-export default function ConnectSteps({ stepsLabel, steps, icons, connectIcon, connectLabel, cancelLabel, onConnect, onCancel }) {
+export default function ConnectSteps({ stepsLabel, steps, icons, connectIcon, connectLabel, pendingLabel, pending = false, cancelLabel, onConnect, onCancel }) {
   return (
     <>
       <ol aria-label={stepsLabel} className="flex flex-col gap-2.5 md:gap-3">
@@ -30,10 +31,12 @@ export default function ConnectSteps({ stepsLabel, steps, icons, connectIcon, co
         <button
           type="button"
           onClick={onConnect}
-          className="btn-predict flex h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-full text-lg font-bold text-on-accent transition hover:brightness-105 md:h-14 md:max-w-md md:text-2xl"
+          disabled={pending}
+          aria-busy={pending}
+          className="btn-predict flex h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-full text-lg font-bold text-on-accent transition hover:brightness-105 disabled:cursor-default disabled:opacity-60 md:h-14 md:max-w-md md:text-2xl"
         >
           {connectIcon}
-          {connectLabel}
+          {pending ? pendingLabel : connectLabel}
         </button>
         <button
           type="button"

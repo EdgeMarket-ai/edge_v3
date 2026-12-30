@@ -43,6 +43,15 @@ export async function loginWithEmail({ email, password }) {
   return user;
 }
 
+/** `login` is Telegram's answer, unchanged. The backend checks it, sets the login cookie and returns the user. */
+export async function verifyTelegramLogin(login) {
+  const { user } = await apiRequest("/auth/telegram/verify", {
+    method: "POST",
+    body: { login },
+  });
+  return user;
+}
+
 /** The signed-in user, or null for a visitor who is not signed in. */
 export async function fetchCurrentUser() {
   try {

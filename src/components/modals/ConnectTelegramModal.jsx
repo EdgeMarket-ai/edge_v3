@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { CheckIcon, ProfileIcon, TelegramIcon } from "@/components/icons";
 import { CONNECT_ART, CONNECT_TELEGRAM_MODAL_COPY as COPY, CONNECT_TELEGRAM_STEPS } from "@/constants/connect";
+import { useTelegramAuth } from "@/hooks/useTelegramAuth";
 import ConnectMethodModal, { ConnectBadge } from "./ConnectMethodModal";
 import ConnectSteps from "./ConnectSteps";
 
@@ -27,18 +28,26 @@ function TelegramArt() {
   );
 }
 
-/**
- * "Connect with Telegram": the three steps, Connect Telegram and Cancel. Connect signs
- * the visitor in (`onConnect`, a stand-in until Telegram sign-in exists); Cancel closes it.
- */
-export default function ConnectTelegramModal({ open, onClose, onConnect }) {
+/** Its own component so every opening starts without an old error, and closing it cancels the login. */
+function TelegramModalContent({ onClose, onSignedIn }) {
+  const { pending, error, logIn } = useTelegramAuth();
+
+  async function handleConnect() {
+    if (await logIn()) onSignedIn();
+  }
+
   return (
     <ConnectMethodModal
-      open={open}
+      open
       onClose={onClose}
       closeLabel={COPY.closeLabel}
       title={COPY.title}
-      subtitle={COPY.subtitle}
+      // Status and errors take the subtitle's place, so the modal keeps its size
+      subtitle={
+        <span role="status" className={`block min-h-[2lh] ${error ? "text-danger" : ""}`}>
+          {error || (pending ? COPY.pending : COPY.subtitle)}
+        </span>
+      }
       badge={
         <ConnectBadge tone="telegram">
           <TelegramIcon size={30} className="-ml-0.5 fill-current" />
@@ -57,10 +66,20 @@ export default function ConnectTelegramModal({ open, onClose, onConnect }) {
         icons={STEP_ICONS}
         connectIcon={<TelegramIcon size={20} className="fill-current md:size-7" />}
         connectLabel={COPY.connectLabel}
+        pendingLabel={COPY.pendingLabel}
+        pending={pending}
         cancelLabel={COPY.cancelLabel}
-        onConnect={onConnect}
+        onConnect={handleConnect}
         onCancel={onClose}
       />
     </ConnectMethodModal>
   );
+}
+
+/**
+ * "Connect with Telegram": the three steps, Connect Telegram and Cancel. Connect opens Telegram's
+ * own window. `onSignedIn` runs once the visitor is in; Cancel closes the modal.
+ */
+export default function ConnectTelegramModal({ open, onClose, onSignedIn }) {
+  return open ? <TelegramModalContent onClose={onClose} onSignedIn={onSignedIn} /> : null;
 }
