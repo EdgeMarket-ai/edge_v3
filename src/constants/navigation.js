@@ -84,6 +84,7 @@ export const NAV_COPY = {
   connectLabel: "Connect",
   checkingLabel: "Checking your login",
   connectedWithLabel: "Connected with",
+  profileLabel: "My profile",
   openMenuLabel: "Open menu",
   closeMenuLabel: "Close menu",
   bottomNavLabel: "Main",

@@ -42,6 +42,18 @@
   --neutral-outline: #909eab;
   --arrow-border: #d4eeff;
 
+  /* Profile page cards (.card-electric) and its prediction categories. The order keeps
+     neighbours in the donut apart for colour-blind readers too. */
+  --electric: #58a9ff;
+  --electric-card: #030b18;
+  --cat-football: #b44dff;
+  --cat-meme: #ffe81a;
+  --cat-sports: #3b7dff;
+  --cat-politics: #ff9100;
+  --cat-crypto: #1cc8ff;
+  --cat-web3: #ff4d5a;
+  --cat-other: #2deb86;
+
   /* Globe background */
   --globe-opacity: 1;
 }
@@ -78,6 +90,16 @@
   --neutral-outline: #94a3b8;
   --arrow-border: #3b82f6;
 
+  --electric: #3b82f6;
+  --electric-card: #ffffff;
+  --cat-football: #8a2be2;
+  --cat-meme: #c79200;
+  --cat-sports: #2456d6;
+  --cat-politics: #e06500;
+  --cat-crypto: #0e94c4;
+  --cat-web3: #d1303a;
+  --cat-other: #12805c;
+
   --globe-opacity: 0.3;
 }
 
@@ -110,6 +132,15 @@
   --color-purple-fill: var(--purple-fill);
   --color-neutral-outline: var(--neutral-outline);
   --color-arrow-border: var(--arrow-border);
+  --color-electric: var(--electric);
+  --color-electric-card: var(--electric-card);
+  --color-cat-football: var(--cat-football);
+  --color-cat-meme: var(--cat-meme);
+  --color-cat-sports: var(--cat-sports);
+  --color-cat-politics: var(--cat-politics);
+  --color-cat-crypto: var(--cat-crypto);
+  --color-cat-web3: var(--cat-web3);
+  --color-cat-other: var(--cat-other);
 
   --font-sans: var(--font-inter);
   --font-mulish: var(--font-mulish);
@@ -173,6 +204,13 @@
 
   /* Social Signals megaphone in the account dropdown (ProfileMenu.jsx), from its SVG */
   --color-icon-purple: #b04bff;
+
+  /* Glow of the Profile page cards (.card-electric) and its verified tick */
+  --color-electric-glow: #0f6bff;
+  --color-verified: #1d9bf0;
+  /* Its tick and cross circles (StatusDot.jsx), white mark on them */
+  --color-status-good: #16b34a;
+  --color-status-bad: #e01e1e;
 
   /* Teal prediction pill in User History on the market page */
   --color-teal: #4bb0ae;
@@ -542,6 +580,26 @@
     box-shadow:
       0 0 18px rgba(37, 99, 235, 0.55),
       inset 0 0 20px rgba(37, 99, 235, 0.24);
+  }
+
+  /* Profile page cards: electric blue stroke with a strong glow on a near-black fill */
+  .card-electric {
+    border: 2px solid var(--electric);
+    background: var(--electric-card);
+    box-shadow:
+      0 0 4px 1px var(--color-electric-glow),
+      0 0 14px 1px color-mix(in srgb, var(--color-electric-glow) 60%, transparent),
+      inset 0 0 4px 1px var(--color-electric-glow),
+      inset 0 0 16px color-mix(in srgb, var(--color-electric-glow) 40%, transparent);
+  }
+
+  /* The avatar tile adds a warm light in its top-left corner */
+  .card-electric-avatar {
+    background: radial-gradient(circle at 0% 0%, var(--color-sun-bottom) 0%, transparent 42%), var(--electric-card);
+  }
+
+  [data-theme="light"] .card-electric {
+    box-shadow: 0 6px 24px rgba(37, 99, 235, 0.18);
   }
 
   /* Figma "Connect wallet" button: a golden stroke with gold-white glints on its

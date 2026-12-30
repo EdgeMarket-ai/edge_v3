@@ -59,6 +59,10 @@ export { default as GaugeIcon } from "./gauge";
 export { default as CoinsIcon } from "./coins";
 export { default as TargetIcon } from "./target";
 export { default as ClockIcon } from "./clock";
+export { default as HandshakeIcon } from "./handshake";
+export { default as UserPlusIcon } from "./user-plus";
+export { default as VerifiedIcon } from "./verified";
+export { default as CoinStackIcon } from "./coin-stack";
 
 // Vote page categories (user-provided SVGs)
 export { default as LeafIcon } from "./leaf";

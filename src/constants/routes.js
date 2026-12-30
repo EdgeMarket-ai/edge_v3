@@ -5,11 +5,15 @@ export const ROUTES = {
   vote: "/vote",
   socialSignals: "#social-signals",
   leaderboard: "/leaderboard",
-  profile: "#profile",
+  profile: "/profile",
 
   // Profile dropdown pages (placeholders until the pages exist)
   predictions: "#predictions",
   settings: "#settings",
+
+  // Profile page buttons (placeholders until the pages exist)
+  messages: "#messages",
+  activity: "#activity",
 
   // Hamburger menu pages (placeholders until the pages exist)
   terms: "#terms",

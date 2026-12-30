@@ -94,6 +94,7 @@ export default function Navbar({ onConnect }) {
   const PrimaryIcon = NAV_ICONS[PRIMARY_LINK.icon];
   const pathname = usePathname();
   const primaryActive = isActivePath(pathname, PRIMARY_LINK.href);
+  const profileActive = isActivePath(pathname, ROUTES.profile);
   const navIndex = NAV_LINKS.findIndex(({ href }) => isActivePath(pathname, href));
   const { containerRef: navRef, pillRef: navPillRef, moveTo: moveNavPill } = useSlidingPill(navIndex);
 
@@ -267,8 +268,8 @@ export default function Navbar({ onConnect }) {
         </div>
 
         {/* Right: theme switch (md up), then Connect until the visitor connects and
-            the SIGNAL dropdown after, on every screen size; then the account menu
-            on phones. The dropdown's button also names the wallet or email from md up;
+            the SIGNAL dropdown after, on every screen size; then the profile icon
+            (md up, once connected) or the account menu on phones. The dropdown's button also names the wallet or email from md up;
             phones have no room for it and mark the account menu's button instead. */}
         <div className="flex shrink-0 items-center gap-1.5 md:gap-4 xl:gap-(--nav-gap-right)">
           <ThemeToggle className="hidden md:flex" />
@@ -374,6 +375,21 @@ export default function Navbar({ onConnect }) {
               {NAV_COPY.connectLabel}
             </button>
           )}
+
+          {/* Profile page, once connected (phones have My Profile in the account menu) */}
+          {connection ? (
+            <Link
+              href={ROUTES.profile}
+              aria-label={NAV_COPY.profileLabel}
+              title={NAV_COPY.profileLabel}
+              aria-current={profileActive ? "page" : undefined}
+              className={`hidden size-10 shrink-0 items-center justify-center rounded-full text-primary transition md:flex xl:size-(--nav-pill-h) ${
+                profileActive ? "pill-orange-neon" : "pill-blue border-2 border-blue"
+              }`}
+            >
+              <ProfileIcon size={18} className="shrink-0 xl:size-(--nav-icon)" />
+            </Link>
+          ) : null}
 
           {/* Account menu: phones only, whether or not the visitor has connected
               (from md up the theme switch is in the bar and Profile is a page link) */}
