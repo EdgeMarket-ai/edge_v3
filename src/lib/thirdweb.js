@@ -61,3 +61,51 @@ export async function connectWallet(thirdwebId) {
     disconnect: () => wallet.disconnect(),
   };
 }
+
+/** The browser did not let thirdweb open the window of X. */
+export class XWindowBlockedError extends Error {
+  constructor() {
+    super("The browser blocked the window of X");
+    this.name = "XWindowBlockedError";
+    this.reason = "windowBlocked"; // key of X_LOGIN_ERRORS
+  }
+}
+
+async function createXWallet() {
+  if (!THIRDWEB_CLIENT_ID) throw new Error("NEXT_PUBLIC_THIRDWEB_CLIENT_ID is missing (see .env.example)");
+  const [{ createThirdwebClient }, { inAppWallet }] = await loadThirdweb();
+  return { wallet: inAppWallet(), client: createThirdwebClient({ clientId: THIRDWEB_CLIENT_ID }) };
+}
+
+/**
+ * Downloads what the X login needs ahead of the click, as preloadThirdweb() does for wallets.
+ * thirdweb loads these parts only when it is used, so we ask it for a saved login. There is
+ * never one, because connectX() is always followed by disconnect().
+ */
+export function preloadX() {
+  createXWallet()
+    .then(({ wallet, client }) => wallet.autoConnect({ client }))
+    .catch(() => {}); // no saved login, or the real call reports the error
+}
+
+/**
+ * Opens the window of X. Returns the wallet thirdweb keeps for that X account, with the same
+ * shape as connectWallet(), or null when the visitor closed the window. Always disconnect it.
+ */
+export async function connectX() {
+  const { wallet, client } = await createXWallet();
+  let account;
+  try {
+    account = await wallet.connect({ client, strategy: "x" });
+  } catch (error) {
+    // thirdweb has no error codes for these, only texts
+    if (/closed login window/i.test(error?.message)) return null;
+    if (/opening pop-?up/i.test(error?.message)) throw new XWindowBlockedError();
+    throw error;
+  }
+  return {
+    address: account.address,
+    signMessage: (message) => account.signMessage({ message }),
+    disconnect: () => wallet.disconnect(),
+  };
+}

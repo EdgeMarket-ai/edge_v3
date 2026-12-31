@@ -4,7 +4,7 @@ import Image from "next/image";
 import { CheckIcon, ProfileIcon, TelegramIcon } from "@/components/icons";
 import { CONNECT_ART, CONNECT_TELEGRAM_MODAL_COPY as COPY, CONNECT_TELEGRAM_STEPS } from "@/constants/connect";
 import { useTelegramAuth } from "@/hooks/useTelegramAuth";
-import ConnectMethodModal, { ConnectBadge } from "./ConnectMethodModal";
+import ConnectMethodModal, { ConnectBadge, ConnectStatus } from "./ConnectMethodModal";
 import ConnectSteps from "./ConnectSteps";
 
 // Keys are the `icon`s of CONNECT_TELEGRAM_STEPS (constants/connect.js)
@@ -42,12 +42,7 @@ function TelegramModalContent({ onClose, onSignedIn }) {
       onClose={onClose}
       closeLabel={COPY.closeLabel}
       title={COPY.title}
-      // Status and errors take the subtitle's place, so the modal keeps its size
-      subtitle={
-        <span role="status" className={`block min-h-[2lh] ${error ? "text-danger" : ""}`}>
-          {error || (pending ? COPY.pending : COPY.subtitle)}
-        </span>
-      }
+      subtitle={<ConnectStatus error={error}>{pending ? COPY.pending : COPY.subtitle}</ConnectStatus>}
       badge={
         <ConnectBadge tone="telegram">
           <TelegramIcon size={30} className="-ml-0.5 fill-current" />

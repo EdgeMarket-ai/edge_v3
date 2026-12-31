@@ -36,6 +36,18 @@ export function ConnectBadge({ tone, size = "sm", className = "", children }) {
 }
 
 /**
+ * The subtitle of a modal that signs in through another window: `error` or, while it waits, a
+ * status takes its place. Always two lines high, so the modal keeps its size.
+ */
+export function ConnectStatus({ error, children }) {
+  return (
+    <span role="status" className={`block min-h-[2lh] ${error ? "text-danger" : ""}`}>
+      {error || children}
+    </span>
+  );
+}
+
+/**
  * Frame shared by the "Connect with Telegram", "Connect with X" and "Connect with Email" modals: a modal
  * below the top bar with the globe along its bottom. Two stacked parts:
  * - ConnectModalHeader: the badge (`badgeLarge` from md, `badge` on phones), title and subtitle.

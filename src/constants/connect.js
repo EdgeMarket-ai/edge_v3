@@ -83,8 +83,22 @@ export const CONNECT_X_MODAL_COPY = {
   subtitle: "Link your X account to join, predict and earn SIGNAL rewards.",
   stepsLabel: "How it works",
   connectLabel: "Connect with X",
+  // Takes the subtitle's place while the window of X is open
+  pending: "Waiting for X. Please sign in and authorise in the window that opens.",
+  pendingLabel: "Please wait...",
   cancelLabel: "Cancel",
   closeLabel: "Close",
+};
+
+// Shown in the subtitle's place too, so keep them about as short as the subtitle
+export const X_LOGIN_ERRORS = {
+  cancelled: "The X window was closed. Please try again to connect.",
+  windowBlocked: "Your browser blocked the X window. Allow pop-ups and try again.",
+  expired: "This X login has expired. Please try again to connect.",
+  blocked: "This account is blocked.",
+  tooMany: "Too many tries. Please wait a few minutes and try again.",
+  offline: "Could not reach the server. Please try again in a moment.",
+  failed: "Could not sign in with X. Please try again.",
 };
 
 // `icon` is a key of STEP_ICONS in ConnectXModal.jsx

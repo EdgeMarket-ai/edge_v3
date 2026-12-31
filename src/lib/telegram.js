@@ -8,6 +8,7 @@ export class TelegramUnreachableError extends Error {
   constructor() {
     super("Telegram's login script did not load");
     this.name = "TelegramUnreachableError";
+    this.reason = "unreachable"; // key of TELEGRAM_LOGIN_ERRORS
   }
 }
 

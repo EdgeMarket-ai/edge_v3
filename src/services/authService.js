@@ -52,6 +52,18 @@ export async function verifyTelegramLogin(login) {
   return user;
 }
 
+/**
+ * Same proof as verifyWalletSignature, but with the wallet thirdweb keeps for an X account. The
+ * backend asks thirdweb whose it is, sets the login cookie and returns the user.
+ */
+export async function verifyXLogin({ walletAddress, nonce, signature }) {
+  const { user } = await apiRequest("/auth/x/verify", {
+    method: "POST",
+    body: { walletAddress, nonce, signature },
+  });
+  return user;
+}
+
 /** The signed-in user, or null for a visitor who is not signed in. */
 export async function fetchCurrentUser() {
   try {

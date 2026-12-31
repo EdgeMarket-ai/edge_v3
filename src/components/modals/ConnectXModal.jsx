@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import { ArrowRightIcon, CheckIcon, XLogoIcon } from "@/components/icons";
-import { CONNECT_ART, CONNECT_X_MODAL_COPY, CONNECT_X_STEPS } from "@/constants/connect";
-import ConnectMethodModal, { ConnectBadge } from "./ConnectMethodModal";
+import { CONNECT_ART, CONNECT_X_MODAL_COPY as COPY, CONNECT_X_STEPS } from "@/constants/connect";
+import { useXAuth } from "@/hooks/useXAuth";
+import ConnectMethodModal, { ConnectBadge, ConnectStatus } from "./ConnectMethodModal";
 import ConnectSteps from "./ConnectSteps";
 
 // Keys are the `icon`s of CONNECT_X_STEPS (constants/connect.js)
@@ -28,18 +29,21 @@ function XArt() {
   );
 }
 
-/**
- * "Connect with X": the three steps, Connect with X and Cancel. Connect signs the
- * visitor in (`onConnect`, a stand-in until X sign-in exists); Cancel closes it.
- */
-export default function ConnectXModal({ open, onClose, onConnect }) {
+/** Its own component so every opening starts without an old error, and closing it cancels the login. */
+function XModalContent({ onClose, onSignedIn }) {
+  const { pending, error, logIn } = useXAuth();
+
+  async function handleConnect() {
+    if (await logIn()) onSignedIn();
+  }
+
   return (
     <ConnectMethodModal
-      open={open}
+      open
       onClose={onClose}
-      closeLabel={CONNECT_X_MODAL_COPY.closeLabel}
-      title={CONNECT_X_MODAL_COPY.title}
-      subtitle={CONNECT_X_MODAL_COPY.subtitle}
+      closeLabel={COPY.closeLabel}
+      title={COPY.title}
+      subtitle={<ConnectStatus error={error}>{pending ? COPY.pending : COPY.subtitle}</ConnectStatus>}
       badge={
         <ConnectBadge tone="x">
           <XLogoIcon size={26} />
@@ -53,15 +57,25 @@ export default function ConnectXModal({ open, onClose, onConnect }) {
       art={<XArt />}
     >
       <ConnectSteps
-        stepsLabel={CONNECT_X_MODAL_COPY.stepsLabel}
+        stepsLabel={COPY.stepsLabel}
         steps={CONNECT_X_STEPS}
         icons={STEP_ICONS}
         connectIcon={<XLogoIcon size={18} className="md:size-6" />}
-        connectLabel={CONNECT_X_MODAL_COPY.connectLabel}
-        cancelLabel={CONNECT_X_MODAL_COPY.cancelLabel}
-        onConnect={onConnect}
+        connectLabel={COPY.connectLabel}
+        pendingLabel={COPY.pendingLabel}
+        pending={pending}
+        cancelLabel={COPY.cancelLabel}
+        onConnect={handleConnect}
         onCancel={onClose}
       />
     </ConnectMethodModal>
   );
+}
+
+/**
+ * "Connect with X": the three steps, Connect with X and Cancel. Connect opens the window of X.
+ * `onSignedIn` runs once the visitor is in; Cancel closes the modal.
+ */
+export default function ConnectXModal({ open, onClose, onSignedIn }) {
+  return open ? <XModalContent onClose={onClose} onSignedIn={onSignedIn} /> : null;
 }

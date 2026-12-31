@@ -25,7 +25,6 @@ import {
   NAV_LINKS,
   PRIMARY_LINK,
   PROFILE_MENU,
-  SIGNAL_BALANCE,
   SIGNAL_BALANCE_COPY,
   SIGNAL_FORMAT_OPTIONS,
 } from "@/constants/navigation";
@@ -61,7 +60,7 @@ const LOGIN_PROVIDER_ICONS = {
   email: MailIcon,
 };
 
-// Connect options that open a modal of their own (the rest sign in straight away)
+// The connect options. Each opens a modal of its own.
 const NEXT_MODALS = ["wallet", "telegram", "x", "email"];
 
 const PILL_CLASS = "flex items-center rounded-full border transition";
@@ -70,25 +69,21 @@ const POPOVER_CLASS =
 
 export default function Navbar({ onConnect }) {
   const [openMenu, setOpenMenu] = useState(null);
-  // Stand-in for X until its sign-in API exists
-  const [mockProvider, setMockProvider] = useState(null);
   const { user, checking, logout } = useSession();
   const { pendingWallet, error: walletError, login, cancelLogin } = useWalletAuth();
   // How the visitor is signed in, for the top bar and the account menu. Null when they are not.
-  const provider = user?.loginProvider ?? mockProvider;
-  const connection = provider
+  const connection = user
     ? {
-        Icon: LOGIN_PROVIDER_ICONS[provider],
-        label: LOGIN_PROVIDER_LABELS[provider],
-        account: shortAccount(provider, user?.account),
+        Icon: LOGIN_PROVIDER_ICONS[user.loginProvider],
+        label: LOGIN_PROVIDER_LABELS[user.loginProvider],
+        account: shortAccount(user.loginProvider, user.account),
       }
     : null;
   // The backend picks the amount by how the visitor signed in: a wallet gives the tokens in it,
   // anything else the SIGNAL earned here. Null when the blockchain could not be read.
-  const balance = user ? user.balance : SIGNAL_BALANCE;
   const balanceCopy = SIGNAL_BALANCE_COPY[user?.balanceType ?? "off-chain"];
   const signalBalance =
-    balance?.toLocaleString("en-US", SIGNAL_FORMAT_OPTIONS) ??
+    user?.balance?.toLocaleString("en-US", SIGNAL_FORMAT_OPTIONS) ??
     NAV_COPY.signalUnknown;
   const headerRef = useRef(null);
   const PrimaryIcon = NAV_ICONS[PRIMARY_LINK.icon];
@@ -128,14 +123,6 @@ export default function Navbar({ onConnect }) {
     };
   }, [openMenu, pendingWallet, cancelLogin]);
 
-  // Wallet, Telegram, X and Email each open their own next modal (NEXT_MODALS).
-  // X does not really sign in yet; this is a stand-in until its API exists.
-  function finishConnect(method, detail) {
-    setMockProvider(method);
-    setOpenMenu(null);
-    onConnect?.(method, detail);
-  }
-
   // The modal stays open while the wallet signs in, and after an error to try again
   async function handleWalletSelect(walletId) {
     const signedInUser = await login(walletId);
@@ -151,11 +138,7 @@ export default function Navbar({ onConnect }) {
 
   function handleConnectSelect(method) {
     if (method === "wallet") preloadThirdweb();
-    if (NEXT_MODALS.includes(method)) {
-      setOpenMenu(method);
-      return;
-    }
-    finishConnect(method);
+    setOpenMenu(method);
   }
 
   // Closing a sign-in method's modal (×, Cancel or backdrop) returns to the Connect chooser
@@ -168,7 +151,6 @@ export default function Navbar({ onConnect }) {
 
   function handleDisconnect() {
     logout();
-    setMockProvider(null);
     setOpenMenu(null);
   }
 
@@ -425,7 +407,7 @@ export default function Navbar({ onConnect }) {
         onClose={backToConnect}
         onSignedIn={() => handleSignedIn("telegram")}
       />
-      <ConnectXModal open={xOpen} onClose={backToConnect} onConnect={() => finishConnect("x")} />
+      <ConnectXModal open={xOpen} onClose={backToConnect} onSignedIn={() => handleSignedIn("x")} />
       <ConnectEmailModal
         open={emailOpen}
         onClose={backToConnect}

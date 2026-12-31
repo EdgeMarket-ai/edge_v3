@@ -19,8 +19,6 @@ export const NAV_LINKS = [
 // included) are tabs in the bottom bar.
 export const BOTTOM_NAV_LINKS = [PRIMARY_LINK, ...NAV_LINKS];
 
-export const SIGNAL_BALANCE = 0;
-
 // Whole numbers, cut off and not rounded, so nobody sees more than they have
 export const SIGNAL_FORMAT_OPTIONS = {
   maximumFractionDigits: 0,
